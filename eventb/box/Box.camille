@@ -1,0 +1,36 @@
+machine Box /* Layout chooses a box scheme, a computed display, and an absolute used value. */
+
+sees BoxCtx
+
+variables
+	phase
+	scheme
+	computedDisplay
+	used
+
+invariants
+	@typing_phase phase∈Phase
+	@typing_scheme scheme∈Scheme
+	@typing_display computedDisplay∈Display
+	@typing_used used∈Used
+
+events
+	event generate
+		where
+			@g0 phase=pending
+		then
+			@a0 phase ≔ chosen
+			@a1 scheme :∈ {suppressed, positioned, floated, inFlow}
+			@a2 computedDisplay :∈ {displayNone, displayBlock, displayTable, displayAsSpecified}
+			@a3 used ≔ absolute
+		end
+
+	event INITIALISATION
+		then
+			@init_phase phase ≔ pending
+			@init_scheme scheme ≔ suppressed
+			@init_display computedDisplay ≔ displayNone
+			@init_used used ≔ pendingUsed
+		end
+
+end

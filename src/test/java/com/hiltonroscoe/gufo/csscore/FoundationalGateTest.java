@@ -29,7 +29,7 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 /**
  * The spine declares no domain class. Domain classes live in the language
  * module, which the gate loads. Alignment and citation records stay out of
- * the reasoner. There is no Event-B model.
+ * the reasoner. The Event-B registry is not a reasoned module.
  */
 class FoundationalGateTest {
 
@@ -62,10 +62,12 @@ class FoundationalGateTest {
                 "cq/foundational-cq.ttl")) {
             var text = Files.readString(ROOT.resolve(relative), StandardCharsets.UTF_8);
             assertFalse(text.contains("css:Document"), relative);
+            assertFalse(text.contains("eventb-coverage"), relative);
         }
         assertFalse(Files.exists(ROOT.resolve("ontology/smoke-test.ttl")));
-        assertFalse(Files.exists(ROOT.resolve("eventb")));
-        assertFalse(Files.exists(ROOT.resolve(".github/workflows/eventb.yml")));
+        var registry = Files.readString(ROOT.resolve("eventb/behavior-coverage.ttl"), StandardCharsets.UTF_8);
+        assertTrue(registry.contains("owl:imports <https://hiltonroscoe.com/ns/gufo/eventb-coverage#>"));
+        assertFalse(registry.contains("owl:imports <https://hiltonroscoe.com/ns/gufo/css"));
 
         var editions = editionFiles();
         String clauses = Files.readString(ROOT.resolve("ontology/clauses.ttl"), StandardCharsets.UTF_8);

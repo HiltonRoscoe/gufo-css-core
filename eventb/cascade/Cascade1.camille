@@ -1,0 +1,849 @@
+machine Cascade1 /* Concrete cascade: layer, specificity, source order, inheritance, and the initial value. */
+
+refines Cascade
+
+sees CascadeCtx
+
+variables
+	phase
+	winner
+	selected
+	inheritKeyword
+	leftApplies
+	rightApplies
+	hintApplies
+	propertyInherits
+	rightIsLatter
+	leftLayer
+	rightLayer
+	leftStyle
+	rightStyle
+	leftId
+	rightId
+	leftAttr
+	rightAttr
+	leftElem
+	rightElem
+
+invariants
+	@typing_phase phase∈Phase
+	@typing_winner winner∈Outcome
+	@typing_selected selected∈BOOL
+	@typing_inheritKeyword inheritKeyword∈BOOL
+	@typing_leftApplies leftApplies∈BOOL
+	@typing_rightApplies rightApplies∈BOOL
+	@typing_hintApplies hintApplies∈BOOL
+	@typing_propertyInherits propertyInherits∈BOOL
+	@typing_rightIsLatter rightIsLatter∈BOOL
+	@typing_leftLayer leftLayer∈Layer
+	@typing_rightLayer rightLayer∈Layer
+	@typing_leftStyle leftStyle∈StyleRank
+	@typing_rightStyle rightStyle∈StyleRank
+	@typing_leftId leftId∈Count
+	@typing_rightId rightId∈Count
+	@typing_leftAttr leftAttr∈Count
+	@typing_rightAttr rightAttr∈Count
+	@typing_leftElem leftElem∈Count
+	@typing_rightElem rightElem∈Count
+	@glue phase=chosen⇔selected=TRUE
+
+events
+	event keyword
+		refines sort
+		where
+			@g0 phase=pending
+			@g1 inheritKeyword=TRUE
+		then
+			@a0 phase ≔ chosen
+			@a1 winner ≔ inherited
+			@a2 selected ≔ TRUE
+		end
+
+	event emptyInherit
+		refines sort
+		where
+			@g0 phase=pending
+			@g1 inheritKeyword=FALSE
+			@g2 leftApplies=FALSE
+			@g3 rightApplies=FALSE
+			@g4 hintApplies=FALSE
+			@g5 propertyInherits=TRUE
+		then
+			@a0 phase ≔ chosen
+			@a1 winner ≔ inherited
+			@a2 selected ≔ TRUE
+		end
+
+	event emptyInitial
+		refines sort
+		where
+			@g0 phase=pending
+			@g1 inheritKeyword=FALSE
+			@g2 leftApplies=FALSE
+			@g3 rightApplies=FALSE
+			@g4 hintApplies=FALSE
+			@g5 propertyInherits=FALSE
+		then
+			@a0 phase ≔ chosen
+			@a1 winner ≔ initialValue
+			@a2 selected ≔ TRUE
+		end
+
+	event hintOnly
+		refines sort
+		where
+			@g0 phase=pending
+			@g1 inheritKeyword=FALSE
+			@g2 leftApplies=FALSE
+			@g3 rightApplies=FALSE
+			@g4 hintApplies=TRUE
+		then
+			@a0 phase ≔ chosen
+			@a1 winner ≔ hintWins
+			@a2 selected ≔ TRUE
+		end
+
+	event onlyLeft
+		refines sort
+		where
+			@g0 phase=pending
+			@g1 inheritKeyword=FALSE
+			@g2 leftApplies=TRUE
+			@g3 rightApplies=FALSE
+		then
+			@a0 phase ≔ chosen
+			@a1 winner ≔ leftWins
+			@a2 selected ≔ TRUE
+		end
+
+	event onlyRight
+		refines sort
+		where
+			@g0 phase=pending
+			@g1 inheritKeyword=FALSE
+			@g2 leftApplies=FALSE
+			@g3 rightApplies=TRUE
+		then
+			@a0 phase ≔ chosen
+			@a1 winner ≔ rightWins
+			@a2 selected ≔ TRUE
+		end
+
+	event layerL_ui_ai
+		refines sort
+		where
+			@g0 phase=pending
+			@g1 inheritKeyword=FALSE
+			@g2 leftApplies=TRUE
+			@g3 rightApplies=TRUE
+			@g4 leftLayer=userImportantLayer
+			@g5 rightLayer=authorImportantLayer
+		then
+			@a0 phase ≔ chosen
+			@a1 winner ≔ leftWins
+			@a2 selected ≔ TRUE
+		end
+
+	event layerR_ai_ui
+		refines sort
+		where
+			@g0 phase=pending
+			@g1 inheritKeyword=FALSE
+			@g2 leftApplies=TRUE
+			@g3 rightApplies=TRUE
+			@g4 leftLayer=authorImportantLayer
+			@g5 rightLayer=userImportantLayer
+		then
+			@a0 phase ≔ chosen
+			@a1 winner ≔ rightWins
+			@a2 selected ≔ TRUE
+		end
+
+	event layerL_ui_an
+		refines sort
+		where
+			@g0 phase=pending
+			@g1 inheritKeyword=FALSE
+			@g2 leftApplies=TRUE
+			@g3 rightApplies=TRUE
+			@g4 leftLayer=userImportantLayer
+			@g5 rightLayer=authorNormalLayer
+		then
+			@a0 phase ≔ chosen
+			@a1 winner ≔ leftWins
+			@a2 selected ≔ TRUE
+		end
+
+	event layerR_an_ui
+		refines sort
+		where
+			@g0 phase=pending
+			@g1 inheritKeyword=FALSE
+			@g2 leftApplies=TRUE
+			@g3 rightApplies=TRUE
+			@g4 leftLayer=authorNormalLayer
+			@g5 rightLayer=userImportantLayer
+		then
+			@a0 phase ≔ chosen
+			@a1 winner ≔ rightWins
+			@a2 selected ≔ TRUE
+		end
+
+	event layerL_ui_un
+		refines sort
+		where
+			@g0 phase=pending
+			@g1 inheritKeyword=FALSE
+			@g2 leftApplies=TRUE
+			@g3 rightApplies=TRUE
+			@g4 leftLayer=userImportantLayer
+			@g5 rightLayer=userNormalLayer
+		then
+			@a0 phase ≔ chosen
+			@a1 winner ≔ leftWins
+			@a2 selected ≔ TRUE
+		end
+
+	event layerR_un_ui
+		refines sort
+		where
+			@g0 phase=pending
+			@g1 inheritKeyword=FALSE
+			@g2 leftApplies=TRUE
+			@g3 rightApplies=TRUE
+			@g4 leftLayer=userNormalLayer
+			@g5 rightLayer=userImportantLayer
+		then
+			@a0 phase ≔ chosen
+			@a1 winner ≔ rightWins
+			@a2 selected ≔ TRUE
+		end
+
+	event layerL_ui_ua
+		refines sort
+		where
+			@g0 phase=pending
+			@g1 inheritKeyword=FALSE
+			@g2 leftApplies=TRUE
+			@g3 rightApplies=TRUE
+			@g4 leftLayer=userImportantLayer
+			@g5 rightLayer=userAgentLayer
+		then
+			@a0 phase ≔ chosen
+			@a1 winner ≔ leftWins
+			@a2 selected ≔ TRUE
+		end
+
+	event layerR_ua_ui
+		refines sort
+		where
+			@g0 phase=pending
+			@g1 inheritKeyword=FALSE
+			@g2 leftApplies=TRUE
+			@g3 rightApplies=TRUE
+			@g4 leftLayer=userAgentLayer
+			@g5 rightLayer=userImportantLayer
+		then
+			@a0 phase ≔ chosen
+			@a1 winner ≔ rightWins
+			@a2 selected ≔ TRUE
+		end
+
+	event layerL_ai_an
+		refines sort
+		where
+			@g0 phase=pending
+			@g1 inheritKeyword=FALSE
+			@g2 leftApplies=TRUE
+			@g3 rightApplies=TRUE
+			@g4 leftLayer=authorImportantLayer
+			@g5 rightLayer=authorNormalLayer
+		then
+			@a0 phase ≔ chosen
+			@a1 winner ≔ leftWins
+			@a2 selected ≔ TRUE
+		end
+
+	event layerR_an_ai
+		refines sort
+		where
+			@g0 phase=pending
+			@g1 inheritKeyword=FALSE
+			@g2 leftApplies=TRUE
+			@g3 rightApplies=TRUE
+			@g4 leftLayer=authorNormalLayer
+			@g5 rightLayer=authorImportantLayer
+		then
+			@a0 phase ≔ chosen
+			@a1 winner ≔ rightWins
+			@a2 selected ≔ TRUE
+		end
+
+	event layerL_ai_un
+		refines sort
+		where
+			@g0 phase=pending
+			@g1 inheritKeyword=FALSE
+			@g2 leftApplies=TRUE
+			@g3 rightApplies=TRUE
+			@g4 leftLayer=authorImportantLayer
+			@g5 rightLayer=userNormalLayer
+		then
+			@a0 phase ≔ chosen
+			@a1 winner ≔ leftWins
+			@a2 selected ≔ TRUE
+		end
+
+	event layerR_un_ai
+		refines sort
+		where
+			@g0 phase=pending
+			@g1 inheritKeyword=FALSE
+			@g2 leftApplies=TRUE
+			@g3 rightApplies=TRUE
+			@g4 leftLayer=userNormalLayer
+			@g5 rightLayer=authorImportantLayer
+		then
+			@a0 phase ≔ chosen
+			@a1 winner ≔ rightWins
+			@a2 selected ≔ TRUE
+		end
+
+	event layerL_ai_ua
+		refines sort
+		where
+			@g0 phase=pending
+			@g1 inheritKeyword=FALSE
+			@g2 leftApplies=TRUE
+			@g3 rightApplies=TRUE
+			@g4 leftLayer=authorImportantLayer
+			@g5 rightLayer=userAgentLayer
+		then
+			@a0 phase ≔ chosen
+			@a1 winner ≔ leftWins
+			@a2 selected ≔ TRUE
+		end
+
+	event layerR_ua_ai
+		refines sort
+		where
+			@g0 phase=pending
+			@g1 inheritKeyword=FALSE
+			@g2 leftApplies=TRUE
+			@g3 rightApplies=TRUE
+			@g4 leftLayer=userAgentLayer
+			@g5 rightLayer=authorImportantLayer
+		then
+			@a0 phase ≔ chosen
+			@a1 winner ≔ rightWins
+			@a2 selected ≔ TRUE
+		end
+
+	event layerL_an_un
+		refines sort
+		where
+			@g0 phase=pending
+			@g1 inheritKeyword=FALSE
+			@g2 leftApplies=TRUE
+			@g3 rightApplies=TRUE
+			@g4 leftLayer=authorNormalLayer
+			@g5 rightLayer=userNormalLayer
+		then
+			@a0 phase ≔ chosen
+			@a1 winner ≔ leftWins
+			@a2 selected ≔ TRUE
+		end
+
+	event layerR_un_an
+		refines sort
+		where
+			@g0 phase=pending
+			@g1 inheritKeyword=FALSE
+			@g2 leftApplies=TRUE
+			@g3 rightApplies=TRUE
+			@g4 leftLayer=userNormalLayer
+			@g5 rightLayer=authorNormalLayer
+		then
+			@a0 phase ≔ chosen
+			@a1 winner ≔ rightWins
+			@a2 selected ≔ TRUE
+		end
+
+	event layerL_an_ua
+		refines sort
+		where
+			@g0 phase=pending
+			@g1 inheritKeyword=FALSE
+			@g2 leftApplies=TRUE
+			@g3 rightApplies=TRUE
+			@g4 leftLayer=authorNormalLayer
+			@g5 rightLayer=userAgentLayer
+		then
+			@a0 phase ≔ chosen
+			@a1 winner ≔ leftWins
+			@a2 selected ≔ TRUE
+		end
+
+	event layerR_ua_an
+		refines sort
+		where
+			@g0 phase=pending
+			@g1 inheritKeyword=FALSE
+			@g2 leftApplies=TRUE
+			@g3 rightApplies=TRUE
+			@g4 leftLayer=userAgentLayer
+			@g5 rightLayer=authorNormalLayer
+		then
+			@a0 phase ≔ chosen
+			@a1 winner ≔ rightWins
+			@a2 selected ≔ TRUE
+		end
+
+	event layerL_un_ua
+		refines sort
+		where
+			@g0 phase=pending
+			@g1 inheritKeyword=FALSE
+			@g2 leftApplies=TRUE
+			@g3 rightApplies=TRUE
+			@g4 leftLayer=userNormalLayer
+			@g5 rightLayer=userAgentLayer
+		then
+			@a0 phase ≔ chosen
+			@a1 winner ≔ leftWins
+			@a2 selected ≔ TRUE
+		end
+
+	event layerR_ua_un
+		refines sort
+		where
+			@g0 phase=pending
+			@g1 inheritKeyword=FALSE
+			@g2 leftApplies=TRUE
+			@g3 rightApplies=TRUE
+			@g4 leftLayer=userAgentLayer
+			@g5 rightLayer=userNormalLayer
+		then
+			@a0 phase ≔ chosen
+			@a1 winner ≔ rightWins
+			@a2 selected ≔ TRUE
+		end
+
+	event styleL_st_ns
+		refines sort
+		where
+			@g0 phase=pending
+			@g1 inheritKeyword=FALSE
+			@g2 leftApplies=TRUE
+			@g3 rightApplies=TRUE
+			@g4 leftLayer=rightLayer
+			@g5 leftStyle=styleAttr
+			@g6 rightStyle=normalStyle
+		then
+			@a0 phase ≔ chosen
+			@a1 winner ≔ leftWins
+			@a2 selected ≔ TRUE
+		end
+
+	event styleR_ns_st
+		refines sort
+		where
+			@g0 phase=pending
+			@g1 inheritKeyword=FALSE
+			@g2 leftApplies=TRUE
+			@g3 rightApplies=TRUE
+			@g4 leftLayer=rightLayer
+			@g5 leftStyle=normalStyle
+			@g6 rightStyle=styleAttr
+		then
+			@a0 phase ≔ chosen
+			@a1 winner ≔ rightWins
+			@a2 selected ≔ TRUE
+		end
+
+	event idL_c2_c1
+		refines sort
+		where
+			@g0 phase=pending
+			@g1 inheritKeyword=FALSE
+			@g2 leftApplies=TRUE
+			@g3 rightApplies=TRUE
+			@g4 leftLayer=rightLayer
+			@g5 leftStyle=rightStyle
+			@g6 leftId=two
+			@g7 rightId=one
+		then
+			@a0 phase ≔ chosen
+			@a1 winner ≔ leftWins
+			@a2 selected ≔ TRUE
+		end
+
+	event idR_c1_c2
+		refines sort
+		where
+			@g0 phase=pending
+			@g1 inheritKeyword=FALSE
+			@g2 leftApplies=TRUE
+			@g3 rightApplies=TRUE
+			@g4 leftLayer=rightLayer
+			@g5 leftStyle=rightStyle
+			@g6 leftId=one
+			@g7 rightId=two
+		then
+			@a0 phase ≔ chosen
+			@a1 winner ≔ rightWins
+			@a2 selected ≔ TRUE
+		end
+
+	event idL_c2_c0
+		refines sort
+		where
+			@g0 phase=pending
+			@g1 inheritKeyword=FALSE
+			@g2 leftApplies=TRUE
+			@g3 rightApplies=TRUE
+			@g4 leftLayer=rightLayer
+			@g5 leftStyle=rightStyle
+			@g6 leftId=two
+			@g7 rightId=zero
+		then
+			@a0 phase ≔ chosen
+			@a1 winner ≔ leftWins
+			@a2 selected ≔ TRUE
+		end
+
+	event idR_c0_c2
+		refines sort
+		where
+			@g0 phase=pending
+			@g1 inheritKeyword=FALSE
+			@g2 leftApplies=TRUE
+			@g3 rightApplies=TRUE
+			@g4 leftLayer=rightLayer
+			@g5 leftStyle=rightStyle
+			@g6 leftId=zero
+			@g7 rightId=two
+		then
+			@a0 phase ≔ chosen
+			@a1 winner ≔ rightWins
+			@a2 selected ≔ TRUE
+		end
+
+	event idL_c1_c0
+		refines sort
+		where
+			@g0 phase=pending
+			@g1 inheritKeyword=FALSE
+			@g2 leftApplies=TRUE
+			@g3 rightApplies=TRUE
+			@g4 leftLayer=rightLayer
+			@g5 leftStyle=rightStyle
+			@g6 leftId=one
+			@g7 rightId=zero
+		then
+			@a0 phase ≔ chosen
+			@a1 winner ≔ leftWins
+			@a2 selected ≔ TRUE
+		end
+
+	event idR_c0_c1
+		refines sort
+		where
+			@g0 phase=pending
+			@g1 inheritKeyword=FALSE
+			@g2 leftApplies=TRUE
+			@g3 rightApplies=TRUE
+			@g4 leftLayer=rightLayer
+			@g5 leftStyle=rightStyle
+			@g6 leftId=zero
+			@g7 rightId=one
+		then
+			@a0 phase ≔ chosen
+			@a1 winner ≔ rightWins
+			@a2 selected ≔ TRUE
+		end
+
+	event attrL_c2_c1
+		refines sort
+		where
+			@g0 phase=pending
+			@g1 inheritKeyword=FALSE
+			@g2 leftApplies=TRUE
+			@g3 rightApplies=TRUE
+			@g4 leftLayer=rightLayer
+			@g5 leftStyle=rightStyle
+			@g6 leftId=rightId
+			@g7 leftAttr=two
+			@g8 rightAttr=one
+		then
+			@a0 phase ≔ chosen
+			@a1 winner ≔ leftWins
+			@a2 selected ≔ TRUE
+		end
+
+	event attrR_c1_c2
+		refines sort
+		where
+			@g0 phase=pending
+			@g1 inheritKeyword=FALSE
+			@g2 leftApplies=TRUE
+			@g3 rightApplies=TRUE
+			@g4 leftLayer=rightLayer
+			@g5 leftStyle=rightStyle
+			@g6 leftId=rightId
+			@g7 leftAttr=one
+			@g8 rightAttr=two
+		then
+			@a0 phase ≔ chosen
+			@a1 winner ≔ rightWins
+			@a2 selected ≔ TRUE
+		end
+
+	event attrL_c2_c0
+		refines sort
+		where
+			@g0 phase=pending
+			@g1 inheritKeyword=FALSE
+			@g2 leftApplies=TRUE
+			@g3 rightApplies=TRUE
+			@g4 leftLayer=rightLayer
+			@g5 leftStyle=rightStyle
+			@g6 leftId=rightId
+			@g7 leftAttr=two
+			@g8 rightAttr=zero
+		then
+			@a0 phase ≔ chosen
+			@a1 winner ≔ leftWins
+			@a2 selected ≔ TRUE
+		end
+
+	event attrR_c0_c2
+		refines sort
+		where
+			@g0 phase=pending
+			@g1 inheritKeyword=FALSE
+			@g2 leftApplies=TRUE
+			@g3 rightApplies=TRUE
+			@g4 leftLayer=rightLayer
+			@g5 leftStyle=rightStyle
+			@g6 leftId=rightId
+			@g7 leftAttr=zero
+			@g8 rightAttr=two
+		then
+			@a0 phase ≔ chosen
+			@a1 winner ≔ rightWins
+			@a2 selected ≔ TRUE
+		end
+
+	event attrL_c1_c0
+		refines sort
+		where
+			@g0 phase=pending
+			@g1 inheritKeyword=FALSE
+			@g2 leftApplies=TRUE
+			@g3 rightApplies=TRUE
+			@g4 leftLayer=rightLayer
+			@g5 leftStyle=rightStyle
+			@g6 leftId=rightId
+			@g7 leftAttr=one
+			@g8 rightAttr=zero
+		then
+			@a0 phase ≔ chosen
+			@a1 winner ≔ leftWins
+			@a2 selected ≔ TRUE
+		end
+
+	event attrR_c0_c1
+		refines sort
+		where
+			@g0 phase=pending
+			@g1 inheritKeyword=FALSE
+			@g2 leftApplies=TRUE
+			@g3 rightApplies=TRUE
+			@g4 leftLayer=rightLayer
+			@g5 leftStyle=rightStyle
+			@g6 leftId=rightId
+			@g7 leftAttr=zero
+			@g8 rightAttr=one
+		then
+			@a0 phase ≔ chosen
+			@a1 winner ≔ rightWins
+			@a2 selected ≔ TRUE
+		end
+
+	event elemL_c2_c1
+		refines sort
+		where
+			@g0 phase=pending
+			@g1 inheritKeyword=FALSE
+			@g2 leftApplies=TRUE
+			@g3 rightApplies=TRUE
+			@g4 leftLayer=rightLayer
+			@g5 leftStyle=rightStyle
+			@g6 leftId=rightId
+			@g7 leftAttr=rightAttr
+			@g8 leftElem=two
+			@g9 rightElem=one
+		then
+			@a0 phase ≔ chosen
+			@a1 winner ≔ leftWins
+			@a2 selected ≔ TRUE
+		end
+
+	event elemR_c1_c2
+		refines sort
+		where
+			@g0 phase=pending
+			@g1 inheritKeyword=FALSE
+			@g2 leftApplies=TRUE
+			@g3 rightApplies=TRUE
+			@g4 leftLayer=rightLayer
+			@g5 leftStyle=rightStyle
+			@g6 leftId=rightId
+			@g7 leftAttr=rightAttr
+			@g8 leftElem=one
+			@g9 rightElem=two
+		then
+			@a0 phase ≔ chosen
+			@a1 winner ≔ rightWins
+			@a2 selected ≔ TRUE
+		end
+
+	event elemL_c2_c0
+		refines sort
+		where
+			@g0 phase=pending
+			@g1 inheritKeyword=FALSE
+			@g2 leftApplies=TRUE
+			@g3 rightApplies=TRUE
+			@g4 leftLayer=rightLayer
+			@g5 leftStyle=rightStyle
+			@g6 leftId=rightId
+			@g7 leftAttr=rightAttr
+			@g8 leftElem=two
+			@g9 rightElem=zero
+		then
+			@a0 phase ≔ chosen
+			@a1 winner ≔ leftWins
+			@a2 selected ≔ TRUE
+		end
+
+	event elemR_c0_c2
+		refines sort
+		where
+			@g0 phase=pending
+			@g1 inheritKeyword=FALSE
+			@g2 leftApplies=TRUE
+			@g3 rightApplies=TRUE
+			@g4 leftLayer=rightLayer
+			@g5 leftStyle=rightStyle
+			@g6 leftId=rightId
+			@g7 leftAttr=rightAttr
+			@g8 leftElem=zero
+			@g9 rightElem=two
+		then
+			@a0 phase ≔ chosen
+			@a1 winner ≔ rightWins
+			@a2 selected ≔ TRUE
+		end
+
+	event elemL_c1_c0
+		refines sort
+		where
+			@g0 phase=pending
+			@g1 inheritKeyword=FALSE
+			@g2 leftApplies=TRUE
+			@g3 rightApplies=TRUE
+			@g4 leftLayer=rightLayer
+			@g5 leftStyle=rightStyle
+			@g6 leftId=rightId
+			@g7 leftAttr=rightAttr
+			@g8 leftElem=one
+			@g9 rightElem=zero
+		then
+			@a0 phase ≔ chosen
+			@a1 winner ≔ leftWins
+			@a2 selected ≔ TRUE
+		end
+
+	event elemR_c0_c1
+		refines sort
+		where
+			@g0 phase=pending
+			@g1 inheritKeyword=FALSE
+			@g2 leftApplies=TRUE
+			@g3 rightApplies=TRUE
+			@g4 leftLayer=rightLayer
+			@g5 leftStyle=rightStyle
+			@g6 leftId=rightId
+			@g7 leftAttr=rightAttr
+			@g8 leftElem=zero
+			@g9 rightElem=one
+		then
+			@a0 phase ≔ chosen
+			@a1 winner ≔ rightWins
+			@a2 selected ≔ TRUE
+		end
+
+	event orderRight
+		refines sort
+		where
+			@g0 phase=pending
+			@g1 inheritKeyword=FALSE
+			@g2 leftApplies=TRUE
+			@g3 rightApplies=TRUE
+			@g4 leftLayer=rightLayer
+			@g5 leftStyle=rightStyle
+			@g6 leftId=rightId
+			@g7 leftAttr=rightAttr
+			@g8 leftElem=rightElem
+			@g9 rightIsLatter=TRUE
+		then
+			@a0 phase ≔ chosen
+			@a1 winner ≔ rightWins
+			@a2 selected ≔ TRUE
+		end
+
+	event orderLeft
+		refines sort
+		where
+			@g0 phase=pending
+			@g1 inheritKeyword=FALSE
+			@g2 leftApplies=TRUE
+			@g3 rightApplies=TRUE
+			@g4 leftLayer=rightLayer
+			@g5 leftStyle=rightStyle
+			@g6 leftId=rightId
+			@g7 leftAttr=rightAttr
+			@g8 leftElem=rightElem
+			@g9 rightIsLatter=FALSE
+		then
+			@a0 phase ≔ chosen
+			@a1 winner ≔ leftWins
+			@a2 selected ≔ TRUE
+		end
+
+	event INITIALISATION
+		then
+			@init_phase phase ≔ pending
+			@init_winner winner ≔ initialValue
+			@init_selected selected ≔ FALSE
+			@init_inheritKeyword inheritKeyword :∈ BOOL
+			@init_leftApplies leftApplies :∈ BOOL
+			@init_rightApplies rightApplies :∈ BOOL
+			@init_hintApplies hintApplies :∈ BOOL
+			@init_propertyInherits propertyInherits :∈ BOOL
+			@init_rightIsLatter rightIsLatter :∈ BOOL
+			@init_leftLayer leftLayer :∈ Layer
+			@init_rightLayer rightLayer :∈ Layer
+			@init_leftStyle leftStyle :∈ StyleRank
+			@init_rightStyle rightStyle :∈ StyleRank
+			@init_leftId leftId :∈ Count
+			@init_rightId rightId :∈ Count
+			@init_leftAttr leftAttr :∈ Count
+			@init_rightAttr rightAttr :∈ Count
+			@init_leftElem leftElem :∈ Count
+			@init_rightElem rightElem :∈ Count
+		end
+
+end

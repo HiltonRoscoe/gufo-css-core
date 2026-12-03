@@ -1,0 +1,236 @@
+machine Box1 /* Concrete section 9.7 and the absolute used value. */
+
+refines Box
+
+sees BoxCtx
+
+variables
+	phase
+	scheme
+	computedDisplay
+	used
+	selected
+	specifiedNone
+	positionAbs
+	floatSet
+	specifiedInlineTable
+	specifiedBlockified
+	specifiedListItem
+	isRoot
+
+invariants
+	@typing_phase phase∈Phase
+	@typing_scheme scheme∈Scheme
+	@typing_display computedDisplay∈Display
+	@typing_used used∈Used
+	@typing_selected selected∈BOOL
+	@typing_specifiedNone specifiedNone∈BOOL
+	@typing_positionAbs positionAbs∈BOOL
+	@typing_floatSet floatSet∈BOOL
+	@typing_specifiedInlineTable specifiedInlineTable∈BOOL
+	@typing_specifiedBlockified specifiedBlockified∈BOOL
+	@typing_specifiedListItem specifiedListItem∈BOOL
+	@typing_isRoot isRoot∈BOOL
+	@glue phase=chosen⇔selected=TRUE
+
+events
+	event noBox
+		refines generate
+		where
+			@g0 phase=pending
+			@g1 specifiedNone=TRUE
+		then
+			@a0 phase ≔ chosen
+			@a1 scheme ≔ suppressed
+			@a2 computedDisplay ≔ displayNone
+			@a3 used ≔ absolute
+			@a4 selected ≔ TRUE
+		end
+
+	event absTable
+		refines generate
+		where
+			@g0 phase=pending
+			@g1 specifiedNone=FALSE
+			@g2 positionAbs=TRUE
+			@g3 specifiedInlineTable=TRUE
+			@g4 specifiedBlockified=FALSE
+		then
+			@a0 phase ≔ chosen
+			@a1 scheme ≔ positioned
+			@a2 computedDisplay ≔ displayTable
+			@a3 used ≔ absolute
+			@a4 selected ≔ TRUE
+		end
+
+	event absBlock
+		refines generate
+		where
+			@g0 phase=pending
+			@g1 specifiedNone=FALSE
+			@g2 positionAbs=TRUE
+			@g3 specifiedInlineTable=FALSE
+			@g4 specifiedBlockified=TRUE
+		then
+			@a0 phase ≔ chosen
+			@a1 scheme ≔ positioned
+			@a2 computedDisplay ≔ displayBlock
+			@a3 used ≔ absolute
+			@a4 selected ≔ TRUE
+		end
+
+	event absOther
+		refines generate
+		where
+			@g0 phase=pending
+			@g1 specifiedNone=FALSE
+			@g2 positionAbs=TRUE
+			@g3 specifiedInlineTable=FALSE
+			@g4 specifiedBlockified=FALSE
+		then
+			@a0 phase ≔ chosen
+			@a1 scheme ≔ positioned
+			@a2 computedDisplay ≔ displayAsSpecified
+			@a3 used ≔ absolute
+			@a4 selected ≔ TRUE
+		end
+
+	event floatTable
+		refines generate
+		where
+			@g0 phase=pending
+			@g1 specifiedNone=FALSE
+			@g2 positionAbs=FALSE
+			@g3 floatSet=TRUE
+			@g4 specifiedInlineTable=TRUE
+			@g5 specifiedBlockified=FALSE
+		then
+			@a0 phase ≔ chosen
+			@a1 scheme ≔ floated
+			@a2 computedDisplay ≔ displayTable
+			@a3 used ≔ absolute
+			@a4 selected ≔ TRUE
+		end
+
+	event floatBlock
+		refines generate
+		where
+			@g0 phase=pending
+			@g1 specifiedNone=FALSE
+			@g2 positionAbs=FALSE
+			@g3 floatSet=TRUE
+			@g4 specifiedInlineTable=FALSE
+			@g5 specifiedBlockified=TRUE
+		then
+			@a0 phase ≔ chosen
+			@a1 scheme ≔ floated
+			@a2 computedDisplay ≔ displayBlock
+			@a3 used ≔ absolute
+			@a4 selected ≔ TRUE
+		end
+
+	event floatOther
+		refines generate
+		where
+			@g0 phase=pending
+			@g1 specifiedNone=FALSE
+			@g2 positionAbs=FALSE
+			@g3 floatSet=TRUE
+			@g4 specifiedInlineTable=FALSE
+			@g5 specifiedBlockified=FALSE
+		then
+			@a0 phase ≔ chosen
+			@a1 scheme ≔ floated
+			@a2 computedDisplay ≔ displayAsSpecified
+			@a3 used ≔ absolute
+			@a4 selected ≔ TRUE
+		end
+
+	event rootTable
+		refines generate
+		where
+			@g0 phase=pending
+			@g1 specifiedNone=FALSE
+			@g2 positionAbs=FALSE
+			@g3 floatSet=FALSE
+			@g4 isRoot=TRUE
+			@g5 specifiedInlineTable=TRUE
+			@g6 specifiedBlockified=FALSE
+		then
+			@a0 phase ≔ chosen
+			@a1 scheme ≔ inFlow
+			@a2 computedDisplay ≔ displayTable
+			@a3 used ≔ absolute
+			@a4 selected ≔ TRUE
+		end
+
+	event rootBlock
+		refines generate
+		where
+			@g0 phase=pending
+			@g1 specifiedNone=FALSE
+			@g2 positionAbs=FALSE
+			@g3 floatSet=FALSE
+			@g4 isRoot=TRUE
+			@g5 specifiedInlineTable=FALSE
+			@g6 specifiedBlockified=TRUE
+		then
+			@a0 phase ≔ chosen
+			@a1 scheme ≔ inFlow
+			@a2 computedDisplay ≔ displayBlock
+			@a3 used ≔ absolute
+			@a4 selected ≔ TRUE
+		end
+
+	event rootOther
+		refines generate
+		where
+			@g0 phase=pending
+			@g1 specifiedNone=FALSE
+			@g2 positionAbs=FALSE
+			@g3 floatSet=FALSE
+			@g4 isRoot=TRUE
+			@g5 specifiedInlineTable=FALSE
+			@g6 specifiedBlockified=FALSE
+			@g7 specifiedListItem=FALSE
+		then
+			@a0 phase ≔ chosen
+			@a1 scheme ≔ inFlow
+			@a2 computedDisplay ≔ displayAsSpecified
+			@a3 used ≔ absolute
+			@a4 selected ≔ TRUE
+		end
+
+	event inFlow
+		refines generate
+		where
+			@g0 phase=pending
+			@g1 specifiedNone=FALSE
+			@g2 positionAbs=FALSE
+			@g3 floatSet=FALSE
+			@g4 isRoot=FALSE
+		then
+			@a0 phase ≔ chosen
+			@a1 scheme ≔ inFlow
+			@a2 computedDisplay ≔ displayAsSpecified
+			@a3 used ≔ absolute
+			@a4 selected ≔ TRUE
+		end
+
+	event INITIALISATION
+		then
+			@init_phase phase ≔ pending
+			@init_scheme scheme ≔ suppressed
+			@init_display computedDisplay ≔ displayNone
+			@init_used used ≔ pendingUsed
+			@init_selected selected ≔ FALSE
+			@init_specifiedNone specifiedNone :∈ BOOL
+			@init_positionAbs positionAbs :∈ BOOL
+			@init_floatSet floatSet :∈ BOOL
+			@init_specifiedInlineTable specifiedInlineTable :∈ BOOL
+			@init_specifiedBlockified specifiedBlockified :∈ BOOL
+			@init_specifiedListItem specifiedListItem :∈ BOOL
+			@init_isRoot isRoot :∈ BOOL
+		end
+
+end

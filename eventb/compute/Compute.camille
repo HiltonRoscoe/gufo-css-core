@@ -1,0 +1,28 @@
+machine Compute /* During the cascade, a specified value becomes a computed value. */
+
+sees ComputeCtx
+
+variables
+	phase
+	result
+
+invariants
+	@typing_phase phase∈Phase
+	@typing_result result∈Result
+
+events
+	event resolve
+		where
+			@g0 phase=pending
+		then
+			@a0 phase ≔ resolved
+			@a1 result :∈ {absolutized, keptSpecified}
+		end
+
+	event INITIALISATION
+		then
+			@init_phase phase ≔ pending
+			@init_result result ≔ keptSpecified
+		end
+
+end

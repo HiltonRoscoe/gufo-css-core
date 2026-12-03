@@ -1,0 +1,17 @@
+context ComputeCtx /* Machine state for resolving a specified value to a computed value. */
+
+sets
+	Phase
+	Result
+
+constants
+	pending
+	resolved
+	absolutized
+	keptSpecified
+
+axioms
+	@phases partition(Phase,{pending},{resolved})
+	@results partition(Result,{absolutized},{keptSpecified})
+
+end
