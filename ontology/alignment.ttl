@@ -1,0 +1,28 @@
+@prefix css: <https://hiltonroscoe.com/ns/gufo/css#> .
+@prefix xml1: <https://hiltonroscoe.com/ns/gufo/xml#> .
+@prefix uri: <https://hiltonroscoe.com/ns/gufo/uri#> .
+@prefix markup: <https://hiltonroscoe.com/ns/gufo/markup#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix dc: <http://purl.org/dc/elements/1.1/> .
+
+<https://hiltonroscoe.com/ns/gufo/css/alignment> a owl:Ontology ;
+    owl:imports <https://hiltonroscoe.com/ns/gufo/markup#> ;
+    dc:title "gUFO-CSS Core Modules alignment"@en ;
+    rdfs:comment """
+        Alignment only. The gate does not load this file. It does not import
+        https://hiltonroscoe.com/ns/gufo/xml# or https://hiltonroscoe.com/ns/gufo/uri#.
+        It does not declare markup:alignsWith. The triples are not subclass
+        axioms.
+
+        css:StyledElement aligns with xml1:Element. This owner axiom is false
+        of the CSS class: an xml1:Element is delimited by tags that are not
+        omitted. A CSS styled element may be an HTML 4.01 element.
+
+        css:UriValue aligns with uri:URI. This owner axiom is false of the
+        CSS class: a uri:URI matches the URI production, which requires a
+        scheme. A CSS URI value may be a relative reference.
+    """@en .
+
+css:StyledElement markup:alignsWith xml1:Element .
+css:UriValue markup:alignsWith uri:URI .

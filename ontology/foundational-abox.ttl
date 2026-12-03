@@ -1,0 +1,8 @@
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix dc: <http://purl.org/dc/elements/1.1/> .
+
+<https://hiltonroscoe.com/ns/gufo/css#foundational-abox> a owl:Ontology ;
+    owl:imports <http://purl.org/nemo/gufo#> ;
+    dc:title "gUFO-CSS Core Modules spine examples"@en ;
+    rdfs:comment "Spine A-box. No domain class and no individual. Domain individuals are in ontology/language-abox.ttl. This file does not import the spine IRI: the gate copies axioms into the spine ontology."@en .

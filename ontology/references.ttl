@@ -1,0 +1,250 @@
+@prefix css: <https://hiltonroscoe.com/ns/gufo/css#> .
+@prefix cit: <https://hiltonroscoe.com/ns/gufo/citation#> .
+@prefix markup: <https://hiltonroscoe.com/ns/gufo/markup#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix dc: <http://purl.org/dc/elements/1.1/> .
+
+<https://hiltonroscoe.com/ns/gufo/css/references> a owl:Ontology ;
+    owl:imports <https://hiltonroscoe.com/ns/gufo/citation#> , <https://hiltonroscoe.com/ns/gufo/css#> ;
+    dc:title "gUFO-CSS Core Modules citation records"@en ;
+    rdfs:comment """
+        Citation records. The gate does not load this file. Predicates are
+        https://hiltonroscoe.com/ns/gufo/citation#citedEdition,
+        modeledBy, and modeledEdition. They are not redeclared here.
+        A reasoned module does not import this file.
+    """@en .
+
+<https://hiltonroscoe.com/ns/gufo/css#> cit:modeledEdition "Cascading Style Sheets Level 2 Revision 1 (CSS 2.1), W3C Recommendation 07 June 2011, edited in place 12 April 2016 and 07 December 2021" .
+
+# T2. Earlier editions of the modeled text.
+css:refCss2_1998 a markup:ReferencedPublication ;
+    rdfs:label "CSS Level 2, 12 May 1998"@en ;
+    cit:citedEdition "Cascading Style Sheets, level 2, W3C Recommendation 12 May 1998" ;
+    cit:modeledBy <https://hiltonroscoe.com/ns/gufo/css#> ;
+    rdfs:comment "T2. The 1998 Recommendation is not the modeled edition. Citation. The spine does not import another ontology."@en .
+
+css:refCss2_2008 a markup:ReferencedPublication ;
+    rdfs:label "CSS 2.1, 11 April 2008"@en ;
+    cit:citedEdition "Cascading Style Sheets Level 2 Revision 1, W3C Recommendation 11 April 2008" ;
+    cit:modeledBy <https://hiltonroscoe.com/ns/gufo/css#> ;
+    rdfs:comment "T2. The 11 April 2008 Recommendation is an earlier edition of the tracks document. Citation."@en .
+
+css:refCssColorPr2010 a markup:ReferencedPublication ;
+    rdfs:label "CSS Color 3, Proposed Recommendation 28 October 2010"@en ;
+    cit:citedEdition "CSS Color Module Level 3, W3C Proposed Recommendation 28 October 2010" ;
+    cit:modeledBy <https://hiltonroscoe.com/ns/gufo/css#> ;
+    rdfs:comment "T2. The color module axiomatized here is the Recommendation of 18 January 2022. The Proposed Recommendation is an earlier edition. Citation."@en .
+
+css:refMediaQueriesCr2010 a markup:ReferencedPublication ;
+    rdfs:label "Media Queries, Candidate Recommendation 27 July 2010"@en ;
+    cit:citedEdition "Media Queries, W3C Candidate Recommendation 27 July 2010" ;
+    cit:modeledBy <https://hiltonroscoe.com/ns/gufo/css#> ;
+    rdfs:comment "T2. The media-query module axiomatized here is the Recommendation of 19 June 2012. The 2010 Candidate Recommendation is an earlier edition. Citation."@en .
+
+<https://hiltonroscoe.com/ns/gufo/sgml#> cit:modeledEdition "ISO 8879:1986 (E), first edition 1986-10-15, with Technical Corrigendum 1:1996 and Technical Corrigendum 2:1999" .
+
+css:refIso8879 a markup:ReferencedPublication ;
+    rdfs:label "ISO 8879:1986"@en ;
+    cit:citedEdition "ISO 8879:1986(E): Information processing — Text and Office Systems — Standard Generalized Markup Language (SGML), 1986" ;
+    cit:modeledBy <https://hiltonroscoe.com/ns/gufo/sgml#> ;
+    rdfs:comment "T2. gufo-sgml models ISO 8879:1986 together with Cor.1:1996 and Cor.2:1999. The cited edition is the 1986 text alone. Citation. No import. CSS has no SGML element."@en .
+
+# T5. Editions match. The construct row is alignment, not an import.
+# modeledBy is omitted so this file does not claim the import row.
+css:refXml10 a markup:ReferencedPublication ;
+    rdfs:label "XML 1.0 Fifth Edition"@en ;
+    cit:citedEdition "Extensible Markup Language (XML) 1.0 (Fifth Edition), W3C Recommendation 26 November 2008" ;
+    rdfs:comment "T5. Editions match gufo-xml. Related, different identity. css:StyledElement aligns with xml1:Element. Not a subclass. Not an import."@en .
+
+css:refRfc3986 a markup:ReferencedPublication ;
+    rdfs:label "RFC 3986"@en ;
+    cit:citedEdition "RFC 3986, STD 66, Uniform Resource Identifier (URI): Generic Syntax, January 2005" ;
+    rdfs:comment "T5. Editions match the URI ontology. Related, different identity. css:UriValue aligns with uri:URI. A CSS URI value may be a relative reference. Not a subclass. Not an import."@en .
+
+# T4. No same-idea construct, or no ontology on main.
+css:refHtml401 a markup:ReferencedPublication ;
+    rdfs:label "HTML 4.01"@en ;
+    cit:citedEdition "HTML 4.01 Specification, W3C Recommendation 24 December 1999" ;
+    rdfs:comment "T4. No ontology. A styled element may be an HTML element. That does not import an HTML ontology."@en .
+
+css:refXmlns a markup:ReferencedPublication ;
+    rdfs:label "Namespaces in XML 1.0"@en ;
+    cit:citedEdition "Namespaces in XML 1.0 (Third Edition), W3C Recommendation 8 December 2009" ;
+    rdfs:comment "T4. Editions match gufo-xmlns. CSS 2.1 names the document and has no namespace construct. Citation. No import."@en .
+
+css:refDom a markup:ReferencedPublication ;
+    rdfs:label "DOM Level 3 Core"@en ;
+    cit:citedEdition "Document Object Model (DOM) Level 3 Core Specification, W3C Recommendation 7 April 2004" ;
+    rdfs:comment "T4. Informative. gufo-dom is a wave-10 repository and is not on main. Citation. No import."@en .
+
+css:refSelectors a markup:ReferencedPublication ;
+    rdfs:label "Selectors, 15 December 2009"@en ;
+    cit:citedEdition "Selectors, W3C Proposed Recommendation 15 December 2009" ;
+    rdfs:comment "T4. Informative. gufo-selectors is a wave-10 repository, is not on main, and tracks the Recommendation of 6 November 2018. css:Selector is the CSS 2.1 selector. Citation. No import."@en .
+
+css:refCss1 a markup:ReferencedPublication ;
+    rdfs:label "CSS Level 1"@en ;
+    cit:citedEdition "Cascading Style Sheets, level 1, W3C Recommendation 17 December 1996, revised 11 January 1999" ;
+    rdfs:comment "T4. No ontology of that edition. Citation."@en .
+
+css:refRfc2119 a markup:ReferencedPublication ;
+    rdfs:label "RFC 2119"@en ;
+    cit:citedEdition "RFC 2119, Key words for use in RFCs to Indicate Requirement Levels, March 1997" ;
+    rdfs:comment "T4. The extractor uses these words. Citation. No import."@en .
+
+css:refRfc2045 a markup:ReferencedPublication ;
+    rdfs:label "RFC 2045"@en ;
+    cit:citedEdition "RFC 2045, Multipurpose Internet Mail Extensions, November 1996" ;
+    rdfs:comment "T4. Citation."@en .
+
+css:refRfc2318 a markup:ReferencedPublication ;
+    rdfs:label "RFC 2318"@en ;
+    cit:citedEdition "RFC 2318, The text/css Media Type, March 1998" ;
+    rdfs:comment "T4. Citation."@en .
+
+css:refRfc2616 a markup:ReferencedPublication ;
+    rdfs:label "RFC 2616"@en ;
+    cit:citedEdition "RFC 2616, Hypertext Transfer Protocol — HTTP/1.1, June 1999" ;
+    rdfs:comment "T4. Citation."@en .
+
+css:refUnicode a markup:ReferencedPublication ;
+    rdfs:label "Unicode 6.0.0"@en ;
+    cit:citedEdition "The Unicode Standard, Version 6.0.0, 2011, and as updated from time to time" ;
+    rdfs:comment "T4. The bibliography says the edition is updated from time to time, so it is not one modeled edition. Citation."@en .
+
+css:refUax9 a markup:ReferencedPublication ;
+    rdfs:label "UAX #9"@en ;
+    cit:citedEdition "Unicode Standard Annex #9, The Bidirectional Algorithm, 27 September 2010; the bibliography URL is the undated latest report" ;
+    rdfs:comment "T4. The entry points at the undated latest report, so the strings do not name one modeled edition. The bidirectional algorithm is recorded. Citation."@en .
+
+css:refIso10646 a markup:ReferencedPublication ;
+    rdfs:label "ISO/IEC 10646-1:2003"@en ;
+    cit:citedEdition "ISO/IEC 10646-1:2003, Information technology — Universal Multiple-Octet Coded Character Set (UCS) — Part 1: Architecture and Basic Multilingual Plane" ;
+    rdfs:comment "T4. Citation. The character repertoire is not re-axiomatized here."@en .
+
+css:refCie a markup:ReferencedPublication ;
+    rdfs:label "CIE 15:2004"@en ;
+    cit:citedEdition "CIE 15:2004, Colorimetry, 3rd Edition" ;
+    rdfs:comment "T4. Citation. Color-matching numbers are an expressivity limit of OWL 2 DL."@en .
+
+css:refIcc a markup:ReferencedPublication ;
+    rdfs:label "ICC.1:2004-10"@en ;
+    cit:citedEdition "ICC.1:2004-10, Image technology colour management — Architecture, profile format, and data structure" ;
+    rdfs:comment "T4. Citation."@en .
+
+css:refSrgb a markup:ReferencedPublication ;
+    rdfs:label "IEC 61966-2-1"@en ;
+    cit:citedEdition "IEC 61966-2-1:1999, Multimedia systems and equipment — Colour measurement and management — Part 2-1: Colour management — Default RGB colour space — sRGB" ;
+    rdfs:comment "T4. Citation."@en .
+
+css:refPng a markup:ReferencedPublication ;
+    rdfs:label "PNG Second Edition"@en ;
+    cit:citedEdition "Portable Network Graphics (PNG) Specification (Second Edition), W3C Recommendation 10 November 2003" ;
+    rdfs:comment "T4. The cited edition is not PNG 3. Citation. No import."@en .
+
+css:refUaag a markup:ReferencedPublication ;
+    rdfs:label "UAAG 1.0"@en ;
+    cit:citedEdition "User Agent Accessibility Guidelines 1.0, W3C Recommendation 17 December 2002" ;
+    rdfs:comment "T4. Citation."@en .
+
+css:refYacc a markup:ReferencedPublication ;
+    rdfs:label "YACC"@en ;
+    cit:citedEdition "YACC, Johnson, 1975" ;
+    rdfs:comment "T4. Citation. The grammar appendix names the tool."@en .
+
+css:refFlex a markup:ReferencedPublication ;
+    rdfs:label "Flex 2.3.7"@en ;
+    cit:citedEdition "Flex 2.3.7" ;
+    rdfs:comment "T4. Citation."@en .
+
+css:refCssLists a markup:ReferencedPublication ;
+    rdfs:label "CSS3 lists"@en ;
+    cit:citedEdition "CSS3 module: Lists, W3C Working Draft 7 November 2002" ;
+    rdfs:comment "T4. Informative. Citation."@en .
+
+css:refCssSpeech2011 a markup:ReferencedPublication ;
+    rdfs:label "CSS3 Speech, 19 April 2011"@en ;
+    cit:citedEdition "CSS3 Speech Module, W3C Working Draft 19 April 2011" ;
+    rdfs:comment "T4. The family member pinned here is the Candidate Recommendation Draft of 14 February 2023, and it is recorded rather than axiomatized. Citation."@en .
+
+css:refMathml a markup:ReferencedPublication ;
+    rdfs:label "MathML 3.0"@en ;
+    cit:citedEdition "Mathematical Markup Language (MathML) Version 3.0, W3C Recommendation 21 October 2010" ;
+    rdfs:comment "T4. Informative. Not the MathML Core draft tracked by another repository. Citation. No import."@en .
+
+css:refP3p a markup:ReferencedPublication ;
+    rdfs:label "P3P 1.0"@en ;
+    cit:citedEdition "The Platform for Privacy Preferences 1.0 (P3P1.0) Specification, W3C Recommendation 16 April 2002" ;
+    rdfs:comment "T4. Citation."@en .
+
+css:refBcp47 a markup:ReferencedPublication ;
+    rdfs:label "BCP 47"@en ;
+    cit:citedEdition "BCP 47, Tags for Identifying Languages, September 2009" ;
+    rdfs:comment "T4. CSS 2.1 does not define a language-tag class. Citation. No import."@en .
+
+css:refSvg a markup:ReferencedPublication ;
+    rdfs:label "SVG 1.1"@en ;
+    cit:citedEdition "Scalable Vector Graphics (SVG) 1.1 Specification, W3C Recommendation 14 January 2003" ;
+    rdfs:comment "T4. Citation."@en .
+
+css:refWcag a markup:ReferencedPublication ;
+    rdfs:label "WCAG 2.0"@en ;
+    cit:citedEdition "Web Content Accessibility Guidelines (WCAG) 2.0, W3C Recommendation 11 December 2008" ;
+    rdfs:comment "T4. Citation."@en .
+
+css:refXhtml a markup:ReferencedPublication ;
+    rdfs:label "XHTML 1.0"@en ;
+    cit:citedEdition "XHTML 1.0, the bibliography entry for the undated latest TR" ;
+    rdfs:comment "T4. The entry says to use the latest version, which is not one modeled edition. Citation."@en .
+
+css:refXmlId a markup:ReferencedPublication ;
+    rdfs:label "xml:id"@en ;
+    cit:citedEdition "xml:id Version 1.0, W3C Recommendation 9 September 2005" ;
+    rdfs:comment "T4. CSS 2.1 names the document and has no xml:id construct. Citation. No import."@en .
+
+# Family drafts recorded in this repository. Not axiomatized.
+css:refDisplay3 a markup:ReferencedPublication ;
+    rdfs:label "CSS Display 3"@en ;
+    cit:citedEdition "CSS Display Module Level 3, W3C Candidate Recommendation Draft 5 June 2026" ;
+    rdfs:comment "Recorded family draft. Not the tracks edition."@en .
+
+css:refValues4 a markup:ReferencedPublication ;
+    rdfs:label "CSS Values 4"@en ;
+    cit:citedEdition "CSS Values and Units Module Level 4, W3C Working Draft 12 March 2024" ;
+    rdfs:comment "Recorded family draft. Not the tracks edition."@en .
+
+css:refText4 a markup:ReferencedPublication ;
+    rdfs:label "CSS Text 4"@en ;
+    cit:citedEdition "CSS Text Module Level 4, W3C Working Draft 14 August 2026" ;
+    rdfs:comment "Recorded family draft. Not the tracks edition."@en .
+
+css:refPosition3 a markup:ReferencedPublication ;
+    rdfs:label "CSS Position 3"@en ;
+    cit:citedEdition "CSS Positioned Layout Module Level 3, W3C Working Draft 7 October 2025" ;
+    rdfs:comment "Recorded family draft. Not the tracks edition."@en .
+
+css:refCascade4 a markup:ReferencedPublication ;
+    rdfs:label "CSS Cascade 4"@en ;
+    cit:citedEdition "CSS Cascading and Inheritance Level 4, W3C Candidate Recommendation 13 January 2022" ;
+    rdfs:comment "Recorded family draft. Not the tracks edition."@en .
+
+css:refWritingModes4 a markup:ReferencedPublication ;
+    rdfs:label "CSS Writing Modes 4"@en ;
+    cit:citedEdition "CSS Writing Modes Level 4, W3C Candidate Recommendation 30 July 2019" ;
+    rdfs:comment "Recorded family draft. The Level 3 Recommendation is the module axiomatized here."@en .
+
+css:refFontsEd a markup:ReferencedPublication ;
+    rdfs:label "CSS Fonts editor draft"@en ;
+    cit:citedEdition "CSS Fonts Module, editor draft at https://drafts.csswg.org/css-fonts/, fetched 3 December 2026, undated latest" ;
+    rdfs:comment "Recorded. An undated latest draft is not a dated edition. The CSS 2.1 font properties stay in this ontology."@en .
+
+css:refSpeech1 a markup:ReferencedPublication ;
+    rdfs:label "CSS Speech 1"@en ;
+    cit:citedEdition "CSS Speech Module Level 1, W3C Candidate Recommendation Draft 14 February 2023" ;
+    rdfs:comment "Recorded family draft. The CSS 2.1 aural chapter is the text this ontology encodes for speech."@en .
+
+css:refMediaQueriesEd a markup:ReferencedPublication ;
+    rdfs:label "css3-mediaqueries editor draft"@en ;
+    cit:citedEdition "https://drafts.csswg.org/css3-mediaqueries/, which returned HTTP 404 on 3 December 2026" ;
+    rdfs:comment "Cited and not pinned. The Media Queries Recommendation of 19 June 2012 is the pinned module."@en .

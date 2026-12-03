@@ -1,0 +1,1856 @@
+FILE references/cr-css-cascade-4-20220113.html
+SECTIONS
+title		CSS Cascading and Inheritance Level 4
+abstract	title	 Abstract 
+status	title	 Status of this document 
+contents	title	Table of Contents
+intro	title	 1.    Introduction   
+placement	intro	 1.1.    Module Interactions   
+at-import	title	 2.    Importing Style Sheets: the  @import  rule   
+conditional-import	at-import	 2.1.    Conditional  @import  Rules   
+import-processing	at-import	 2.2.    Processing Stylesheet Imports   
+content-type	at-import	 2.3.    Content-Type of CSS Style Sheets   
+shorthand	title	 3.    Shorthand Properties   
+aliasing	shorthand	 3.1.    Property Aliasing   
+all-shorthand	shorthand	 3.2.    Resetting All Properties: the  all  property   
+value-stages	title	 4.    Value Processing   
+declared	value-stages	 4.1.    Declared Values   
+value-aliasing	declared	 4.1.1.    Value Aliasing   
+cascaded	value-stages	 4.2.    Cascaded Values   
+specified	value-stages	 4.3.    Specified Values   
+computed	value-stages	 4.4.    Computed Values   
+used	value-stages	 4.5.    Used Values   
+applies-to	used	 4.5.1.    Applicable Properties   
+actual	value-stages	 4.6.    Actual Values   
+stages-examples	value-stages	 4.7.    Examples   
+filtering	title	 5.    Filtering   
+cascading	title	 6.    Cascading   
+cascade-sort	cascading	 6.1.    Cascade Sorting Order   
+cascading-origins	cascading	 6.2.    Cascading Origins   
+importance	cascading	 6.3.    Important Declarations: the  !important  annotation   
+preshint	cascading	 6.4.    Precedence of Non-CSS Presentational Hints   
+defaulting	title	 7.    Defaulting   
+initial-values	defaulting	 7.1.    Initial Values   
+inheriting	defaulting	 7.2.    Inheritance   
+defaulting-keywords	defaulting	 7.3.    Explicit Defaulting   
+initial	defaulting-keywords	 7.3.1.    Resetting a Property: the  initial  keyword   
+inherit	defaulting-keywords	 7.3.2.    Explicit Inheritance: the  inherit  keyword   
+inherit-initial	defaulting-keywords	 7.3.3.    Erasing All Declarations: the  unset  keyword   
+default	defaulting-keywords	 7.3.4.    Rolling Back Cascade Origins: the  revert  keyword   
+changes	title	 8.    Changes   
+changes-2021-10	changes	 8.1.    Changes since the 15 Oct 2021 Working Draft   
+changes-2018	changes	 8.2.    Changes Since the 28 August 2018 Candidate Recommendation   
+changes-2016	changes	 8.3.    Changes Since the 14 January 2016 Candidate Recommendation   
+changes-2015	changes	 8.4.    Changes Since the 21 April 2015 Working Draft   
+additions-l3	changes	 8.5.    Additions Since Level 3   
+changes-2	changes	 8.6.    Additions Since Level 2   
+acknowledgments	title	 Acknowledgments   
+priv-sec	title	  Privacy and Security Considerations   
+w3c-conformance	title	  Conformance   
+w3c-conventions	w3c-conformance	  Document conventions   
+w3c-conformance-classes	w3c-conformance	  Conformance classes   
+w3c-partial	w3c-conformance	  Partial implementations   
+w3c-conform-future-proofing	w3c-partial	  Implementations of Unstable and Proprietary Features   
+w3c-testing	w3c-conformance	  Non-experimental implementations   
+w3c-cr-exit-criteria	w3c-conformance	  CR exit criteria   
+index	title	 Index   
+index-defined-here	index	 Terms defined by this specification   
+index-defined-elsewhere	index	 Terms defined by reference   
+references	title	 References   
+normative	references	 Normative References   
+informative	references	 Informative References   
+property-index	title	 Property Index   
+PRODUCTIONS
+PROVISIONS
+w3c-conventions	MUST	The key words “MUST”, “MUST NOT”, “REQUIRED”, “SHALL”, “SHALL NOT”, “SHOULD”, “SHOULD NOT”, “RECOMMENDED”, “MAY”, and “OPTIONAL” in the normative parts of this document are to be interpreted as described in RFC 2119.
+w3c-conventions	MUST	Advisements are normative sections styled to evoke special attention and are set apart from other normative text with <strong class="advisement"> , like this: UAs MUST provide an accessible alternative.
+FILE references/cr-css-writing-modes-4-20190730.html
+SECTIONS
+title		CSS Writing Modes Level 4
+subtitle	title	 W3C Candidate Recommendation,  30 July 2019  
+abstract	title	 Abstract 
+status	title	 Status of this document 
+contents	title	Table of Contents
+text-flow	title	 1.    Introduction to Writing Modes   
+placement	text-flow	 1.1.    Module Interactions   
+values	text-flow	 1.2.    Value Types and Terminology   
+text-direction	title	 2.    Inline Direction and Bidirectionality   
+direction	text-direction	 2.1.    Specifying Directionality: the  direction  property   
+unicode-bidi	text-direction	 2.2.    Embeddings and Overrides: the  unicode-bidi  property   
+bidi-example	text-direction	 2.3.    Example of Bidirectional Text   
+bidi-algo	text-direction	 2.4.    Applying the Bidirectional Reordering Algorithm   
+bidi-para-direction	bidi-algo	 2.4.1.    Bidi Paragraph Embedding Levels   
+bidi-control-codes	bidi-algo	 2.4.2.    CSS–Unicode Bidi Control Translation, Text Reordering   
+bidi-atomic-inlines	bidi-algo	 2.4.3.    Bidi Treatment of Atomic Inlines   
+bidi-embedding-breaks	bidi-algo	 2.4.4.    Paragraph Breaks Within Embeddings and Isolates   
+bidi-box-model	bidi-algo	 2.4.5.    Reordering-induced Box Fragmentation   
+bidi-fragmentation	bidi-box-model	 2.4.5.1.    Conditions of Reordering-induced Box Fragmentation   
+bidi-fragment-boxes	bidi-box-model	 2.4.5.2.    Box Model of Reordering-induced Box Fragments   
+vertical-modes	title	 3.    Vertical Writing Modes   
+vertical-intro	vertical-modes	 3.1.    Introduction to Vertical Writing   
+block-flow	vertical-modes	 3.2.    Block Flow Direction: the  writing-mode  property   
+svg-writing-mode	block-flow	 3.2.1.    Obsolete SVG1.1  writing-mode  Values   
+svg-writing-mode-css	svg-writing-mode	 3.2.1.1.    Supporting SVG1.1  writing-mode  values in CSS syntax   
+svg-writing-mode-markup	svg-writing-mode	 3.2.1.2.    Supporting SVG1.1  writing-mode  values in presentational attributes   
+inline-alignment	title	 4.    Inline-level Alignment   
+intro-baselines	inline-alignment	 4.1.    Introduction to Baselines   
+text-baselines	inline-alignment	 4.2.    Text Baselines   
+replaced-baselines	inline-alignment	 4.3.    Atomic Inline Baselines   
+baseline-alignment	inline-alignment	 4.4.    Baseline Alignment   
+intro-text-layout	title	 5.    Introduction to Vertical Text Layout   
+text-orientation	intro-text-layout	 5.1.    Orienting Text: the  text-orientation  property   
+vertical-font-features	text-orientation	 5.1.1.    Vertical Typesetting and Font Features   
+vertical-orientations	text-orientation	 5.1.2.    Mixed Vertical Orientations   
+glyph-orientation	text-orientation	 5.1.3.    Obsolete: the SVG1.1  glyph-orientation-vertical  property   
+abstract-box	title	 6.    Abstract Box Terminology   
+abstract-axes	abstract-box	 6.1.    Abstract Dimensions   
+logical-directions	abstract-box	 6.2.    Flow-relative Directions   
+line-directions	abstract-box	 6.3.    Line-relative Directions   
+logical-to-physical	abstract-box	 6.4.    Abstract-to-Physical Mappings   
+abstract-layout	title	 7.    Abstract Box Layout   
+vertical-layout	abstract-layout	 7.1.    Principles of Layout in Vertical Writing Modes   
+dimension-mapping	abstract-layout	 7.2.    Dimensional Mapping   
+orthogonal-flows	abstract-layout	 7.3.    Orthogonal Flows   
+orthogonal-auto	orthogonal-flows	 7.3.1.    Available Space in Orthogonal Flows   
+auto-multicol	orthogonal-flows	 7.3.2.    Auto-sizing Block Containers in Orthogonal Flows   
+orthogonal-layout	orthogonal-flows	 7.3.3.    Auto-sizing Other Orthogonal Flow Roots   
+orthogonal-pagination	orthogonal-flows	 7.3.4.    Fragmenting Orthogonal Flows   
+logical-direction-layout	abstract-layout	 7.4.    Flow-Relative Mappings   
+line-mappings	abstract-layout	 7.5.    Line-Relative Mappings   
+physical-only	abstract-layout	 7.6.    Purely Physical Mappings   
+principal-flow	title	 8.    The Principal Writing Mode   
+icb	principal-flow	 8.1.    Propagation to the Initial Containing Block   
+page-direction	principal-flow	 8.2.    Page Flow: the page progression direction   
+text-combine	title	 9.    Glyph Composition   
+text-combine-upright	text-combine	 9.1.    Horizontal-in-Vertical Composition: the  text-combine-upright  property   
+text-combine-runs	text-combine-upright	 9.1.1.    Text Run Rules   
+text-combine-layout	text-combine-upright	 9.1.2.    Layout Rules   
+text-combine-compression	text-combine-upright	 9.1.3.    Compression Rules   
+text-combine-fullwidth	text-combine-compression	 9.1.3.1.    Full-width Characters   
+priv-sec	title	 10.   Privacy and Security Considerations   
+changes	title	 Changes   
+changes-201805	changes	  Changes since the  May 2018 CSS Writing Modes Module Level 4 Candidate Recommendation    
+additions	changes	  New in Level 4   
+acknowledgements	title	  Acknowledgements   
+script-orientations	title	 Appendix A: Vertical Scripts in Unicode   
+conformance	title	  Conformance   
+document-conventions	conformance	  Document conventions   
+conform-classes	conformance	  Conformance classes   
+conform-responsible	conformance	  Requirements for Responsible Implementation of CSS   
+conform-partial	conform-responsible	  Partial Implementations   
+conform-future-proofing	conform-responsible	  Implementations of Unstable and Proprietary Features   
+conform-testing	conform-responsible	  Implementations of CR-level Features   
+cr-exit-criteria	conformance	  CR exit criteria   
+index	title	 Index   
+index-defined-here	index	 Terms defined by this specification   
+index-defined-elsewhere	index	 Terms defined by reference   
+references	title	 References   
+normative	references	 Normative References   
+informative	references	 Informative References   
+property-index	title	 Property Index   
+issues-index	title	 Issues Index   
+PRODUCTIONS
+PROVISIONS
+document-conventions	MUST	The key words “MUST”, “MUST NOT”, “REQUIRED”, “SHALL”, “SHALL NOT”, “SHOULD”, “SHOULD NOT”, “RECOMMENDED”, “MAY”, and “OPTIONAL” in the normative parts of this document are to be interpreted as described in RFC 2119.
+document-conventions	MUST	Advisements are normative sections styled to evoke special attention and are set apart from other normative text with <strong class="advisement"> , like this: UAs MUST provide an accessible alternative.
+FILE references/crd-css-display-3-20260605.html
+SECTIONS
+title		CSS Display Module Level 3
+abstract	title	 Abstract 
+sotd	title	 Status of this document 
+contents	title	Table of Contents
+intro	title	 1.    Introduction   
+placement	intro	 1.1.    Module interactions   
+values	intro	 1.2.    Value Definitions   
+the-display-properties	title	 2.    Box Layout Modes: the  display  property   
+outer-role	the-display-properties	 2.1.    Outer Display Roles for Flow Layout: the  block ,  inline , and  run-in  keywords   
+inner-model	the-display-properties	 2.2.    Inner Display Layout Models: the  flow ,  flow-root ,  table ,  flex ,  grid , and  ruby  keywords   
+list-items	the-display-properties	 2.3.    Generating Marker Boxes: the  list-item  keyword   
+layout-specific-display	the-display-properties	 2.4.    Layout-Internal Display Types: the  table-*  and  ruby-*  keywords   
+box-generation	the-display-properties	 2.5.    Box Generation: the  none  and  contents  keywords   
+legacy-display	the-display-properties	 2.6.    Precomposed Inline-level Display Values   
+transformations	the-display-properties	 2.7.    Automatic Box Type Transformations   
+root	the-display-properties	 2.8.    The Root Element’s Principal Box   
+order-property	title	 3.    Display Order: the  order  property   
+quiet-pubrules-1	order-property	 Computer Starter Kit   
+order-accessibility	order-property	 3.1.    Reordering and Accessibility   
+visibility	title	 4.    Invisibility: the  visibility  property   
+run-in-layout	title	 5.    Run-In Layout   
+glossary	title	  Appendix A: Glossary   
+unbox	title	  Appendix B: Effects of  display: contents  on Unusual Elements   
+unbox-html	unbox	 HTML Elements   
+unbox-svg	unbox	 SVG Elements   
+unbox-mathml	unbox	 MathML Elements   
+box-guidelines	title	  Appendix C: Box Construction Guidelines for Spec Authors   
+acknowledgments	title	  Acknowledgments   
+changes	title	  Changes   
+changes-2023	changes	  Changes Since 2023 Candidate Recommendation Snapshot   
+changes-2020	changes	  Changes Since 2020 Candidate Recommendation   
+changes-2019	changes	  Changes Since 2019 Candidate Recommendation   
+changes-wd	changes	  Changes Prior to Candidate Recommendation Status   
+priv	title	  Privacy Considerations   
+sec	priv	  Security Considerations   
+security-privacy-self-review	priv	  Self-Review Questionnaire   
+w3c-conformance	title	  Conformance   
+w3c-conventions	w3c-conformance	  Document conventions   
+w3c-conformance-classes	w3c-conformance	  Conformance classes   
+w3c-partial	w3c-conformance	  Partial implementations   
+w3c-conform-future-proofing	w3c-partial	  Implementations of Unstable and Proprietary Features   
+w3c-testing	w3c-conformance	  Non-experimental implementations   
+w3c-cr-exit-criteria	w3c-conformance	      CR exit criteria   
+index	title	 Index   
+index-defined-here	index	 Terms defined by this specification   
+index-defined-elsewhere	index	 Terms defined by reference   
+references	title	 References   
+normative	references	 Normative References   
+informative	references	 Non-Normative References   
+property-index	title	 Property Index   
+PRODUCTIONS
+PROVISIONS
+w3c-conventions	MUST	The key words “MUST”, “MUST NOT”, “REQUIRED”, “SHALL”, “SHALL NOT”, “SHOULD”, “SHOULD NOT”, “RECOMMENDED”, “MAY”, and “OPTIONAL” in the normative parts of this document are to be interpreted as described in RFC 2119.
+w3c-conventions	MUST	Advisements are normative sections styled to evoke special attention and are set apart from other normative text with <strong class="advisement"> , like this: UAs MUST provide an accessible alternative.
+FILE references/crd-css-speech-1-20230214.html
+SECTIONS
+title		CSS Speech Module Level 1
+abstract	title	 Abstract 
+sotd	title	 Status of this document 
+contents	title	Table of Contents
+intro	title	 1.    Introduction, design goals   
+background	title	 2.    Background information, CSS 2.1   
+ssml-rel	title	 3.    Relationship with SSML   
+values	ssml-rel	 3.1.    Value Definitions   
+example	title	 4.    Example   
+aural-model	title	 5.    The aural formatting model   
+mixing-props	title	 6.    Mixing properties   
+mixing-props-voice-volume	mixing-props	 6.1.    The  voice-volume  property   
+mixing-props-voice-balance	mixing-props	 6.2.    The  voice-balance  property   
+speaking-props	title	 7.    Speaking properties   
+speaking-props-speak	speaking-props	 7.1.    The  speak  property   
+speaking-props-speak-as	speaking-props	 7.2.    The  speak-as  property   
+pause-props	title	 8.    Pause properties    
+pause-props-pause-before-after	pause-props	 8.1.    The  pause-before  and  pause-after  properties   
+pause-props-pause	pause-props	 8.2.    The  pause  shorthand property   
+collapsed-pauses	pause-props	 8.3.    Collapsing pauses   
+rest-props	title	 9.    Rest properties   
+rest-props-rest-before-after	rest-props	 9.1.    The  rest-before  and  rest-after  properties   
+rest-props-rest	rest-props	 9.2.    The  rest  shorthand property   
+cue-props	title	 10.    Cue properties   
+cue-props-cue-before-after	cue-props	 10.1.    The  cue-before  and  cue-after  properties   
+cue-props-volume	cue-props	 10.2.    Relation between audio cues and speech synthesis volume levels   
+cue-props-cue	cue-props	 10.3.    The  cue  shorthand property   
+voice-char-props	title	 11.    Voice characteristic properties   
+voice-props-voice-family	voice-char-props	 11.1.    The  voice-family  property   
+voice-selection	voice-props-voice-family	 11.1.1.    Voice selection, content language   
+voice-props-voice-rate	voice-char-props	 11.2.    The  voice-rate  property   
+voice-props-voice-pitch	voice-char-props	 11.3.    The  voice-pitch  property   
+voice-props-voice-range	voice-char-props	 11.4.    The  voice-range  property   
+voice-props-voice-stress	voice-char-props	 11.5.    The  voice-stress  property   
+duration-props	title	 12.    Voice duration property   
+mixing-props-voice-duration	duration-props	 12.1.    The  voice-duration  property   
+lists	title	 13.    List items and counters styles   
+content	title	 14.    Inserted and replaced content   
+pronunciation	title	 15.    Pronunciation, phonemes    
+glossary	pronunciation	 Glossary   
+ack	title	  Appendix D — Acknowledgements   
+changes	title	  Appendix E — Changes   
+w3c-conformance	title	  Conformance   
+w3c-conventions	w3c-conformance	  Document conventions   
+w3c-conformance-classes	w3c-conformance	  Conformance classes   
+w3c-partial	w3c-conformance	  Partial implementations   
+w3c-conform-future-proofing	w3c-partial	  Implementations of Unstable and Proprietary Features   
+w3c-testing	w3c-conformance	  Non-experimental implementations   
+w3c-cr-exit-criteria	w3c-conformance	  CR exit criteria   
+index	title	 Index   
+index-defined-here	index	 Terms defined by this specification   
+index-defined-elsewhere	index	 Terms defined by reference   
+references	title	 References   
+normative	references	 Normative References   
+informative	references	 Informative References   
+property-index	title	 Property Index   
+PRODUCTIONS
+PROVISIONS
+w3c-conventions	MUST	The key words “MUST”, “MUST NOT”, “REQUIRED”, “SHALL”, “SHALL NOT”, “SHOULD”, “SHOULD NOT”, “RECOMMENDED”, “MAY”, and “OPTIONAL” in the normative parts of this document are to be interpreted as described in RFC 2119.
+w3c-conventions	MUST	Advisements are normative sections styled to evoke special attention and are set apart from other normative text with <strong class="advisement"> , like this: UAs MUST provide an accessible alternative.
+FILE references/css21/about.html
+SECTIONS
+1-about-the-css-nbsp-2-1-specification		 1 About the CSS&nbsp;2.1 Specification 
+1-1-css-nbsp-2-1-vs-css-nbsp-2	1-about-the-css-nbsp-2-1-specification	1.1  CSS&nbsp;2.1 vs CSS&nbsp;2 
+1-2-reading-the-specification	1-about-the-css-nbsp-2-1-specification	1.2  Reading the specification 
+1-3-how-the-specification-is-organized	1-about-the-css-nbsp-2-1-specification	1.3  How the specification is organized 
+1-4-conventions	1-about-the-css-nbsp-2-1-specification	1.4  Conventions 
+1-4-1-document-language-elements-and-attributes	1-4-conventions	1.4.1  Document language  elements and attributes
+1-4-2-css-property-definitions	1-4-conventions	1.4.2  CSS property definitions 
+1-4-2-1-value	1-4-2-css-property-definitions	1.4.2.1  Value 
+1-4-2-2-initial	1-4-2-css-property-definitions	1.4.2.2  Initial 
+1-4-2-3-applies-to	1-4-2-css-property-definitions	1.4.2.3  Applies to 
+1-4-2-4-inherited	1-4-2-css-property-definitions	1.4.2.4  Inherited 
+1-4-2-5-percentage-values	1-4-2-css-property-definitions	1.4.2.5  Percentage values 
+1-4-2-6-media-groups	1-4-2-css-property-definitions	1.4.2.6  Media groups 
+1-4-2-7-computed-value	1-4-2-css-property-definitions	1.4.2.7  Computed value 
+1-4-3-shorthand-properties	1-4-conventions	1.4.3  Shorthand properties 
+1-4-4-notes-and-examples	1-4-conventions	1.4.4  Notes and examples 
+1-4-5-images-and-long-descriptions	1-4-conventions	1.4.5  Images and long descriptions 
+1-5-acknowledgments	1-about-the-css-nbsp-2-1-specification	1.5  Acknowledgments 
+PRODUCTIONS
+PROVISIONS
+FILE references/css21/aural.html
+SECTIONS
+appendix-a-aural-style-sheets		 Appendix A. Aural style sheets 
+a-1-the-media-types-aural-and-speech	appendix-a-aural-style-sheets	A.1  The media types 'aural' and 'speech' 
+a-2-introduction-to-aural-style-sheets	appendix-a-aural-style-sheets	A.2  Introduction to aural style sheets 
+a-2-1-angles	a-2-introduction-to-aural-style-sheets	A.2.1  Angles 
+a-2-2-times	a-2-introduction-to-aural-style-sheets	A.2.2  Times 
+a-2-3-frequencies	a-2-introduction-to-aural-style-sheets	A.2.3  Frequencies 
+a-3-volume-properties-volume	appendix-a-aural-style-sheets	A.3  Volume properties :   'volume'  
+a-4-speaking-properties-speak	appendix-a-aural-style-sheets	A.4  Speaking properties :   'speak'  
+a-5-pause-properties-pause-before-pause-after-and-pause	appendix-a-aural-style-sheets	A.5  Pause properties :   'pause-before'  ,   'pause-after'  , and   'pause'  
+a-6-cue-properties-cue-before-cue-after-and-cue	appendix-a-aural-style-sheets	A.6  Cue properties :   'cue-before'  ,   'cue-after'  , and   'cue'  
+a-7-mixing-properties-play-during	appendix-a-aural-style-sheets	A.7  Mixing properties :   'play-during'  
+a-8-spatial-properties-azimuth-and-elevation	appendix-a-aural-style-sheets	A.8  Spatial properties :   'azimuth'   and   'elevation'   
+a-9-voice-characteristic-properties-speech-rate-voice-family-pitch-pitch-range-stress-and-richness	appendix-a-aural-style-sheets	A.9  Voice characteristic properties :   'speech-rate'  ,   'voice-family'  ,   'pitch'  ,   'pitch-range'  ,   'stress'  , and   'richness'  
+a-10-speech-properties-speak-punctuation-and-speak-numeral	appendix-a-aural-style-sheets	A.10  Speech properties :   'speak-punctuation'   and   'speak-numeral'   
+a-11-audio-rendering-of-tables	appendix-a-aural-style-sheets	A.11  Audio rendering of tables 
+a-11-1-speaking-headers-the-speak-header-property	a-11-audio-rendering-of-tables	A.11.1  Speaking headers:  the   'speak-header'   property
+seattle	appendix-a-aural-style-sheets	A.12  Sample style sheet for HTML 
+a-13-emacspeak	appendix-a-aural-style-sheets	A.13  Emacspeak 
+PRODUCTIONS
+PROVISIONS
+FILE references/css21/box.html
+SECTIONS
+8-box-model		8  Box model 
+8-1-box-dimensions	8-box-model	8.1  Box dimensions 
+8-2-example-of-margins-padding-and-borders	8-box-model	8.2  Example of margins, padding, and borders 
+8-3-margin-properties-margin-top-margin-right-margin-bottom-margin-left-and-margin	8-box-model	8.3  Margin properties :   'margin-top'  ,    'margin-right'  ,    'margin-bottom'  ,   'margin-left'  , and   'margin'  
+8-3-1-collapsing-margins	8-3-margin-properties-margin-top-margin-right-margin-bottom-margin-left-and-margin	8.3.1  Collapsing margins 
+collapsed-through	8-box-model	8.4  Padding properties :   'padding-top'  ,   'padding-right'  ,   'padding-bottom'  ,   'padding-left'  , and   'padding'   
+8-5-border-properties	8-box-model	8.5  Border properties 
+8-5-1-border-width-border-top-width-border-right-width-border-bottom-width-border-left-width-and-border-width	8-5-border-properties	8.5.1  Border width :   'border-top-width'  ,   'border-right-width'  ,   'border-bottom-width'  ,   'border-left-width'  , and   'border-width'  
+8-5-2-border-color-border-top-color-border-right-color-border-bottom-color-border-left-color-and-border-color	8-5-border-properties	8.5.2  Border color :   'border-top-color'  ,   'border-right-color'  ,   'border-bottom-color'  ,   'border-left-color'  , and   'border-color'   
+8-5-3-border-style-border-top-style-border-right-style-border-bottom-style-border-left-style-and-border-style	8-5-border-properties	8.5.3  Border style :   'border-top-style'  ,   'border-right-style'  ,   'border-bottom-style'  ,   'border-left-style'  , and   'border-style'  
+8-5-4-border-shorthand-properties-border-top-border-right-border-bottom-border-left-and-border	8-5-border-properties	8.5.4  Border shorthand properties :   'border-top'  ,   'border-right'  ,   'border-bottom'  ,   'border-left'  , and   'border'  
+8-6-the-box-model-for-inline-elements-in-bidirectional-context	8-box-model	8.6  The box model for inline elements in bidirectional context 
+PRODUCTIONS
+PROVISIONS
+FILE references/css21/cascade.html
+SECTIONS
+6-assigning-property-values-cascading-and-inheritance		 6 Assigning property values, Cascading, and Inheritance 
+6-1-specified-computed-and-actual-values	6-assigning-property-values-cascading-and-inheritance	6.1  Specified, computed, and actual values 
+6-1-1-specified-values	6-1-specified-computed-and-actual-values	6.1.1    Specified values  
+6-1-2-computed-values	6-1-specified-computed-and-actual-values	6.1.2    Computed values  
+6-1-3-used-values	6-1-specified-computed-and-actual-values	6.1.3    Used values  
+usedValue	6-1-specified-computed-and-actual-values	6.1.4    Actual values  
+6-2-inheritance	6-assigning-property-values-cascading-and-inheritance	6.2  Inheritance 
+6-2-1-the-inherit-value	6-2-inheritance	6.2.1 The   'inherit'   value
+6-3-the-import-rule	6-assigning-property-values-cascading-and-inheritance	6.3  The @import rule 
+6-4-the-cascade	6-assigning-property-values-cascading-and-inheritance	6.4  The cascade 
+6-4-1-cascading-order	6-4-the-cascade	6.4.1  Cascading order 
+6-4-2-important-rules	6-4-the-cascade	6.4.2  !important rules 
+6-4-3-calculating-a-selector-s-specificity	6-4-the-cascade	6.4.3  Calculating a selector's specificity 
+6-4-4-precedence-of-non-css-presentational-hints	6-4-the-cascade	6.4.4  Precedence of non-CSS presentational hints 
+PRODUCTIONS
+PROVISIONS
+FILE references/css21/changes.html
+SECTIONS
+appendix-c-changes		 Appendix C. Changes 
+c-1-additional-property-values	appendix-c-changes	C.1  Additional property values 
+a4.3.6	c-1-additional-property-values	 C.1.1   Section 4.3.6 Colors 
+a9.2.4	c-1-additional-property-values	 C.1.2   Section 9.2.4 The 'display' property 
+a12.2	c-1-additional-property-values	 C.1.3   Section 12.2 The 'content' property 
+a16.6	c-1-additional-property-values	 C.1.4   Section 16.6 White space: the 'white-space' property 
+a18.1	c-1-additional-property-values	 C.1.5   Section 18.1 Cursors: the 'cursor' property 
+c-2-changes	appendix-c-changes	C.2  Changes 
+c1.1	c-2-changes	 C.2.1   Section 1.1 CSS 2.1 vs CSS 2 
+c1.2	c-2-changes	 C.2.2   Section 1.2 Reading the specification 
+c1.3	c-2-changes	 C.2.3   Section 1.3 How the specification is organized 
+c1.4.2.1	c-2-changes	 C.2.4   Section 1.4.2.1 Value 
+c1.4.2.6	c-2-changes	 C.2.5   Section 1.4.2.6 Media groups 
+c1.4.2.7	c-2-changes	 C.2.6   Section 1.4.2.7 Computed value 
+c1.4.4	c-2-changes	 C.2.7   Section 1.4.4 Notes and examples 
+c1.5	c-2-changes	 C.2.8   Section 1.5 Acknowledgments 
+c3.2	c-2-changes	 C.2.9   Section 3.2 Conformance 
+c3.3	c-2-changes	 C.2.10   Section 3.3 Error Conditions 
+c4.1.1	c-2-changes	 C.2.11   Section 4.1.1 Tokenization 
+c4.1.3	c-2-changes	 C.2.12   Section 4.1.3 Characters and case 
+c4.2	c-2-changes	 C.2.13   Section 4.2 Rules for handling parsing errors 
+c4.3	c-2-changes	 C.2.14   Section 4.3 Values 
+c4.3.2	c-2-changes	 C.2.15   Section 4.3.2 Lengths 
+c4.3.4	c-2-changes	 C.2.16   Section 4.3.4 URLs and URIs 
+c4.3.5	c-2-changes	 C.2.17   Section 4.3.5 Counters 
+c4.3.6	c-2-changes	 C.2.18   Section 4.3.6 Colors 
+c4.3.8	c-2-changes	 C.2.19   Section 4.3.8 Unsupported Values 
+c4.4	c-2-changes	 C.2.20   Section 4.4 CSS style sheet representation 
+c5.8.1	c-2-changes	 C.2.21   Section 5.8.1 Matching attributes and attribute values 
+c5.8.3	c-2-changes	 C.2.22   Section 5.8.3 Class selectors 
+c5.9	c-2-changes	 C.2.23   Section 5.9 ID selectors 
+c5.10	c-2-changes	 C.2.24   Section 5.10 Pseudo-elements and pseudo-classes 
+c5.11.2	c-2-changes	 C.2.25   Section 5.11.2 The link pseudo-classes: :link and :visited 
+c5.11.4	c-2-changes	 C.2.26   Section 5.11.4 The language pseudo-class: :lang 
+c5.12.1	c-2-changes	 C.2.27   Section 5.12.1 The :first-line pseudo-element 
+c5.12.2	c-2-changes	 C.2.28   Section 5.12.2 The :first-letter pseudo-element 
+c6.1	c-2-changes	 C.2.29   Section 6.1 Specified, computed, and actual values 
+c6.4.1	c-2-changes	 C.2.30   Section 6.4.1 Cascading order 
+c6.4.3	c-2-changes	 C.2.31   Section 6.4.3 Calculating a selector's specificity 
+c6.4.4	c-2-changes	 C.2.32   Section 6.4.4 Precedence of non-CSS presentational hints 
+c7.3	c-2-changes	 C.2.33   Section 7.3 Recognized Media Types 
+c7.3.1	c-2-changes	 C.2.34   Section 7.3.1 Media Groups 
+c8.3	c-2-changes	 C.2.35   Section 8.3 Margin properties 
+c8.3.1	c-2-changes	 C.2.36   Section 8.3.1 Collapsing margins 
+c8.4	c-2-changes	 C.2.37   Section 8.4 Padding properties 
+c8.5.2	c-2-changes	 C.2.38   Section 8.5.2 Border color 
+c8.5.3	c-2-changes	 C.2.39   Section 8.5.3 Border style 
+c8.6	c-2-changes	 C.2.40   Section 8.6 The box model for inline elements in bidirectional context 
+c9.1.2	c-2-changes	 C.2.41   Section 9.1.2 Containing blocks 
+c9.2.1.1	c-2-changes	 C.2.42   Section 9.2.1.1 Anonymous block boxes 
+c9.2.2.1	c-2-changes	 C.2.43   Section 9.2.2.1 Anonymous inline boxes 
+c9.2.3	c-2-changes	 C.2.44   Section 9.2.3 Run-in boxes 
+c9.2.4	c-2-changes	 C.2.45   Section 9.2.4 The 'display' property 
+c9.3.1	c-2-changes	 C.2.46   Section 9.3.1 Choosing a positioning scheme 
+c9.3.2	c-2-changes	 C.2.47   Section 9.3.2 Box offsets 
+c9.4.1	c-2-changes	 C.2.48   Section 9.4.1 Block formatting contexts 
+c9.4.2	c-2-changes	 C.2.49   Section 9.4.2 Inline formatting context 
+c9.4.3	c-2-changes	 C.2.50   Section 9.4.3 Relative positioning 
+c9.5	c-2-changes	 C.2.51   Section 9.5 Floats 
+c9.5.1	c-2-changes	 C.2.52   Section 9.5.1 Positioning the float 
+c9.5.2	c-2-changes	 C.2.53   Section 9.5.2 Controlling flow next to floats 
+c9.7	c-2-changes	 C.2.54   Section 9.7 Relationships between 'display', 'position', and 'float' 
+c9.9	c-2-changes	 C.2.55   Section 9.9 Layered presentation 
+c9.10	c-2-changes	 C.2.56   Section 9.10 Text direction 
+c10	c-2-changes	 C.2.57   Chapter 10 Visual formatting model details 
+c10.1	c-2-changes	 C.2.58   Section 10.1 Definition of "containing block" 
+c10.2	c-2-changes	 C.2.59   Section 10.2 Content width 
+c10.3	c-2-changes	 C.2.60   Section 10.3 Calculating widths and margins 
+c10.3.2	c-2-changes	 C.2.61   Section 10.3.2 Inline, replaced elements 
+c10.3.3	c-2-changes	 C.2.62   Section 10.3.3 Block-level, non-replaced elements in normal flow 
+c10.3.4	c-2-changes	 C.2.63   Section 10.3.4 Block-level, replaced elements in normal flow 
+c10.3.5	c-2-changes	 C.2.64   Section 10.3.5 Floating, non-replaced elements 
+c10.3.6	c-2-changes	 C.2.65   Section 10.3.6 Floating, replaced elements 
+c10.3.7	c-2-changes	 C.2.66   Section 10.3.7 Absolutely positioned, non-replaced elements 
+c10.3.8	c-2-changes	 C.2.67   Section 10.3.8 Absolutely positioned, replaced elements 
+c10.4	c-2-changes	 C.2.68   Section 10.4 Minimum and maximum widths 
+c10.5	c-2-changes	 C.2.69   Section 10.5 Content height 
+c10.6	c-2-changes	 C.2.70   Section 10.6 Calculating heights and margins 
+c10.6.1	c-2-changes	 C.2.71   Section 10.6.1 Inline, non-replaced elements 
+c10.6.2	c-2-changes	 C.2.72   Section 10.6.2 Inline replaced elements, block-level replaced elements in normal flow, 'inline-block' replaced elements in normal flow and floating replaced elements 
+c10.6.3	c-2-changes	 C.2.73   Section 10.6.3 Block-level non-replaced elements in normal flow when 'overflow' computes to 'visible' 
+c10.6.4	c-2-changes	 C.2.74   Section 10.6.4 Absolutely positioned, non-replaced elements 
+c10.6.5	c-2-changes	 C.2.75   Section 10.6.5 Absolutely positioned, replaced elements 
+c10.7	c-2-changes	 C.2.76   Section 10.7 Minimum and maximum heights 
+c10.8	c-2-changes	 C.2.77   Section 10.8 Line height calculations 
+c10.8.1	c-2-changes	 C.2.78   Section 10.8.1 Leading and half-leading 
+c11.1	c-2-changes	 C.2.79   Section 11.1 Overflow and clipping 
+c11.1.1	c-2-changes	 C.2.80   Section 11.1.1 Overflow 
+c11.1.2	c-2-changes	 C.2.81   Section 11.1.2 Clipping: the 'clip' property 
+c11.2	c-2-changes	 C.2.82   Section 11.2 Visibility 
+c12	c-2-changes	 C.2.83   Chapter 12 Generated content, automatic numbering, and lists 
+c12.1	c-2-changes	 C.2.84   Section 12.1 The :before and :after pseudo-elements 
+c12.2	c-2-changes	 C.2.85   Section 12.2 The 'content' property 
+c12.3.2	c-2-changes	 C.2.86   Section 12.3.2 Inserting quotes with the 'content' property 
+c12.4	c-2-changes	 C.2.87   Section 12.4 Automatic counters and numbering 
+c12.4.1	c-2-changes	 C.2.88   Section 12.4.1 Nested counters and scope 
+c12.5	c-2-changes	 C.2.89   Section 12.5 Lists 
+c12.5.1	c-2-changes	 C.2.90   Section 12.5.1 Lists 
+c13.1	c-2-changes	 C.2.91   Chapter 13 Paged media 
+c13.2.2	c-2-changes	 C.2.92   Section 13.2.2 Page selectors 
+c13.3.1	c-2-changes	 C.2.93   Section 13.3.1 Page break properties 
+c13.3.3	c-2-changes	 C.2.94   Section 13.3.3 Allowed page breaks 
+c14.2.1	c-2-changes	 C.2.95   Section 14.2.1 Background properties 
+c14.3	c-2-changes	 C.2.96 Section 14.3 Gamma correction 
+c15	c-2-changes	 C.2.97   Chapter 15 Fonts 
+c15.2	c-2-changes	 C.2.98   Section 15.2 Font matching algorithm 
+c15.3	c-2-changes	 C.2.99   Section 15.2.2 Font family 
+c15.5	c-2-changes	 C.2.100   Section 15.5 Small-caps 
+c15.6	c-2-changes	 C.2.101   Section 15.6 Font boldness 
+c15.7	c-2-changes	 C.2.102   Section 15.7 Font size 
+c16	c-2-changes	 C.2.103   Chapter 16 Text 
+c16.2	c-2-changes	 C.2.104   Section 16.2 Alignment 
+c16.3.1	c-2-changes	 C.2.105   Section 16.3.1 Underlining, over lining, striking, and blinking 
+c16.4	c-2-changes	 C.2.106   Section 16.4 Letter and word spacing 
+c16.5	c-2-changes	 C.2.107   Section 16.5 Capitalization 
+c16.6	c-2-changes	 C.2.108   Section 16.6 White space 
+c17	c-2-changes	 C.2.109   Chapter 17 Tables 
+c17.2	c-2-changes	 C.2.110   Section 17.2 The CSS table model 
+c17.2.1	c-2-changes	 C.2.111   Section 17.2.1 Anonymous table objects 
+c17.4	c-2-changes	 C.2.112   Section 17.4 Tables in the visual formatting model 
+c17.4.1	c-2-changes	 C.2.113   Section 17.4.1 Caption position and alignment 
+c17.5	c-2-changes	 C.2.114   Section 17.5 Visual layout of table contents 
+c17.5.1	c-2-changes	 C.2.115   Section 17.5.1 Table layers and transparency 
+c17.5.2.1	c-2-changes	 C.2.116   Section 17.5.2.1 Fixed table layout 
+c17.5.2.2	c-2-changes	 C.2.117   Section 17.5.2.2 Automatic table layout 
+c17.5.3	c-2-changes	 C.2.118   Section 17.5.3 Table height algorithms 
+c17.5.4	c-2-changes	 C.2.119   Section 17.5.4 Horizontal alignment in a column 
+c17.6	c-2-changes	 C.2.120   Section 17.6 Borders 
+c17.6.1	c-2-changes	 C.2.121   Section 17.6.1 The separated borders model 
+c17.6.1.1	c-2-changes	 C.2.122   Section 17.6.1.1 Borders and Backgrounds around empty cells 
+c17.6.2	c-2-changes	 C.2.123   Section 17.6.2 The collapsing border model 
+c17.6.2.1	c-2-changes	 C.2.124   Section 17.6.2.1 Border conflict resolution 
+c18.1	c-2-changes	 C.2.125   Section 18.1 Cursors: the 'cursor' property 
+c18.4	c-2-changes	 C.2.126   Section 18.4 Dynamic outlines 
+s-12	c-2-changes	 C.2.127   Chapter 12 Generated content, automatic numbering, and lists 
+cA	c-2-changes	 C.2.128   Appendix A. Aural style sheets 
+cA.5	c-2-changes	 C.2.129   Appendix A Section 5 Pause properties 
+cA.6	c-2-changes	 C.2.130   Appendix A Section 6 Cue properties 
+cA.7	c-2-changes	 C.2.131   Appendix A Section 7 Mixing properties 
+cB	c-2-changes	 C.2.132   Appendix B Bibliography 
+other	c-2-changes	 C.2.133 Other 
+c-3-errors	appendix-c-changes	C.3  Errors 
+x-shorthand-inherit	c-3-errors	 C.3.1 Shorthand properties 
+x-applies-table	c-3-errors	 C.3.2 Applies to 
+x4.1.1	c-3-errors	 C.3.3   Section 4.1.1  (and  G2 )
+x4.1.3	c-3-errors	 C.3.4   Section 4.1.3 Characters and case 
+x4.3	c-3-errors	 C.3.5   Section 4.3 (Double sign problem) 
+x4.3.2	c-3-errors	 C.3.6   Section 4.3.2 Lengths 
+x4.3.3	c-3-errors	 C.3.7   Section 4.3.3 Percentages 
+x4.3.4	c-3-errors	 C.3.8   Section 4.3.4 URLs and URIs 
+x4.3.5	c-3-errors	 C.3.9   Section 4.3.5 Counters 
+x4.3.6	c-3-errors	 C.3.10   Section 4.3.6 Colors 
+x4.3.7	c-3-errors	 C.3.11   Section 4.3.7 Strings 
+x5.10	c-3-errors	 C.3.12   Section 5.10 Pseudo-elements and pseudo-classes 
+x6.4	c-3-errors	 C.3.13   Section 6.4 The cascade 
+x8.1	c-3-errors	 C.3.14   Section 8.1 Box Dimensions 
+x8.2	c-3-errors	 C.3.15   Section 8.2 Example of margins, padding, and borders 
+x8.5.4	c-3-errors	 C.3.16   Section 8.5.4 Border shorthand properties 
+x9.2.1	c-3-errors	 C.3.17   Section 9.2.1 Block-level elements and block boxes 
+x9.3.1	c-3-errors	 C.3.18   Section 9.3.1 Choosing a positioning scheme 
+x9.3.2	c-3-errors	 C.3.19   Section 9.3.2 Box offsets 
+x9.4.1	c-3-errors	 C.3.20   Section 9.4.1 Block formatting contexts 
+x9.4.2	c-3-errors	 C.3.21   Section 9.4.2 Inline formatting context 
+x9.4.3	c-3-errors	 C.3.22   Section 9.4.3 Relative positioning 
+x9.5	c-3-errors	 C.3.23   Section 9.5 Floats 
+x9.5.1	c-3-errors	 C.3.24   Section 9.5.1 Positioning the float 
+x9.5.2	c-3-errors	 C.3.25   Section 9.5.2 Controlling flow next to floats 
+x9.6	c-3-errors	 C.3.26   Section 9.6 Absolute positioning 
+x9.7	c-3-errors	 C.3.27   Section 9.7 Relationships between 'display', 'position', and 'float' 
+x9.10	c-3-errors	 C.3.28   Section 9.10 Text direction 
+x10.1	c-3-errors	 C.3.29   Section 10.1 Definition of "containing block" 
+x10.3.3	c-3-errors	 C.3.30   Section 10.3.3 Block-level, non-replaced elements in normal flow 
+x10.4	c-3-errors	 C.3.31   Section 10.4 Minimum and maximum widths 
+x10.6.3	c-3-errors	 C.3.32   Section 10.6.3 Block-level non-replaced elements in normal flow when 'overflow' computes to 'visible' 
+x10.7	c-3-errors	 C.3.33   Section 10.7 Minimum and maximum heights 
+x11.1.1	c-3-errors	 C.3.34   Section 11.1.1 Overflow 
+x11.1.2	c-3-errors	 C.3.35   Section 11.1.2 Clipping: the 'clip' property 
+x11.2	c-3-errors	 C.3.36   Section 11.2 Visibility 
+x12.4.2	c-3-errors	 C.3.37   Section 12.4.2 Counter styles 
+x12.6.2	c-3-errors	 C.3.38   Section 12.6.2 Lists 
+x14.2	c-3-errors	 C.3.39   Section 14.2 The background 
+x14.2.1	c-3-errors	 C.3.40   Section 14.2.1 Background properties 
+x15.2	c-3-errors	 C.3.41   Section 15.2 Font matching algorithm 
+x15.7	c-3-errors	 C.3.42   Section 15.7 Font size 
+x16.1	c-3-errors	 C.3.43   Section 16.1 Indentation 
+x16.2	c-3-errors	 C.3.44   Section 16.2 Alignment 
+x17.2	c-3-errors	 C.3.45   Section 17.2 The CSS table model 
+x17.2.1	c-3-errors	 C.3.46   Section 17.2.1 Anonymous table objects  
+x17.4	c-3-errors	 C.3.47   Section 17.4 Tables in the visual formatting model 
+x17.5	c-3-errors	 C.3.48   Section 17.5 Visual layout of table contents 
+x17.5.1	c-3-errors	 C.3.49   Section 17.5.1 Table layers and transparency 
+x17.6.1	c-3-errors	 C.3.50   Section 17.6.1 The separated borders model 
+x18.2	c-3-errors	 C.3.51   Section 18.2 System Colors 
+xE.2	c-3-errors	 C.3.52   Section E.2 Painting order 
+c-4-clarifications	appendix-c-changes	C.4  Clarifications 
+r2.1	c-4-clarifications	 C.4.1   Section 2.1 A brief CSS&nbsp;2.1 tutorial for HTML 
+r2.2	c-4-clarifications	 C.4.2   Section 2.2 A brief CSS&nbsp;2.1 tutorial for XML 
+r2.3	c-4-clarifications	 C.4.3   Section&nbsp;2.3 The CSS&nbsp;2.1 processing model 
+r3.1	c-4-clarifications	 C.4.4   Section 3.1 Definitions 
+r4.1	c-4-clarifications	 C.4.5   Section 4.1 Syntax 
+r4.1.1	c-4-clarifications	 C.4.6   Section 4.1.1 Tokenization 
+r4.1.3	c-4-clarifications	 C.4.7   Section 4.1.3 Characters and case 
+r4.1.7	c-4-clarifications	 C.4.8   Section 4.1.7 Rule sets, declaration blocks, and selectors 
+r4.2	c-4-clarifications	 C.4.9   Section 4.2 Rules for handling parsing errors 
+r4.3.1	c-4-clarifications	 C.4.10   Section 4.3.1 Integers and real numbers 
+r4.3.2	c-4-clarifications	 C.4.11   Section 4.3.2 Lengths 
+r4.3.4	c-4-clarifications	 C.4.12   Section 4.3.4 URLs and URIs 
+r5.1	c-4-clarifications	 C.4.13   Section 5.1 Pattern matching 
+r5.7	c-4-clarifications	 C.4.14   Section 5.7 Adjacent sibling selectors 
+r5.8.1	c-4-clarifications	 C.4.15   Section 5.8.1 Matching attributes and attribute values 
+r5.8.2	c-4-clarifications	 C.4.16   Section 5.8.2 Default attribute values in DTDs 
+r5.9	c-4-clarifications	 C.4.17   Section 5.9 ID selectors 
+r5.11.3	c-4-clarifications	 C.4.18   Section 5.11.3 The dynamic pseudo-classes: :hover, :active, and :focus 
+r5.11.4	c-4-clarifications	 C.4.19   Section 5.11.4 The language pseudo-class: :lang 
+r5.12.2	c-4-clarifications	 C.4.20   Section 5.12.2 The :first-letter pseudo-element 
+r6.2	c-4-clarifications	 C.4.21   Section 6.2 Inheritance 
+r6.2.1	c-4-clarifications	 C.4.22   Section 6.2.1 The 'inherit' value 
+r6.3	c-4-clarifications	 C.4.23   Section 6.3 The @import rule 
+r6.4	c-4-clarifications	 C.4.24   Section 6.4 The Cascade 
+r6.4.1	c-4-clarifications	 C.4.25   Section 6.4.1 Cascading order 
+r6.4.3	c-4-clarifications	 C.4.26   Section 6.4.3 Calculating a selector's specificity 
+r7.2.1	c-4-clarifications	 C.4.27   Section 7.2.1 The @media rule 
+r7.3	c-4-clarifications	 C.4.28   Section 7.3 Recognized media types 
+r7.3.1	c-4-clarifications	 C.4.29   Section 7.3.1 Media groups 
+r8.1	c-4-clarifications	 C.4.30   Section 8.1 Box dimensions 
+r8.3	c-4-clarifications	 C.4.31   Section 8.3 Margin properties 
+r8.3.1	c-4-clarifications	 C.4.32   Section 8.3.1 Collapsing margins 
+r8.5.3	c-4-clarifications	 C.4.33   Section 8.5.3 Border style 
+r9.1.1	c-4-clarifications	 C.4.34   Section 9.1.1 The viewport 
+r9.2.4	c-4-clarifications	 C.4.35   Section 9.2.4 The 'display' property 
+r9.3.1	c-4-clarifications	 C.4.36   Section 9.3.1 Choosing a positioning scheme 
+r9.3.2	c-4-clarifications	 C.4.37   Section 9.3.2 Box offsets 
+r9.4.2	c-4-clarifications	 C.4.38   Section 9.4.2 Inline formatting context 
+r9.4.3	c-4-clarifications	 C.4.39   Section 9.4.3 Relative positioning 
+r9.5	c-4-clarifications	 C.4.40   Section 9.5 Floats 
+r9.5.1	c-4-clarifications	 C.4.41   Section 9.5.1 Positioning the float 
+r9.5.2	c-4-clarifications	 C.4.42   Section 9.5.2 Controlling flow next to floats 
+r9.8	c-4-clarifications	 C.4.43   Section 9.8 Comparison of normal flow, floats, and absolute positioning 
+r10.1	c-4-clarifications	 C.4.44   Section 10.1 Definition of "containing block" 
+r10.2	c-4-clarifications	 C.4.45   Section 10.2 Content width 
+r10.3.3	c-4-clarifications	 C.4.46   Section 10.3.3 Block-level, non-replaced elements in normal flow 
+r10.3.8	c-4-clarifications	 C.4.47   Section 10.3.8 Absolutely positioning, replaced elements 
+r10.4	c-4-clarifications	 C.4.48   Section 10.4 Minimum and maximum widths 
+r10.6.1	c-4-clarifications	 C.4.49   Section 10.6 Calculating heights and margins 
+r10.7	c-4-clarifications	 C.4.50   Section 10.7 Minimum and maximum heights 
+r10.8	c-4-clarifications	 C.4.51   Section 10.8 Line height calculations 
+r10.8.1	c-4-clarifications	 C.4.52   Section 10.8.1 Leading and half-leading 
+r11.1	c-4-clarifications	 C.4.53   Section 11.1 Overflow and clipping 
+r11.1.1	c-4-clarifications	 C.4.54   Section 11.1.1 Overflow 
+r11.1.2	c-4-clarifications	 C.4.55   Section 11.1.2 Clipping 
+r11.2	c-4-clarifications	 C.4.56   Section 11.2 Visibility 
+r12.1	c-4-clarifications	 C.4.57   Section 12.1 The :before and :after pseudo-elements 
+r12.2	c-4-clarifications	 C.4.58   Section 12.2 The 'content' property 
+r12.3.2	c-4-clarifications	 C.4.59   Section 12.3.2 Inserting quotes with the 'content' property 
+r12.4	c-4-clarifications	 C.4.60   Section 12.4 Automatic counters and numbering 
+r12.4.3	c-4-clarifications	 C.4.61   Section 12.4.3 Counters in elements with 'display: none' 
+r14.2	c-4-clarifications	 C.4.62   Section 14.2 The background 
+r15.1	c-4-clarifications	 C.4.63   Section 15.1 Fonts Introduction 
+r15.2	c-4-clarifications	 C.4.64   Section 15.2 Font matching algorithm 
+r15.3	c-4-clarifications	 C.4.65   Section 15.2.2 Font family 
+r15.3.1	c-4-clarifications	 C.4.66   Section 15.3.1 Generic font families 
+r15.4	c-4-clarifications	 C.4.67   Section 15.4 Font styling 
+r15.5	c-4-clarifications	 C.4.68   Section 15.5 Small-caps 
+r15.6	c-4-clarifications	 C.4.69   Section 15.6 Font boldness 
+r15.7	c-4-clarifications	 C.4.70   Section 15.7 Font size 
+r16.1	c-4-clarifications	 C.4.71   Section 16.1 Indentation 
+r16.2	c-4-clarifications	 C.4.72   Section 16.2 Alignment 
+r16.3.1	c-4-clarifications	 C.4.73   Section 16.3.1 Underlining, over lining, striking, and blinking 
+r16.5	c-4-clarifications	 C.4.74   Section 16.5 Capitalization 
+r16.6	c-4-clarifications	 C.4.75   Section 16.6 White space 
+r17.1	c-4-clarifications	 C.4.76   Section 17.1 Introduction to tables 
+r17.2	c-4-clarifications	 C.4.77   Section 17.2 The CSS table model 
+r17.2.1	c-4-clarifications	 C.4.78   Section 17.2.1 Anonymous table objects 
+r17.4	c-4-clarifications	 C.4.79   Section 17.4 Tables in the visual formatting model 
+r17.5	c-4-clarifications	 C.4.80   Section 17.5 Visual layout of table contents 
+r17.5.1	c-4-clarifications	 C.4.81   Section 17.5.1 Table layers and transparency 
+r17.5.2	c-4-clarifications	 C.4.82   Section 17.5.2 Table width algorithms 
+r17.5.2.1	c-4-clarifications	 C.4.83   Section 17.5.2.1 Fixed table layout 
+r17.5.2.2	c-4-clarifications	 C.4.84   Section 17.5.2.2 Automatic table layout 
+r17.5.4	c-4-clarifications	 C.4.85   Section 17.5.4 Horizontal alignment in a column 
+r17.5.5	c-4-clarifications	 C.4.86   Section 17.5.5 Dynamic row and column effects 
+r17.6.1	c-4-clarifications	 C.4.87   Section 17.6.1 The separated borders model 
+r17.6.2	c-4-clarifications	 C.4.88   Section 17.6.2 The collapsing borders model 
+r18.2	c-4-clarifications	 C.4.89   Section 18.2 System Colors 
+r18.4	c-4-clarifications	 C.4.90   Section 18.4 Dynamic outlines 
+r18.4.1	c-4-clarifications	 C.4.91   Section 18.4.1 Outlines and the focus 
+rD	c-4-clarifications	 C.4.92   Appendix D Default style sheet for HTML 4 
+c-5-errata-since-the-candidate-recommendation-of-july-2007	appendix-c-changes	C.5  Errata since the Candidate Recommendation of July 2007 
+s.1.4.2.1	c-5-errata-since-the-candidate-recommendation-of-july-2007	 C.5.1    Section&nbsp;1.4.2.1 Value 
+s.2.3	c-5-errata-since-the-candidate-recommendation-of-july-2007	 C.5.2    Section&nbsp;2.3 The CSS&nbsp;2.1 processing model 
+s.3.1	c-5-errata-since-the-candidate-recommendation-of-july-2007	 C.5.3    Section 3.1 Definitions 
+c-5-4-section-4-1-1-tokenization	c-5-errata-since-the-candidate-recommendation-of-july-2007	 C.5.4    Section 4.1.1 Tokenization 
+s.4.1.2.2	c-5-errata-since-the-candidate-recommendation-of-july-2007	 C.5.5    Section&nbsp;4.1.2.2 Informative Historical Notes 
+s.4.1.3	c-5-errata-since-the-candidate-recommendation-of-july-2007	 C.5.6    Section&nbsp;4.1.3 Characters and case 
+s.4.1.3a	c-5-errata-since-the-candidate-recommendation-of-july-2007	 C.5.7    Section&nbsp;4.1.3 Characters and case 
+s.4.1.3b	c-5-errata-since-the-candidate-recommendation-of-july-2007	 C.5.8    Section&nbsp;4.1.3 Characters and case 
+s.4.1.3c	c-5-errata-since-the-candidate-recommendation-of-july-2007	 C.5.9    Section&nbsp;4.1.3 Characters and case 
+s.4.1.5	c-5-errata-since-the-candidate-recommendation-of-july-2007	 C.5.10    Section&nbsp;4.1.5  At-rules 
+s.4.1.7	c-5-errata-since-the-candidate-recommendation-of-july-2007	 C.5.11   Section&nbsp;4.1.7 Rule sets, declaration blocks, and selectors 
+s.4.2	c-5-errata-since-the-candidate-recommendation-of-july-2007	 C.5.12    Section&nbsp;4.2 Rules for handling parsing errors 
+s.4.2a	c-5-errata-since-the-candidate-recommendation-of-july-2007	 C.5.13    Section&nbsp;4.2 Rules for handling parsing errors 
+s.4.3.2	c-5-errata-since-the-candidate-recommendation-of-july-2007	 C.5.14    Section&nbsp;4.3.2 Lengths 
+s.4.3.5	c-5-errata-since-the-candidate-recommendation-of-july-2007	 C.5.15    Section&nbsp;4.3.5 Counters 
+s.5.8.1	c-5-errata-since-the-candidate-recommendation-of-july-2007	 C.5.16    Section&nbsp;5.8.1 Matching attributes and attribute values 
+s.5.8.2	c-5-errata-since-the-candidate-recommendation-of-july-2007	 C.5.17    Section 5.8.2 Default attribute values in DTDs 
+s.5.11.4	c-5-errata-since-the-candidate-recommendation-of-july-2007	 C.5.18    Section&nbsp;5.11.4 The language pseudo-class: :lang 
+s.5.12.3	c-5-errata-since-the-candidate-recommendation-of-july-2007	 C.5.19    Section&nbsp;5.12.3 The :before and :after pseudo-elements 
+s.6.3	c-5-errata-since-the-candidate-recommendation-of-july-2007	 C.5.20    Section&nbsp;6.3 The @import rule 
+s.6.3a	c-5-errata-since-the-candidate-recommendation-of-july-2007	 C.5.21    Section&nbsp;6.3 The @import rule 
+s.6.4.1	c-5-errata-since-the-candidate-recommendation-of-july-2007	 C.5.22    Section 6.4.1 Cascading order 
+s.6.4.1a	c-5-errata-since-the-candidate-recommendation-of-july-2007	 C.5.23    Section 6.4.1 Cascading order 
+s.7.2.1	c-5-errata-since-the-candidate-recommendation-of-july-2007	 C.5.24    Section&nbsp;7.2.1 The @media rule 
+s.8.3.1	c-5-errata-since-the-candidate-recommendation-of-july-2007	 C.5.25    Section 8.3.1 Collapsing margins 
+s.8.3.1a	c-5-errata-since-the-candidate-recommendation-of-july-2007	 C.5.26    Section 8.3.1 Collapsing margins 
+s.8.3.1b	c-5-errata-since-the-candidate-recommendation-of-july-2007	 C.5.27    Section 8.3.1 Collapsing margins 
+s.9.2.2	c-5-errata-since-the-candidate-recommendation-of-july-2007	 C.5.28    Section&nbsp;9.2.2 Inline-level elements and inline boxes 
+s.9.2.4	c-5-errata-since-the-candidate-recommendation-of-july-2007	 C.5.29    Section&nbsp;9.2.4 The 'display' property 
+s.9.3.2	c-5-errata-since-the-candidate-recommendation-of-july-2007	 C.5.30    Section&nbsp;9.3.2 Box offsets: 'top', 'right', 'bottom', 'left' 
+s.9.5	c-5-errata-since-the-candidate-recommendation-of-july-2007	 C.5.31    Section&nbsp;9.5 Floats 
+s.9.5a	c-5-errata-since-the-candidate-recommendation-of-july-2007	 C.5.32    Section&nbsp;9.5 Floats 
+s.9.5.2	c-5-errata-since-the-candidate-recommendation-of-july-2007	 C.5.33    Section&nbsp;9.5.2 Controlling flow next to floats: the 'clear' property 
+s.9.6.1	c-5-errata-since-the-candidate-recommendation-of-july-2007	 C.5.34    Section&nbsp;9.6.1 Fixed positioning 
+s.9.9.1	c-5-errata-since-the-candidate-recommendation-of-july-2007	 C.5.35    Section&nbsp;9.9.1 Specifying the stack level: the 'z-index' property 
+s.10.1	c-5-errata-since-the-candidate-recommendation-of-july-2007	 C.5.36    Section&nbsp;10.1 Definition of "containing block" 
+s.10.3	c-5-errata-since-the-candidate-recommendation-of-july-2007	 C.5.37    Section&nbsp;10.3 Calculating widths and margins 
+s.10.3.1	c-5-errata-since-the-candidate-recommendation-of-july-2007	 C.5.38    Section&nbsp;10.3.1 Inline, non-replaced elements 
+s.10.3.2	c-5-errata-since-the-candidate-recommendation-of-july-2007	 C.5.39    Section 10.3.2 Inline, replaced elements 
+s.10.3.2a	c-5-errata-since-the-candidate-recommendation-of-july-2007	 C.5.40    Section 10.3.2 Inline, replaced elements 
+s.10.3.3	c-5-errata-since-the-candidate-recommendation-of-july-2007	 C.5.41    Section&nbsp;10.3.3 Block-level, non-replaced elements in normal flow 
+s.10.3.7	c-5-errata-since-the-candidate-recommendation-of-july-2007	 C.5.42    Section&nbsp;10.3.7 Absolutely positioned, non-replaced elements 
+s.10.3.7a	c-5-errata-since-the-candidate-recommendation-of-july-2007	 C.5.43    Section&nbsp;10.3.7 Absolutely positioned, non-replaced elements 
+s.10.3.8	c-5-errata-since-the-candidate-recommendation-of-july-2007	 C.5.44    Section&nbsp;10.3.8 Absolutely positioned, replaced elements 
+s.10.3.8a	c-5-errata-since-the-candidate-recommendation-of-july-2007	 C.5.45    Section&nbsp;10.3.8 Absolutely positioned, replaced elements 
+s.10.3.8c	c-5-errata-since-the-candidate-recommendation-of-july-2007	 C.5.46    Section&nbsp;10.3.8 Absolutely positioned, replaced elements 
+s.10.5	c-5-errata-since-the-candidate-recommendation-of-july-2007	 C.5.47    Section&nbsp;10.5 Content height: the 'height' property 
+s.10.6.2	c-5-errata-since-the-candidate-recommendation-of-july-2007	 C.5.48    Section 10.6.2 Inline replaced elements [&hellip;] 
+s.10.6.4	c-5-errata-since-the-candidate-recommendation-of-july-2007	 C.5.49    Section&nbsp;10.6.4 Absolutely positioned, non-replaced elements 
+s.10.6.5	c-5-errata-since-the-candidate-recommendation-of-july-2007	 C.5.50    Section&nbsp;10.6.5 Absolutely positioned, replaced elements 
+s.10.8.1	c-5-errata-since-the-candidate-recommendation-of-july-2007	 C.5.51    Section 10.8.1 Leading and half-leading 
+s.11.1.1	c-5-errata-since-the-candidate-recommendation-of-july-2007	 C.5.52    Section&nbsp;11.1.1 Overflow: the 'overflow' property 
+s.11.1.2	c-5-errata-since-the-candidate-recommendation-of-july-2007	 C.5.53    Section&nbsp;11.1.2 Clipping: the 'clip' property 
+s.12.2	c-5-errata-since-the-candidate-recommendation-of-july-2007	 C.5.54    Section&nbsp;12.2 The 'content' property 
+s.12.4.2	c-5-errata-since-the-candidate-recommendation-of-july-2007	 C.5.55    Section&nbsp;12.4.2 Counter styles 
+s.12.5	c-5-errata-since-the-candidate-recommendation-of-july-2007	 C.5.56    Section&nbsp;12.5 Lists 
+s.12.5.1	c-5-errata-since-the-candidate-recommendation-of-july-2007	 C.5.57    Section&nbsp;12.5.1 Lists: the 'list-style-type', 'list-style-image', 'list-style-position', and 'list-style' properties 
+s.12.5.1a	c-5-errata-since-the-candidate-recommendation-of-july-2007	 C.5.58    Section&nbsp;12.5.1 Lists: the 'list-style-type', 'list-style-image', 'list-style-position', and 'list-style' properties 
+s.12.5.1b	c-5-errata-since-the-candidate-recommendation-of-july-2007	 C.5.59    Section&nbsp;12.5.1 Lists: the 'list-style-type', 'list-style-image', 'list-style-position', and 'list-style' properties 
+s.13.2	c-5-errata-since-the-candidate-recommendation-of-july-2007	 C.5.60    Section&nbsp;13.2 Page boxes: the @page rule 
+s.13.2.1.1	c-5-errata-since-the-candidate-recommendation-of-july-2007	 C.5.61    Section&nbsp;13.2.1.1 Rendering page boxes that do not fit a target sheet 
+s.13.2.3	c-5-errata-since-the-candidate-recommendation-of-july-2007	 C.5.62    Section&nbsp;13.2.3 Content outside the page box 
+s.13.3.1	c-5-errata-since-the-candidate-recommendation-of-july-2007	 C.5.63    Section&nbsp;13.3.1 Page break properties: 'page-break-before', 'page-break-after', 'page-break-inside' 
+s.13.3.1a	c-5-errata-since-the-candidate-recommendation-of-july-2007	 C.5.64    Section&nbsp;13.3.1 Page break properties: 'page-break-before', 'page-break-after', 'page-break-inside' 
+s.13.3.2	c-5-errata-since-the-candidate-recommendation-of-july-2007	 C.5.65    Section&nbsp;13.3.2 Breaks inside elements: 'orphans', 'widows' 
+s.13.3.2a	c-5-errata-since-the-candidate-recommendation-of-july-2007	 C.5.66    Section&nbsp;13.3.2 Breaks inside elements: 'orphans', 'widows' 
+s.13.3.3	c-5-errata-since-the-candidate-recommendation-of-july-2007	 C.5.67    Section&nbsp;13.3.3 Allowed page breaks 
+s.13.3.3a	c-5-errata-since-the-candidate-recommendation-of-july-2007	 C.5.68    Section&nbsp;13.3.3 Allowed page breaks 
+s.13.3.3b	c-5-errata-since-the-candidate-recommendation-of-july-2007	 C.5.69    Section&nbsp;13.3.3 Allowed page breaks 
+s.13.3.5	c-5-errata-since-the-candidate-recommendation-of-july-2007	 C.5.70    Section&nbsp;13.3.5 "Best" page breaks 
+s.14.2	c-5-errata-since-the-candidate-recommendation-of-july-2007	 C.5.71    Section&nbsp;14.2 The background 
+s.14.2a	c-5-errata-since-the-candidate-recommendation-of-july-2007	 C.5.72    Section&nbsp;14.2 The background 
+s.14.2.1a	c-5-errata-since-the-candidate-recommendation-of-july-2007	 C.5.73    Section 14.2.1 Background properties: 'background-color', 'background-image', 'background-repeat', 'background-attachment', 'background-position', and 'background' 
+s.15.6	c-5-errata-since-the-candidate-recommendation-of-july-2007	 C.5.74    Section&nbsp;15.6 Font boldness: the 'font-weight' property 
+s.16.6	c-5-errata-since-the-candidate-recommendation-of-july-2007	 C.5.75    Section&nbsp;16.6 Whitespace: the 'white-space' property 
+s.16.6.1	c-5-errata-since-the-candidate-recommendation-of-july-2007	 C.5.76    Section&nbsp;16.6.1 The 'white-space' processing model 
+s.17.2.1	c-5-errata-since-the-candidate-recommendation-of-july-2007	 C.5.77    Section 17.2.1 Anonymous table objects 
+s.17.2.1a	c-5-errata-since-the-candidate-recommendation-of-july-2007	 C.5.78    Section 17.2.1 Anonymous table objects 
+s.17.4	c-5-errata-since-the-candidate-recommendation-of-july-2007	 C.5.79    Section&nbsp;17.4 Tables in the visual formatting model 
+s.17.5.4a	c-5-errata-since-the-candidate-recommendation-of-july-2007	 C.5.80    Section&nbsp;17.5.4 Horizontal alignment in a column 
+s.18.1	c-5-errata-since-the-candidate-recommendation-of-july-2007	 C.5.81    Section&nbsp;18.1 Cursors: the 'cursor' property 
+s.B.2	c-5-errata-since-the-candidate-recommendation-of-july-2007	 C.5.82    Section B.2 Informative references 
+s.D	c-5-errata-since-the-candidate-recommendation-of-july-2007	 C.5.83    Appendix&nbsp;D. Default style sheet for HTML 4 
+s.Da	c-5-errata-since-the-candidate-recommendation-of-july-2007	 C.5.84    Appendix&nbsp;D. Default style sheet for HTML 4 
+s.E.2	c-5-errata-since-the-candidate-recommendation-of-july-2007	 C.5.85    Section E.2 Painting order 
+c-5-86-appendix-g-grammar-of-css-2-1	c-5-errata-since-the-candidate-recommendation-of-july-2007	 C.5.86    Appendix G. Grammar of CSS 2.1 
+c-5-87-section-nbsp-g-1-grammar	c-5-errata-since-the-candidate-recommendation-of-july-2007	 C.5.87    Section&nbsp;G.1 Grammar 
+c-5-88-section-g-2-lexical-scanner	c-5-errata-since-the-candidate-recommendation-of-july-2007	 C.5.88    Section G.2 Lexical scanner 
+c-5-89-section-g-2-lexical-scanner	c-5-errata-since-the-candidate-recommendation-of-july-2007	 C.5.89    Section G.2 Lexical scanner 
+c-5-90-section-nbsp-g-2-lexical-scanner	c-5-errata-since-the-candidate-recommendation-of-july-2007	 C.5.90    Section&nbsp;G.2 Lexical scanner 
+c-5-91-section-nbsp-g-2-lexical-scanner	c-5-errata-since-the-candidate-recommendation-of-july-2007	 C.5.91    Section&nbsp;G.2 Lexical scanner 
+c-5-92-appendix-nbsp-i-index	c-5-errata-since-the-candidate-recommendation-of-july-2007	 C.5.92    Appendix&nbsp;I. Index 
+c-6-errata-since-the-candidate-recommendation-of-april-2009	appendix-c-changes	C.6  Errata since the Candidate Recommendation of April 2009 
+s.4.2b	c-6-errata-since-the-candidate-recommendation-of-april-2009	 C.6.1    Section&nbsp;4.2 Rules for handling parsing errors 
+s.13.3.3c	c-6-errata-since-the-candidate-recommendation-of-april-2009	 C.6.2    Section&nbsp;13.3.3 Allowed page breaks 
+s.15.3	c-6-errata-since-the-candidate-recommendation-of-april-2009	 C.6.3    Section&nbsp;15.3 Font family: the 'font-family' property 
+s.15.3.1.1	c-6-errata-since-the-candidate-recommendation-of-april-2009	 C.6.4    Section&nbsp;15.3.1.1 serif 
+s.15.7	c-6-errata-since-the-candidate-recommendation-of-april-2009	 C.6.5    Section&nbsp;15.7 Font size: the 'font-size' property 
+s.17.5.2.1	c-6-errata-since-the-candidate-recommendation-of-april-2009	 C.6.6    Section&nbsp;17.5.2.1 Fixed table layout 
+s.17.5.3	c-6-errata-since-the-candidate-recommendation-of-april-2009	 C.6.7    Section&nbsp;17.5.3 Table height layout 
+s.Ga	c-6-errata-since-the-candidate-recommendation-of-april-2009	 C.6.8    Appendix&nbsp;G. Grammar of CSS 2.1 
+c-7-errata-since-the-candidate-recommendation-of-september-2009	appendix-c-changes	C.7  Errata since the Candidate Recommendation of September 2009 
+t.1	c-7-errata-since-the-candidate-recommendation-of-september-2009	 C.7.1    Section&nbsp;1.4.2.1 Value 
+t.3.1	c-7-errata-since-the-candidate-recommendation-of-september-2009	 C.7.2    Section&nbsp;3.1 Definitions 
+t.4.1.1	c-7-errata-since-the-candidate-recommendation-of-september-2009	 C.7.3    Section&nbsp;4.1.1 Tokenization 
+t.4.1.1a	c-7-errata-since-the-candidate-recommendation-of-september-2009	 C.7.4    Section&nbsp;4.1.1 Tokenization 
+t.4.1.1b	c-7-errata-since-the-candidate-recommendation-of-september-2009	 C.7.5    Section&nbsp;4.1.1 Tokenization 
+t.4.1.1c	c-7-errata-since-the-candidate-recommendation-of-september-2009	 C.7.6    Section&nbsp;4.1.1 Tokenization 
+t.4.1.2.2	c-7-errata-since-the-candidate-recommendation-of-september-2009	 C.7.7    Section&nbsp;4.1.2.2 Informative Historical Notes 
+t.4.1.3	c-7-errata-since-the-candidate-recommendation-of-september-2009	 C.7.8    Section&nbsp;4.1.3 Characters and case 
+t.4.1.3a	c-7-errata-since-the-candidate-recommendation-of-september-2009	 C.7.9    Section&nbsp;4.1.3 Characters and case 
+t.4.1.8	c-7-errata-since-the-candidate-recommendation-of-september-2009	 C.7.10    Section&nbsp;4.1.8 Declarations and properties 
+t.4.2	c-7-errata-since-the-candidate-recommendation-of-september-2009	 C.7.11    Section&nbsp;4.2 Rules for handling parsing errors 
+t.4.3.2	c-7-errata-since-the-candidate-recommendation-of-september-2009	 C.7.12    Section&nbsp;4.3.2 Lengths 
+t.4.3.2a	c-7-errata-since-the-candidate-recommendation-of-september-2009	 C.7.13    Section&nbsp;4.3.2 Lengths 
+t.4.3.4a	c-7-errata-since-the-candidate-recommendation-of-september-2009	 C.7.14    Section&nbsp;4.3.4 URLs and URIs 
+t.4.3.4	c-7-errata-since-the-candidate-recommendation-of-september-2009	 C.7.15    Section&nbsp;4.3.4 URLs and URIs 
+t.5.8.2	c-7-errata-since-the-candidate-recommendation-of-september-2009	 C.7.16    Section&nbsp;5.8.2 Default attribute values in DTDs 
+t.5.11.4	c-7-errata-since-the-candidate-recommendation-of-september-2009	 C.7.17    Section&nbsp;5.11.4 The language pseudo-class: :lang 
+t.5.12	c-7-errata-since-the-candidate-recommendation-of-september-2009	 C.7.18    Section&nbsp;5.12 Pseudo-elements 
+t.5.12.1	c-7-errata-since-the-candidate-recommendation-of-september-2009	 C.7.19    Section&nbsp;5.12.1 The :first-line pseudo-element 
+t.5.12.2	c-7-errata-since-the-candidate-recommendation-of-september-2009	 C.7.20    Section&nbsp;5.12.2 The :first-letter pseudo-element 
+t.6.2	c-7-errata-since-the-candidate-recommendation-of-september-2009	 C.7.21    Section&nbsp;6.2 Inheritance 
+t.6.4.4	c-7-errata-since-the-candidate-recommendation-of-september-2009	 C.7.22    Section&nbsp;6.4.4 Precedence of non-CSS presentational hints 
+t.7.3	c-7-errata-since-the-candidate-recommendation-of-september-2009	 C.7.23    Section&nbsp;7.3 Recognized media types 
+t.8.3.1	c-7-errata-since-the-candidate-recommendation-of-september-2009	 C.7.24    Section&nbsp;8.3.1 Collapsing margins 
+t.8.3.1a	c-7-errata-since-the-candidate-recommendation-of-september-2009	 C.7.25    Section&nbsp;8.3.1 Collapsing margins 
+t.9.2.1	c-7-errata-since-the-candidate-recommendation-of-september-2009	 C.7.26    Section&nbsp;9.2.1 Block-level elements and block boxes 
+t.9.2.1.1	c-7-errata-since-the-candidate-recommendation-of-september-2009	 C.7.27    Section&nbsp;9.2.1.1 Anonymous block boxes 
+t.9.2.1.1a	c-7-errata-since-the-candidate-recommendation-of-september-2009	 C.7.28    Section&nbsp;9.2.1.1 Anonymous block boxes 
+t.9.2.1.1b	c-7-errata-since-the-candidate-recommendation-of-september-2009	 C.7.29    Section&nbsp;9.2.1.1 Anonymous block boxes 
+t.9.2.1.1c	c-7-errata-since-the-candidate-recommendation-of-september-2009	 C.7.30    Section&nbsp;9.2.1.1 Anonymous block boxes 
+t.9.2.2	c-7-errata-since-the-candidate-recommendation-of-september-2009	 C.7.31    Section&nbsp;9.2.2 Inline-level elements and inline boxes 
+t.9.2.3a	c-7-errata-since-the-candidate-recommendation-of-september-2009	 C.7.32    Section&nbsp;9.2.3 Run-in boxes 
+t.9.2.4	c-7-errata-since-the-candidate-recommendation-of-september-2009	 C.7.33    Section&nbsp;9.2.4 The 'display' property 
+t.9.2.4a	c-7-errata-since-the-candidate-recommendation-of-september-2009	 C.7.34    Section&nbsp;9.2.4 The 'display' property 
+t.9.3	c-7-errata-since-the-candidate-recommendation-of-september-2009	 C.7.35    Section&nbsp;9.3 Positioning schemes 
+t.9.4	c-7-errata-since-the-candidate-recommendation-of-september-2009	 C.7.36    Section&nbsp;9.4 Normal flow 
+t.9.3.2	c-7-errata-since-the-candidate-recommendation-of-september-2009	 C.7.37    Section&nbsp;9.3.2 Box offsets: 'top', 'right', 'bottom', 'left' 
+t.9.5	c-7-errata-since-the-candidate-recommendation-of-september-2009	 C.7.38    Section&nbsp;9.5 Floats 
+t.9.5a	c-7-errata-since-the-candidate-recommendation-of-september-2009	 C.7.39    Section&nbsp;9.5 Floats 
+t.9.5.2	c-7-errata-since-the-candidate-recommendation-of-september-2009	 C.7.40    Section&nbsp;9.5.2 Controlling flow next to floats: the 'clear' property 
+t.9.5.2a	c-7-errata-since-the-candidate-recommendation-of-september-2009	 C.7.41    Section&nbsp;9.5.2 Controlling flow next to floats: the 'clear' property 
+t.9.5.2b	c-7-errata-since-the-candidate-recommendation-of-september-2009	 C.7.42    Section&nbsp;9.5.2 Controlling flow next to floats: the 'clear' property 
+t.9.5.2c	c-7-errata-since-the-candidate-recommendation-of-september-2009	 C.7.43    Section&nbsp;9.5.2 Controlling flow next to floats: the 'clear' property 
+t.14.2.1	c-7-errata-since-the-candidate-recommendation-of-september-2009	 C.7.44    Section&nbsp;14.2.1 Background properties 
+t.9.9.1	c-7-errata-since-the-candidate-recommendation-of-september-2009	 C.7.45    Section&nbsp;9.9.1 Specifying the stack level: the 'z-index' property 
+t.9.10	c-7-errata-since-the-candidate-recommendation-of-september-2009	 C.7.46    Section&nbsp;9.10 Text direction: the 'direction' and 'unicode-bidi' properties 
+t.9.10a	c-7-errata-since-the-candidate-recommendation-of-september-2009	 C.7.47    Section&nbsp;9.10 Text direction: the 'direction' and 'unicode-bidi' properties 
+t.9.10b	c-7-errata-since-the-candidate-recommendation-of-september-2009	 C.7.48    Section&nbsp;9.10 Text direction: the 'direction' and 'unicode-bidi' properties 
+t.10.1	c-7-errata-since-the-candidate-recommendation-of-september-2009	 C.7.49    Section&nbsp;10.1 Definition of "containing block" 
+t.10.2	c-7-errata-since-the-candidate-recommendation-of-september-2009	 C.7.50    Section&nbsp;10.2 Content width: the 'width' property 
+t.10.2a	c-7-errata-since-the-candidate-recommendation-of-september-2009	 C.7.51    Section&nbsp;10.2 Content width: the 'width' property 
+t.10.2b	c-7-errata-since-the-candidate-recommendation-of-september-2009	 C.7.52    Section&nbsp;10.2 Content width: the 'width' property 
+t.10.5	c-7-errata-since-the-candidate-recommendation-of-september-2009	 C.7.53    Section&nbsp;10.5 Content height: the 'height' property 
+t.10.5a	c-7-errata-since-the-candidate-recommendation-of-september-2009	 C.7.54    Section&nbsp;10.5 Content height: the 'height' property 
+t.10.6.7	c-7-errata-since-the-candidate-recommendation-of-september-2009	 C.7.55    Section&nbsp;10.6.7 'Auto' heights for block formatting context roots 
+t.10.7	c-7-errata-since-the-candidate-recommendation-of-september-2009	 C.7.56    Section&nbsp;10.7 Minimum and maximum heights: 'min-height' and 'max-height' 
+t.10.8	c-7-errata-since-the-candidate-recommendation-of-september-2009	 C.7.57   Section&nbsp;10.8 Line height calculations: the 'line-height' and 'vertical-align' properties 
+t.10.8a	c-7-errata-since-the-candidate-recommendation-of-september-2009	 C.7.58   Section&nbsp;10.8 Line height calculations: the 'line-height' and 'vertical-align' properties 
+t.10.8.1	c-7-errata-since-the-candidate-recommendation-of-september-2009	 C.7.59   Section&nbsp;10.8.1 Leading and half-leading 
+t.10.8.1a	c-7-errata-since-the-candidate-recommendation-of-september-2009	 C.7.60   Section&nbsp;10.8.1 Leading and half-leading 
+t.10.8.1b	c-7-errata-since-the-candidate-recommendation-of-september-2009	 C.7.61   Section&nbsp;10.8.1 Leading and half-leading 
+t.11.1	c-7-errata-since-the-candidate-recommendation-of-september-2009	 C.7.62    Section&nbsp;11.1 Overflow and clipping 
+t.11.1.1	c-7-errata-since-the-candidate-recommendation-of-september-2009	 C.7.63    Section&nbsp;11.1.1 Overflow: the 'overflow' property 
+t.11.1.1a	c-7-errata-since-the-candidate-recommendation-of-september-2009	 C.7.64    Section&nbsp;11.1.1 Overflow: the 'overflow' property 
+t.11.1.1b	c-7-errata-since-the-candidate-recommendation-of-september-2009	 C.7.65    Section&nbsp;11.1.1 Overflow: the 'overflow' property 
+t.11.1.2	c-7-errata-since-the-candidate-recommendation-of-september-2009	 C.7.66    Section&nbsp;11.1.2 Clipping: the 'clip' property 
+t.12.5	c-7-errata-since-the-candidate-recommendation-of-september-2009	 C.7.67    Section&nbsp;12.5 Lists 
+t.12.5.1	c-7-errata-since-the-candidate-recommendation-of-september-2009	 C.7.68    Section&nbsp;12.5.1 Lists: the 'list-style-type', 'list-style-image', 'list-style-position', and 'list-style' properties 
+t.12.5.1a	c-7-errata-since-the-candidate-recommendation-of-september-2009	 C.7.69    Section&nbsp;12.5.1 Lists: the 'list-style-type', 'list-style-image', 'list-style-position', and 'list-style' properties 
+t.12.5.1b	c-7-errata-since-the-candidate-recommendation-of-september-2009	 C.7.70    Section&nbsp;12.5.1 Lists: the 'list-style-type', 'list-style-image', 'list-style-position', and 'list-style' properties 
+t.12.5.1c	c-7-errata-since-the-candidate-recommendation-of-september-2009	 C.7.71    Section&nbsp;12.5.1 Lists: the 'list-style-type', 'list-style-image', 'list-style-position', and 'list-style' properties 
+t.12.5.1d	c-7-errata-since-the-candidate-recommendation-of-september-2009	 C.7.72    Section&nbsp;12.5.1 Lists: the 'list-style-type', 'list-style-image', 'list-style-position', and 'list-style' properties 
+t.13.2	c-7-errata-since-the-candidate-recommendation-of-september-2009	 C.7.73    Section&nbsp;13.2 Page boxes: the @page rule 
+t.13.2.2	c-7-errata-since-the-candidate-recommendation-of-september-2009	 C.7.74    Section&nbsp;13.2.2 Page selectors: selecting left, right, and first pages 
+t.13.3.2	c-7-errata-since-the-candidate-recommendation-of-september-2009	 C.7.75    Section&nbsp;13.3.2 Breaks inside elements: 'orphans', 'widows' 
+t.13.3.3	c-7-errata-since-the-candidate-recommendation-of-september-2009	 C.7.76    Section&nbsp;13.3.3 Allowed page breaks 
+t.15.3	c-7-errata-since-the-candidate-recommendation-of-september-2009	 C.7.77    Section&nbsp;15.3 Font family: the 'font-family' property 
+t.15.3.1	c-7-errata-since-the-candidate-recommendation-of-september-2009	 C.7.78    Section&nbsp;15.3.1 Generic font families 
+t.15.6	c-7-errata-since-the-candidate-recommendation-of-september-2009	 C.7.79    Section&nbsp;15.6 Font boldness: the 'font-weight' property 
+t.15.6q	c-7-errata-since-the-candidate-recommendation-of-september-2009	 C.7.80    Section&nbsp;15.6 Font boldness: the 'font-weight' property 
+t.15.7	c-7-errata-since-the-candidate-recommendation-of-september-2009	 C.7.81    Section&nbsp;15.7 Font size: the 'font-size' property 
+t.16.1	c-7-errata-since-the-candidate-recommendation-of-september-2009	 C.7.82    Section&nbsp;16.1 Indentation: the 'text-indent' property 
+t.16.1a	c-7-errata-since-the-candidate-recommendation-of-september-2009	 C.7.83    Section&nbsp;16.1 Indentation: the 'text-indent' property 
+t.16.2	c-7-errata-since-the-candidate-recommendation-of-september-2009	 C.7.84    Section&nbsp;16.2 Alignment: the 'text-align' property 
+t.16.2a	c-7-errata-since-the-candidate-recommendation-of-september-2009	 C.7.85    Section&nbsp;16.2 Alignment: the 'text-align' property 
+t.16.3.1	c-7-errata-since-the-candidate-recommendation-of-september-2009	 C.7.86    Section&nbsp;16.3.1 Underlining, overlining, striking, and blinking: the 'text-decoration' property 
+t.16.3.1a	c-7-errata-since-the-candidate-recommendation-of-september-2009	 C.7.87    Section&nbsp;16.3.1 Underlining, overlining, striking, and blinking: the 'text-decoration' property 
+t.16.4	c-7-errata-since-the-candidate-recommendation-of-september-2009	 C.7.88    Section&nbsp;16.4 Letter and word spacing: the 'letter-spacing' and 'word-spacing' properties 
+t.16.6	c-7-errata-since-the-candidate-recommendation-of-september-2009	 C.7.89    Section&nbsp;16.6 White space: the 'white-space' property 
+t.16.6.1	c-7-errata-since-the-candidate-recommendation-of-september-2009	 C.7.90    Section&nbsp;16.6.1 The 'white-space' processing model 
+t.16.6.1a	c-7-errata-since-the-candidate-recommendation-of-september-2009	 C.7.91    Section&nbsp;16.6.1 The 'white-space' processing model 
+t.16.6.1b	c-7-errata-since-the-candidate-recommendation-of-september-2009	 C.7.92    Section&nbsp;16.6.1 The 'white-space' processing model 
+t.17.2	c-7-errata-since-the-candidate-recommendation-of-september-2009	 C.7.93    Section&nbsp;17.2 The CSS table model 
+t.17.2.1	c-7-errata-since-the-candidate-recommendation-of-september-2009	 C.7.94    Section&nbsp;17.2.1 Anonymous table objects 
+t.17.2.1a	c-7-errata-since-the-candidate-recommendation-of-september-2009	 C.7.95    Section&nbsp;17.2.1 Anonymous table objects 
+t.17.4	c-7-errata-since-the-candidate-recommendation-of-september-2009	 C.7.96    Section&nbsp;17.4 Tables in the visual formatting model 
+t.17.4a	c-7-errata-since-the-candidate-recommendation-of-september-2009	 C.7.97    Section&nbsp;17.4 Tables in the visual formatting model 
+t.17.5.2.2	c-7-errata-since-the-candidate-recommendation-of-september-2009	 C.7.98    Section&nbsp;17.5.2.2 Automatic table layout 
+t.17.5.3	c-7-errata-since-the-candidate-recommendation-of-september-2009	 C.7.99    Section&nbsp;17.5.3 Table height algorithms 
+t.17.5.4	c-7-errata-since-the-candidate-recommendation-of-september-2009	 C.7.100    Section&nbsp;17.5.4 Horizontal alignment in a column 
+t.B.2	c-7-errata-since-the-candidate-recommendation-of-september-2009	 C.7.101    Section&nbsp;B.2 Informative references 
+t.D	c-7-errata-since-the-candidate-recommendation-of-september-2009	 C.7.102    Section&nbsp;D. Default style sheet for HTML 4 
+t.E.2	c-7-errata-since-the-candidate-recommendation-of-september-2009	 C.7.103    Section&nbsp;E.2 Painting order 
+t.G	c-7-errata-since-the-candidate-recommendation-of-september-2009	 C.7.104    Appendix&nbsp;G Grammar of CSS&nbsp;2.1 
+c-8-changes-since-the-working-draft-of-7-december-2010	appendix-c-changes	 C.8 Changes since the working draft of 7 December 2010 
+c-8-1-8-3-1-collapsing-margins	c-8-changes-since-the-working-draft-of-7-december-2010	 C.8.1   8.3.1 Collapsing margins 
+c-8-2-10-8-1-leading-and-half-leading	c-8-changes-since-the-working-draft-of-7-december-2010	 C.8.2   10.8.1 Leading and half-leading 
+c-8-3-10-3-calculating-widths-and-margins	c-8-changes-since-the-working-draft-of-7-december-2010	 C.8.3   10.3 Calculating widths and margins 
+c-8-4-14-3-gamma-correction	c-8-changes-since-the-working-draft-of-7-december-2010	 C.8.4 14.3 Gamma correction 
+c-8-5-11-1-2-clipping-the-clip-property	c-8-changes-since-the-working-draft-of-7-december-2010	 C.8.5   11.1.2 Clipping: the 'clip' property 
+c-8-6-9-4-2-inline-formatting-contexts	c-8-changes-since-the-working-draft-of-7-december-2010	 C.8.6   9.4.2 Inline formatting contexts 
+c-8-7-10-3-2-inline-replaced-elements	c-8-changes-since-the-working-draft-of-7-december-2010	 C.8.7   10.3.2 Inline, replaced elements 
+c-8-8-10-1-definition-of-containing-block	c-8-changes-since-the-working-draft-of-7-december-2010	 C.8.8   10.1 Definition of "containing block" 
+c-8-9-13-2-2-page-selectors-selecting-left-right-and-first-pages	c-8-changes-since-the-working-draft-of-7-december-2010	 C.8.9   13.2.2 Page selectors: selecting left, right, and first pages 
+c-8-10-8-3-1-collapsing-margins	c-8-changes-since-the-working-draft-of-7-december-2010	 C.8.10   8.3.1 Collapsing margins 
+c-8-11-10-8-line-height-calculations-the-line-height-and-vertical-align-properties	c-8-changes-since-the-working-draft-of-7-december-2010	 C.8.11   10.8 Line height calculations: the 'line-height' and 'vertical-align' properties 
+c-8-12-10-8-1-leading-and-half-leading	c-8-changes-since-the-working-draft-of-7-december-2010	 C.8.12   10.8.1 Leading and half-leading 
+c-8-13-10-6-1-inline-non-replaced-elements	c-8-changes-since-the-working-draft-of-7-december-2010	 C.8.13   10.6.1 Inline, non-replaced elements 
+c-8-14-9-5-1-positioning-the-float-the-float-property	c-8-changes-since-the-working-draft-of-7-december-2010	 C.8.14   9.5.1 Positioning the float: the 'float' property 
+c-8-15-9-2-1-1-anonymous-block-boxes	c-8-changes-since-the-working-draft-of-7-december-2010	 C.8.15   9.2.1.1 Anonymous block boxes 
+c-8-16-5-12-1-the-first-line-pseudo-element	c-8-changes-since-the-working-draft-of-7-december-2010	 C.8.16   5.12.1 The :first-line pseudo-element 
+c-8-17-16-6-white-space-the-white-space-property	c-8-changes-since-the-working-draft-of-7-december-2010	 C.8.17   16.6 White space: the 'white-space' property 
+c-8-18-12-5-1-lists-the-list-style-type-list-style-image-list-style-position-and-list-style-properties	c-8-changes-since-the-working-draft-of-7-december-2010	 C.8.18   12.5.1 Lists: the 'list-style-type', 'list-style-image', 'list-style-position', and 'list-style' properties 
+c-8-19-9-7-relationships-between-display-position-and-float	c-8-changes-since-the-working-draft-of-7-december-2010	 C.8.19   9.7 Relationships between 'display', 'position', and 'float' 
+c-8-20-9-4-2-inline-formatting-contexts	c-8-changes-since-the-working-draft-of-7-december-2010	 C.8.20   9.4.2 Inline formatting contexts 
+c-8-21-4-1-9-comments	c-8-changes-since-the-working-draft-of-7-december-2010	 C.8.21   4.1.9 Comments 
+c-8-22-12-5-1-lists-the-list-style-type-list-style-image-list-style-position-and-list-style-properties	c-8-changes-since-the-working-draft-of-7-december-2010	 C.8.22   12.5.1 Lists: the 'list-style-type', 'list-style-image', 'list-style-position', and 'list-style' properties 
+c-8-23-9-5-1-positioning-the-float-the-float-property	c-8-changes-since-the-working-draft-of-7-december-2010	 C.8.23   9.5.1 Positioning the float: the 'float' property 
+c-8-24-9-3-positioning-schemes	c-8-changes-since-the-working-draft-of-7-december-2010	 C.8.24   9.3 Positioning schemes 
+c-8-25-9-10-text-direction-the-direction-and-unicode-bidi-properties	c-8-changes-since-the-working-draft-of-7-december-2010	 C.8.25   9.10 Text direction: the 'direction' and 'unicode-bidi' properties 
+c-8-26-16-3-1-underlining-overlining-striking-and-blinking-the-text-decoration-property	c-8-changes-since-the-working-draft-of-7-december-2010	 C.8.26   16.3.1 Underlining, overlining, striking, and blinking: the 'text-decoration' property 
+c-8-27-16-3-1-underlining-overlining-striking-and-blinking-the-text-decoration-property	c-8-changes-since-the-working-draft-of-7-december-2010	 C.8.27   16.3.1 Underlining, overlining, striking, and blinking: the 'text-decoration' property 
+c-8-28-10-4-minimum-and-maximum-widths-min-width-and-max-width	c-8-changes-since-the-working-draft-of-7-december-2010	 C.8.28   10.4 Minimum and maximum widths: 'min-width' and 'max-width' 
+c-8-29-9-3-2-box-offsets-top-right-bottom-left	c-8-changes-since-the-working-draft-of-7-december-2010	 C.8.29   9.3.2 Box offsets: 'top', 'right', 'bottom', 'left' 
+c-8-30-9-2-1-1-anonymous-block-boxes	c-8-changes-since-the-working-draft-of-7-december-2010	 C.8.30   9.2.1.1 Anonymous block boxes 
+c-8-31-17-4-tables-in-the-visual-formatting-model	c-8-changes-since-the-working-draft-of-7-december-2010	 C.8.31   17.4 Tables in the visual formatting model 
+c-8-32-11-1-2-clipping-the-clip-property	c-8-changes-since-the-working-draft-of-7-december-2010	 C.8.32   11.1.2 Clipping: the 'clip' property 
+c-8-33-13-2-page-boxes-the-page-rule	c-8-changes-since-the-working-draft-of-7-december-2010	 C.8.33   13.2 Page boxes: the @page rule 
+c-8-34-4-1-1-tokenization	c-8-changes-since-the-working-draft-of-7-december-2010	 C.8.34   4.1.1 Tokenization 
+c-8-35-4-2-rules-for-handling-parsing-errors	c-8-changes-since-the-working-draft-of-7-december-2010	 C.8.35   4.2 Rules for handling parsing errors 
+c-8-36-3-1-definitions	c-8-changes-since-the-working-draft-of-7-december-2010	 C.8.36   3.1 Definitions 
+c-8-37-4-3-4-urls-and-uris	c-8-changes-since-the-working-draft-of-7-december-2010	 C.8.37   4.3.4 URLs and URIs 
+c-8-38-9-5-floats	c-8-changes-since-the-working-draft-of-7-december-2010	 C.8.38   9.5 Floats 
+c-8-39-11-1-1-overflow-the-overflow-property	c-8-changes-since-the-working-draft-of-7-december-2010	 C.8.39   11.1.1 Overflow: the 'overflow' property 
+c-8-40-9-2-1-1-anonymous-block-boxes	c-8-changes-since-the-working-draft-of-7-december-2010	 C.8.40   9.2.1.1 Anonymous block boxes 
+c-8-41-16-2-alignment-the-text-align-property	c-8-changes-since-the-working-draft-of-7-december-2010	 C.8.41   16.2 Alignment: the 'text-align' property 
+c-8-42-9-5-floats	c-8-changes-since-the-working-draft-of-7-december-2010	 C.8.42   9.5 Floats 
+c-8-43-9-4-2-inline-formatting-contexts	c-8-changes-since-the-working-draft-of-7-december-2010	 C.8.43   9.4.2 Inline formatting contexts 
+c-8-44-5-12-pseudo-elements	c-8-changes-since-the-working-draft-of-7-december-2010	 C.8.44   5.12 Pseudo-elements 
+c-8-45-9-5-floats	c-8-changes-since-the-working-draft-of-7-december-2010	 C.8.45   9.5 Floats 
+c-8-46-9-5-floats	c-8-changes-since-the-working-draft-of-7-december-2010	 C.8.46   9.5 Floats 
+c-8-47-14-2-1-background-properties-background-color-background-image-background-repeat-background-attachment-background-position-and-background	c-8-changes-since-the-working-draft-of-7-december-2010	 C.8.47   14.2.1 Background properties: 'background-color', 'background-image', 'background-repeat', 'background-attachment', 'background-position', and 'background' 
+c-8-48-9-2-4-the-display-property	c-8-changes-since-the-working-draft-of-7-december-2010	 C.8.48   9.2.4 The 'display' property 
+c-8-49-6-1-2-computed-values	c-8-changes-since-the-working-draft-of-7-december-2010	 C.8.49   6.1.2 Computed values 
+c-8-50-10-3-2-inline-replaced-elements	c-8-changes-since-the-working-draft-of-7-december-2010	 C.8.50   10.3.2 Inline, replaced elements 
+t.9.5.2d	c-8-changes-since-the-working-draft-of-7-december-2010	 C.8.51    Section&nbsp;9.5.2 Controlling flow next to floats: the 'clear' property 
+t.G.2	c-8-changes-since-the-working-draft-of-7-december-2010	 C.8.52   G.2 Lexical scanner 
+t.9.5.2e	c-8-changes-since-the-working-draft-of-7-december-2010	 C.8.53    Section&nbsp;9.5.2 Controlling flow next to floats: the 'clear' property 
+t.9.5b	c-8-changes-since-the-working-draft-of-7-december-2010	 C.8.54   9.5 Floats 
+t.10.6.3	c-8-changes-since-the-working-draft-of-7-december-2010	 C.8.55   10.6.3 Block-level non-replaced elements in normal flow when 'overflow' computes to 'visible' 
+PRODUCTIONS
+PROVISIONS
+FILE references/css21/colors.html
+SECTIONS
+14-colors-and-backgrounds		 14 Colors and Backgrounds 
+14-1-foreground-color-the-color-property	14-colors-and-backgrounds	14.1  Foreground color : the   'color'   property
+14-2-the-background	14-colors-and-backgrounds	14.2  The background 
+14-2-1-background-properties-background-color-background-image-background-repeat-background-attachment-background-position-and-background	14-2-the-background	14.2.1  Background properties :   'background-color'  ,   'background-image'  ,   'background-repeat'  ,   'background-attachment'  ,   'background-position'  , and   'background'   
+PRODUCTIONS
+PROVISIONS
+FILE references/css21/conform.html
+SECTIONS
+3-conformance-requirements-and-recommendations		 3 Conformance: Requirements and Recommendations 
+3-1-definitions	3-conformance-requirements-and-recommendations	3.1  Definitions 
+user-agent	3-conformance-requirements-and-recommendations	3.2  UA Conformance 
+3-3-error-conditions	3-conformance-requirements-and-recommendations	3.3  Error conditions 
+3-4-the-text-css-content-type	3-conformance-requirements-and-recommendations	3.4   The text/css content type  
+PRODUCTIONS
+PROVISIONS
+3-1-definitions	MUST	The key words "MUST" , "MUST NOT" , "REQUIRED" , "SHALL" , "SHALL NOT" , "SHOULD" , "SHOULD NOT" , "RECOMMENDED" , "MAY" , and "OPTIONAL" in this document are to be interpreted as described in RFC&nbsp;2119 (see [RFC2119] ).
+FILE references/css21/cover.html
+SECTIONS
+title		Cascading Style Sheets Level 2 Revision 1 (CSS&nbsp;2.1) Specification
+W3C-doctype	title	W3C Recommendation 07 June 2011, edited in place 12 April 2016 to point to new work, edited in place 07 December 2021 to correct markup.
+abstract	title	Abstract
+status-of-this-document	title	Status of this document
+quick-table-of-contents	title	 Quick Table of Contents 
+full-table-of-contents	title	 Full Table of Contents 
+PRODUCTIONS
+PROVISIONS
+FILE references/css21/fonts.html
+SECTIONS
+15-fonts		 15 Fonts 
+15-1-introduction	15-fonts	15.1  Introduction 
+15-2-font-matching-algorithm	15-fonts	15.2  Font matching algorithm 
+15-3-font-family-the-font-family-property	15-fonts	15.3  Font family : the   'font-family'   property
+15-3-1-generic-font-families	15-3-font-family-the-font-family-property	15.3.1  Generic font families 
+15-3-1-1-serif	15-3-1-generic-font-families	15.3.1.1    serif   
+15-3-1-2-sans-serif	15-3-1-generic-font-families	15.3.1.2     sans-serif   
+15-3-1-3-cursive	15-3-1-generic-font-families	15.3.1.3     cursive   
+15-3-1-4-fantasy	15-3-1-generic-font-families	15.3.1.4     fantasy   
+15-3-1-5-monospace	15-3-1-generic-font-families	15.3.1.5     monospace   
+15-4-font-styling-the-font-style-property	15-fonts	15.4  Font styling : the   'font-style'   property
+15-5-small-caps-the-font-variant-property	15-fonts	15.5  Small-caps : the   'font-variant'   property
+15-6-font-boldness-the-font-weight-property	15-fonts	15.6  Font boldness : the   'font-weight'   property
+15-7-font-size-the-font-size-property	15-fonts	15.7  Font size : the   'font-size'   property
+AutoNumber2	15-fonts	15.8  Shorthand font property : the   'font'   property
+PRODUCTIONS
+PROVISIONS
+FILE references/css21/generate.html
+SECTIONS
+12-generated-content-automatic-numbering-and-lists		12   Generated    content  , automatic   numbering  , and lists
+12-1-the-before-and-after-pseudo-elements	12-generated-content-automatic-numbering-and-lists	12.1  The    :before   and   :after   pseudo-elements
+12-2-the-content-property	12-generated-content-automatic-numbering-and-lists	12.2  The    'content'   property
+12-3-quotation-marks	12-generated-content-automatic-numbering-and-lists	12.3  Quotation marks 
+12-3-1-specifying-quotes-with-the-quotes-property	12-3-quotation-marks	12.3.1  Specifying quotes  with the   'quotes'   property
+12-3-2-inserting-quotes-with-the-content-property	12-3-quotation-marks	12.3.2  Inserting quotes  with the   'content'   property
+12-4-automatic-counters-and-numbering	12-generated-content-automatic-numbering-and-lists	12.4 Automatic   counters   and numbering
+12-4-1-nested-counters-and-scope	12-4-automatic-counters-and-numbering	12.4.1  Nested counters and scope 
+12-4-2-counter-styles	12-4-automatic-counters-and-numbering	12.4.2  Counter styles 
+12-4-3-counters-in-elements-with-display-none	12-4-automatic-counters-and-numbering	12.4.3  Counters in elements with 'display: none' 
+12-5-lists	12-generated-content-automatic-numbering-and-lists	12.5  Lists 
+12-5-1-lists-the-list-style-type-list-style-image-list-style-position-and-list-style-properties	12-5-lists	12.5.1  Lists:  the   'list-style-type'  ,   'list-style-image'  ,   'list-style-position'  , and   'list-style'   properties
+PRODUCTIONS
+PROVISIONS
+FILE references/css21/grammar.html
+SECTIONS
+appendix-g-grammar-of-css-nbsp-2-1		 Appendix G. Grammar of CSS&nbsp;2.1 
+g-1-grammar	appendix-g-grammar-of-css-nbsp-2-1	G.1  Grammar 
+g-2-lexical-scanner	appendix-g-grammar-of-css-nbsp-2-1	G.2  Lexical scanner 
+g-3-comparison-of-tokenization-in-css-nbsp-2-1-and-css1	appendix-g-grammar-of-css-nbsp-2-1	G.3  Comparison of tokenization in CSS&nbsp;2.1 and CSS1 
+g-4-implementation-note	appendix-g-grammar-of-css-nbsp-2-1	 G.4 Implementation note 
+PRODUCTIONS
+PROVISIONS
+FILE references/css21/indexlist.html
+SECTIONS
+appendix-i-index		 Appendix I. Index 
+PRODUCTIONS
+PROVISIONS
+appendix-i-index	MAY	A B C D E F G H I J K L M N O P Q R S T U V W X Y Z :active, 2 :after, 1 , 2 :before, 1 , 2 :first, 1 :first-child, 1 :first-letter, 1 :first-line, 1 :focus, 1 :hover, 1 :lang, 1 :left, 1 :link, 1 :right, 1 :visited, 1 =, 1 ~=, 1 &#124;=, 1 &nbsp; &nbsp; &nbsp; ">&nbsp; &nbsp; &nbsp; @charset, 1 , 2 , 3 "@charset", 1 @import, 1 , 2 , 3 @media, 1 , 2 @page, 1 &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; absolute length, 1 absolutely positioned element, 1 active (pseudo-class), 1 actual value, 1 adjoining margins, 1 after, 1 'all' media group, 1 ancestor, 1 <angle>, 1 , 2 definition of, 1 anonymous, 1 anonymous boxes., 1 anonymous inline boxes, 1 armenian, 1 at-rule, 1 at-rules, 1 atomic inline-level box, 1 attr(), 1 attribute, 1 'audio' media group, 1 auditory icon, 1 Author, 1 authoring tool, 1 automatic numbering, 1 'azimuth', 1 &nbsp; 'background', 1 'background-attachment', 1 'background-color', 1 'background-image', 1 'background-position', 1 'background-repeat', 1 backslash escapes, 1 before, 1 bidirectionality (bidi), 1 'bitmap' media group, 1 block, 1 block box, 1 block container box, 1 'block', definition of, 1 block-level box, 1 block-level element, 1 BOM, 1 border box, 1 border edge, 1 'border', 1 'border-bottom', 1 'border-bottom-color', 1 'border-bottom-style', 1 'border-bottom-width', 1 'border-collapse', 1 'border-color', 1 'border-left', 1 'border-left-color', 1 'border-left-style', 1 'border-left-width', 1 'border-right', 1 'border-right-color', 1 'border-right-style', 1 'border-right-width', 1 'border-spacing', 1 <border-style>, 1 <border-style>, definition of, 1 'border-style', 1 'border-top', 1 'border-top-color', 1 'border-top-style', 1 'border-top-width', 1 <border-width> definition of, 1 'border-width', 1 border of a box, 1 <bottom> definition of, 1 'bottom', 1 box border, 1 content, 1 content height, 1 content width, 1 margin, 1 overflow, 1 padding, 1 &nbsp; canvas, 1 , 2 'caption-side', 1 cascade, 1 case sensitivity, 1 character encoding, 1 default, 1 user agent's determination of, 1 child, 1 child selector, 1 circle, 1 'clear', 1 clearance, 1 'clip', 1 clipping region, 1 close-quote, 1 , 2 collapse, 1 collapse through, 1 collapsing margin, 1 color, 1 <color>, 1 , 2 definition of, 1 'color', 1 combinator, 1 comments, 1 computed value, 1 conditional import, 1 conformance, 1 , 2 consecutive, 1 containing block, 1 , 2 , 3 initial, 1 content, 1 content box, 1 content edge, 1 'content', 1 content of a box, 1 rendered, 1 'continuous' media group, 1 <counter>, 1 <counter>, definition of, 1 counter(), 1 'counter-increment', 1 'counter-reset', 1 counters, 1 'cue', 1 'cue-after', 1 'cue-before', 1 cursive, definition of, 1 'cursor', 1 &nbsp; 'dashed', 1 , 2 decimal, 1 decimal-leading-zero, 1 declaration, 1 declaration block, 1 default style sheet, 1 default character encoding, 1 descendant, 1 descendant-selectors, 1 'direction', 1 disc, 1 'display', 1 document language, 1 document tree, 1 'dotted', 1 , 2 'double', 1 , 2 drop caps, 1 DTD, 1 , 2 &nbsp; element, 1 following, 1 preceding, 1 'elevation', 1 em (unit), 1 empty, 1 'empty-cells', 1 ex (unit), 1 exact matching, 1 &nbsp; fantasy, definition of, 1 fictional tag sequence, 1 , 2 , 3 first-child, 1 first-letter, 1 first-line, 1 float rules, 1 'float', 1 flow of an element, 1 focus, 1 focus (pseudo-class), 1 following element, 1 'font', 1 'font-family', 1 'font-size', 1 'font-style', 1 'font-variant', 1 'font-weight', 1 formatting context, 1 formatting structure, 1 forward-compatible parsing, 1 <frequency>, 1 definition of, 1 &nbsp; generated content, 1 <generic-voice>, definition of, 1 georgian, 1 'grid' media group, 1 'groove', 1 , 2 &nbsp; 'height', 1 'hidden, 1 'hidden', 1 hover (pseudo-class), 1 hyphen-separated matching, 1 &nbsp; identifier, 1 identifier, definition of, 1 ignore, 1 , 2 , 3 , 4 , 5 , 6 , 7 , 8 , 9 , 10 , 11 , 12 , 13 , 14 , 15 , 16 , 17 in-flow, 1 inherit, definition of, 1 initial caps, 1 initial containing block, 1 initial value, 1 inline box, 1 'inline', definition of, 1 'inline-block', definition of, 1 inline-level box, 1 inline-level element, 1 inline-table, 1 inner edge, 1 'inset', 1 , 2 <integer>, 1 definition of, 1 'interactive media group, 1 internal table box, 1 internal table element, 1 intrinsic dimensions, 1 invert, 1 iso-10646, 1 &nbsp; &nbsp; &nbsp; LALR(1), 1 lang (pseudo-class), 1 language (human), 1 language code, 1 <left> definition of, 1 'left', 1 <length>, 1 , 2 , 3 , 4 , 5 , 6 , 7 , 8 , 9 , 10 definition of, 1 'letter-spacing', 1 ligatures, 1 line box, 1 line-box, 1 'line-height', 1 link (pseudo-class), 1 list properties, 1 'list-item', definition of, 1 'list-style', 1 'list-style-image', 1 'list-style-position', 1 'list-style-type', 1 lower-greek, 1 lower-latin, 1 lower-roman, 1 &nbsp; mapping elements to table parts, 1 margin box, 1 margin edge, 1 'margin', 1 'margin-bottom', 1 'margin-left', 1 'margin-right', 1 'margin-top', 1 <margin-width> definition of, 1 margin of a box, 1 match, 1 'max-height', 1 'max-width', 1 MAY, 1 media, 1 media group, 1 media-dependent import, 1 message entity, 1 'min-height', 1 'min-width', 1 monospace, definition of, 1 multiple declarations, 1 MUST, 1 MUST NOT, 1 &nbsp; newline, 1 no-close-quote, 1 , 2 no-open-quote, 1 , 2 none, 1 'none' as border style, 1 , 2 as display value, 1 normal, 1 <number>, 1 , 2 , 3 , 4 , 5 , 6 , 7 , 8 , 9 , 10 , 11 definition of, 1 &nbsp; open-quote, 1 , 2 OPTIONAL, 1 'orphans', 1 out of flow, 1 outer edge, 1 outline, 1 'outline', 1 'outline-color', 1 'outline-style', 1 'outline-width', 1 'outset', 1 , 2 overflow, 1 'overflow', 1 &nbsp; padding box, 1 padding edge, 1 'padding', 1 'padding-bottom', 1 'padding-left', 1 'padding-right', 1 'padding-top', 1 <padding-width> definition of, 1 padding of a box, 1 page area, 1 page box, 1 page selector, 1 'page-break-after', 1 'page-break-before', 1 'page-break-inside', 1 page-context, 1 'paged' media group, 1 parent, 1 'pause', 1 'pause-after', 1 'pause-before', 1 <percentage>, 1 , 2 , 3 , 4 , 5 , 6 , 7 , 8 , 9 , 10 definition of, 1 'pitch', 1 'pitch-range', 1 pixel, 1 'play-during', 1 'position', 1 positioned element/box, 1 positioning scheme, 1 preceding element, 1 principal block-level box, 1 proper table child, 1 proper table row parent, 1 Property, 1 property, 1 'property-name', 1 pseudo-class :first, 1 :left, 1 :right, 1 pseudo-classes, 1 :active, 1 :focus, 1 :hover, 1 :lang, 1 :link, 1 :visited, 1 pseudo-elements, 1 :after, 1 , 2 :before, 1 , 2 :first-letter, 1 :first-line, 1 , 2 &nbsp; quad width, 1 'quotes', 1 &nbsp; RECOMMENDED, 1 reference pixel, 1 relative positioning, 1 relative units, 1 rendered content, 1 replaced element, 1 REQUIRED, 1 'richness', 1 'ridge', 1 , 2 <right> definition of, 1 'right', 1 root, 1 row group box, 1 row groups, 1 rule sets, 1 run-in, 1 &nbsp; sans-serif, definition of, 1 scope, 1 screen reader, 1 selector, 1 , 2 , 3 , 4 match, 1 subject of, 1 separated borders, 1 serif, definition of, 1 SHALL, 1 SHALL NOT, 1 <shape> definition of, 1 sheet, 1 shorthand property, 1 , 2 , 3 SHOULD, 1 SHOULD NOT, 1 sibling, 1 simple selector, 1 'solid', 1 , 2 source document, 1 space-separated matching, 1 'speak', 1 'speak-header', 1 'speak-numeral', 1 'speak-punctuation', 1 <specific-voice> definition of, 1 specified value, 1 'speech' media group, 1 'speech-rate', 1 square, 1 stack level, 1 stacking context, 1 statements, 1 'static' media group, 1 'stress', 1 string, 1 <string>, 1 , 2 , 3 <string>, definition of, 1 illegal , illegal " class="index-def"> 1 style sheet, 1 subject (of selector), 1 system fonts, 1 &nbsp; table, 1 table element, 1 internal, 1 table-caption, 1 table-cell, 1 table-column, 1 table-column-group, 1 table-footer-group, 1 table-header-group, 1 'table-layout', 1 table-row, 1 table-row-group, 1 tables, 1 tabular container, 1 'tactile' media group, 1 'text-align', 1 'text-decoration', 1 'text-indent', 1 'text-transform', 1 text/css, 1 <time>, 1 definition of, 1 tokenizer, 1 <top> definition of, 1 'top', 1 type selector, 1 &nbsp; UA, 1 unicode, 1 'unicode-bidi', 1 universal selector, 1 upper-latin, 1 upper-roman, 1 <uri>, 1 , 2 , 3 , 4 , 5 , 6 , 7 definition of, 1 used value, 1 User, 1 user agent, 1 User agent (UA), 1 UTF-8, 1 &nbsp; valid style sheet, 1 validity, 1 value, 1 'vertical-align', 1 viewport, 1 'visibility', 1 visited (pseudo-class), 1 visual formatting model, 1 'visual' media group, 1 'voice-family', 1 volume, 1 'volume', 1 &nbsp; 'white-space', 1 'widows', 1 'width', 1 'word-spacing', 1 &nbsp; x-height, 1 &nbsp; &nbsp; 'z-index', 1 previous &nbsp; contents &nbsp; properties &nbsp; index &nbsp;
+FILE references/css21/intro.html
+SECTIONS
+2-introduction-to-css-nbsp-2-1		 2 Introduction to CSS&nbsp;2.1 
+2-1-a-brief-css-nbsp-2-1-tutorial-for-html	2-introduction-to-css-nbsp-2-1	2.1  A brief CSS&nbsp;2.1 tutorial for HTML 
+2-2-a-brief-css-nbsp-2-1-tutorial-for-xml	2-introduction-to-css-nbsp-2-1	2.2  A brief CSS&nbsp;2.1 tutorial for XML 
+2-3-the-css-nbsp-2-1-processing-model	2-introduction-to-css-nbsp-2-1	2.3  The CSS&nbsp;2.1 processing model 
+2-3-1-the-canvas	2-3-the-css-nbsp-2-1-processing-model	2.3.1  The canvas 
+2-3-2-css-nbsp-2-1-addressing-model	2-3-the-css-nbsp-2-1-processing-model	2.3.2  CSS&nbsp;2.1 addressing model 
+2-4-css-design-principles	2-introduction-to-css-nbsp-2-1	2.4  CSS design principles 
+PRODUCTIONS
+PROVISIONS
+FILE references/css21/leftblank.html
+SECTIONS
+appendix-h-has-been-intentionally-left-blank		  Appendix H: Has been intentionally left blank 
+PRODUCTIONS
+PROVISIONS
+FILE references/css21/media.html
+SECTIONS
+7-media-types		 7 Media types 
+7-1-introduction-to-media-types	7-media-types	7.1  Introduction to media types 
+7-2-specifying-media-dependent-style-sheets	7-media-types	7.2  Specifying media-dependent style sheets 
+7-2-1-the-media-rule	7-2-specifying-media-dependent-style-sheets	7.2.1  The @media rule 
+7-3-recognized-media-types	7-media-types	7.3  Recognized media types 
+7-3-1-media-groups	7-3-recognized-media-types	7.3.1  Media groups 
+PRODUCTIONS
+PROVISIONS
+FILE references/css21/page.html
+SECTIONS
+13-paged-media		13  Paged media 
+13-1-introduction-to-paged-media	13-paged-media	13.1  Introduction to paged media 
+13-2-page-boxes-the-page-rule	13-paged-media	13.2  Page boxes : the @page rule
+13-2-1-page-margins	13-2-page-boxes-the-page-rule	13.2.1  Page margins 
+13-2-2-page-selectors-selecting-left-right-and-first-pages	13-2-page-boxes-the-page-rule	13.2.2  Page selectors: selecting left, right, and first pages 
+13-2-3-content-outside-the-page-box	13-2-page-boxes-the-page-rule	13.2.3   Content outside the page box 
+13-3-page-breaks	13-paged-media	13.3  Page breaks 
+13-3-1-page-break-properties-page-break-before-page-break-after-page-break-inside	13-3-page-breaks	13.3.1  Page break properties :   'page-break-before'  ,   'page-break-after'  ,   'page-break-inside'   
+13-3-2-breaks-inside-elements-orphans-widows	13-3-page-breaks	13.3.2  Breaks inside elements :   'orphans'  ,   'widows'  
+13-3-3-allowed-page-breaks	13-3-page-breaks	13.3.3  Allowed page breaks 
+13-3-4-forced-page-breaks	13-3-page-breaks	13.3.4  Forced page breaks 
+13-3-5-best-page-breaks	13-3-page-breaks	13.3.5  "Best" page breaks 
+13-4-cascading-in-the-page-context	13-paged-media	13.4  Cascading in the page context 
+PRODUCTIONS
+PROVISIONS
+FILE references/css21/propidx.html
+SECTIONS
+appendix-f-full-property-table		 Appendix F. Full property table 
+PRODUCTIONS
+PROVISIONS
+FILE references/css21/refs.html
+SECTIONS
+appendix-b-bibliography		 Appendix B. Bibliography 
+b-1-normative-references	appendix-b-bibliography	B.1  Normative references 
+b-2-informative-references	appendix-b-bibliography	B.2  Informative references 
+PRODUCTIONS
+PROVISIONS
+FILE references/css21/sample.html
+SECTIONS
+appendix-d-default-style-sheet-for-html-4		 Appendix D. Default style sheet for HTML 4 
+PRODUCTIONS
+PROVISIONS
+FILE references/css21/selector.html
+SECTIONS
+5-selectors		 5 Selectors 
+5-1-pattern-matching	5-selectors	5.1  Pattern matching 
+5-2-selector-syntax	5-selectors	5.2  Selector syntax 
+5-2-1-grouping	5-2-selector-syntax	5.2.1  Grouping 
+5-3-universal-selector	5-selectors	5.3  Universal selector 
+5-4-type-selectors	5-selectors	5.4  Type selectors 
+5-5-descendant-selectors	5-selectors	5.5  Descendant selectors 
+5-6-child-selectors	5-selectors	5.6  Child selectors 
+5-7-adjacent-sibling-selectors	5-selectors	5.7  Adjacent sibling selectors 
+5-8-attribute-selectors	5-selectors	5.8  Attribute selectors 
+5-8-1-matching-attributes-and-attribute-values	5-8-attribute-selectors	5.8.1  Matching attributes and attribute values 
+5-8-2-default-attribute-values-in-dtds	5-8-attribute-selectors	5.8.2  Default attribute values in DTDs 
+5-8-3-class-selectors	5-8-attribute-selectors	5.8.3  Class selectors 
+5-9-id-selectors	5-selectors	5.9  ID selectors 
+5-10-pseudo-elements-and-pseudo-classes	5-selectors	5.10  Pseudo-elements  and  pseudo-classes 
+5-11-pseudo-classes	5-selectors	5.11  Pseudo-classes 
+5-11-1-first-child-pseudo-class	5-11-pseudo-classes	5.11.1  :first-child  pseudo-class
+5-11-2-the-link-pseudo-classes-link-and-visited	5-11-pseudo-classes	5.11.2  The link pseudo-classes :   :link   and   :visited  
+5-11-3-the-dynamic-pseudo-classes-hover-active-and-focus	5-11-pseudo-classes	5.11.3  The dynamic pseudo-classes:    :hover  ,   :active  , and   :focus  
+5-11-4-the-language-pseudo-class-lang	5-11-pseudo-classes	5.11.4  The language pseudo-class:    :lang  
+5-12-pseudo-elements	5-selectors	5.12  Pseudo-elements 
+5-12-1-the-first-line-pseudo-element	5-12-pseudo-elements	5.12.1 The   :first-line   pseudo-element
+5-12-2-the-first-letter-pseudo-element	5-12-pseudo-elements	5.12.2  The    :first-letter   pseudo-element
+5-12-3-the-before-and-after-pseudo-elements	5-12-pseudo-elements	5.12.3  The    :before   and   :after   pseudo-elements
+PRODUCTIONS
+PROVISIONS
+FILE references/css21/syndata.html
+SECTIONS
+4-syntax-and-basic-data-types		 4 Syntax and basic data types 
+4-1-syntax	4-syntax-and-basic-data-types	4.1  Syntax 
+4-1-1-tokenization	4-1-syntax	4.1.1  Tokenization 
+4-1-2-keywords	4-1-syntax	4.1.2  Keywords 
+4-1-2-1-vendor-specific-extensions	4-1-2-keywords	4.1.2.1  Vendor-specific extensions 
+4-1-2-2-informative-historical-notes	4-1-2-keywords	4.1.2.2  Informative Historical Notes 
+4-1-3-characters-and-case	4-1-syntax	4.1.3  Characters and case 
+4-1-4-statements	4-1-syntax	4.1.4  Statements 
+4-1-5-at-rules	4-1-syntax	4.1.5    At-rules  
+4-1-6-blocks	4-1-syntax	4.1.6  Blocks 
+4-1-7-rule-sets-declaration-blocks-and-selectors	4-1-syntax	4.1.7  Rule sets, declaration blocks, and selectors 
+4-1-8-declarations-and-properties	4-1-syntax	4.1.8  Declarations  and  properties 
+4-1-9-comments	4-1-syntax	4.1.9  Comments 
+4-2-rules-for-handling-parsing-errors	4-syntax-and-basic-data-types	4.2  Rules for handling parsing errors 
+illegalvalues	4-syntax-and-basic-data-types	4.3  Values 
+4-3-1-integers-and-real-numbers	illegalvalues	4.3.1  Integers and real numbers 
+4-3-2-lengths	illegalvalues	4.3.2  Lengths 
+4-3-3-percentages	illegalvalues	4.3.3   Percentages 
+4-3-4-urls-and-uris	illegalvalues	4.3.4  URLs and URIs 
+4-3-5-counters	illegalvalues	4.3.5  Counters 
+4-3-6-colors	illegalvalues	4.3.6  Colors 
+TanteksColorDiagram20020613	illegalvalues	4.3.7  Strings 
+4-3-8-unsupported-values	illegalvalues	4.3.8  Unsupported Values 
+4-4-css-style-sheet-representation	4-syntax-and-basic-data-types	4.4  CSS style sheet representation 
+4-4-1-referring-to-characters-not-represented-in-a-character-encoding	4-4-css-style-sheet-representation	4.4.1  Referring to characters not represented in a character encoding 
+PRODUCTIONS
+PROVISIONS
+FILE references/css21/tables.html
+SECTIONS
+17-tables		 17 Tables 
+17-1-introduction-to-tables	17-tables	17.1  Introduction to tables 
+internal-table-element	17-tables	17.2  The CSS table model 
+17-2-1-anonymous-table-objects	internal-table-element	17.2.1  Anonymous table objects 
+tabular-container	17-tables	17.3  Columns 
+17-4-tables-in-the-visual-formatting-model	17-tables	17.4  Tables in the visual formatting model 
+17-4-1-caption-position-and-alignment	17-4-tables-in-the-visual-formatting-model	17.4.1  Caption position and alignment 
+17-5-visual-layout-of-table-contents	17-tables	17.5  Visual layout of table contents 
+17-5-1-table-layers-and-transparency	17-5-visual-layout-of-table-contents	17.5.1  Table layers and transparency 
+17-5-2-table-width-algorithms-the-table-layout-property	17-5-visual-layout-of-table-contents	17.5.2  Table width algorithms:  the   'table-layout'   property
+17-5-2-1-fixed-table-layout	17-5-2-table-width-algorithms-the-table-layout-property	17.5.2.1  Fixed table layout 
+17-5-2-2-automatic-table-layout	17-5-2-table-width-algorithms-the-table-layout-property	17.5.2.2  Automatic table layout 
+17-5-3-table-height-algorithms	17-5-visual-layout-of-table-contents	17.5.3  Table height algorithms 
+17-5-4-horizontal-alignment-in-a-column	17-5-visual-layout-of-table-contents	17.5.4  Horizontal alignment in a column 
+17-5-5-dynamic-row-and-column-effects	17-5-visual-layout-of-table-contents	17.5.5  Dynamic row and column effects 
+17-6-borders	17-tables	17.6  Borders 
+17-6-1-the-separated-borders-model	17-6-borders	17.6.1  The separated borders model 
+17-6-1-1-borders-and-backgrounds-around-empty-cells-the-empty-cells-property	17-6-1-the-separated-borders-model	17.6.1.1  Borders and Backgrounds around empty cells:  the   'empty-cells'   property
+17-6-2-the-collapsing-border-model	17-6-borders	17.6.2  The collapsing border model 
+17-6-2-1-border-conflict-resolution	17-6-2-the-collapsing-border-model	17.6.2.1  Border conflict resolution 
+17-6-3-border-styles	17-6-borders	17.6.3  Border styles 
+PRODUCTIONS
+PROVISIONS
+FILE references/css21/text.html
+SECTIONS
+16-text		 16 Text 
+16-1-indentation-the-text-indent-property	16-text	16.1  Indentation : the   'text-indent'   property
+16-2-alignment-the-text-align-property	16-text	16.2  Alignment:  the   'text-align'   property
+16-3-decoration	16-text	16.3  Decoration 
+16-3-1-underlining-overlining-striking-and-blinking-the-text-decoration-property	16-3-decoration	16.3.1  Underlining, overlining, striking, and blinking : the   'text-decoration'   property
+16-4-letter-and-word-spacing-the-letter-spacing-and-word-spacing-properties	16-text	16.4  Letter and word spacing : the   'letter-spacing'   and   'word-spacing'   properties
+16-5-capitalization-the-text-transform-property	16-text	16.5  Capitalization : the   'text-transform'   property
+16-6-white-space-the-white-space-property	16-text	16.6  White space : the   'white-space'   property
+16-6-1-the-white-space-processing-model	16-6-white-space-the-white-space-property	16.6.1  The 'white-space' processing model 
+16-6-2-example-of-bidirectionality-with-white-space-collapsing	16-6-white-space-the-white-space-property	16.6.2  Example of bidirectionality with white space collapsing 
+16-6-3-control-and-combining-characters-details	16-6-white-space-the-white-space-property	16.6.3  Control and combining characters' details 
+PRODUCTIONS
+PROVISIONS
+FILE references/css21/ui.html
+SECTIONS
+18-user-interface		 18 User interface 
+18-1-cursors-the-cursor-property	18-user-interface	18.1  Cursors:  the   'cursor'   property
+18-2-system-colors	18-user-interface	18.2  System Colors 
+18-3-user-preferences-for-fonts	18-user-interface	18.3  User preferences for fonts 
+18-4-dynamic-outlines-the-outline-property	18-user-interface	18.4  Dynamic outlines:  the   'outline'   property
+18-4-1-outlines-and-the-focus	18-4-dynamic-outlines-the-outline-property	18.4.1  Outlines and the focus 
+18-5-magnification	18-user-interface	18.5  Magnification 
+PRODUCTIONS
+PROVISIONS
+FILE references/css21/visudet.html
+SECTIONS
+10-visual-formatting-model-details		 10 Visual formatting model details 
+10-1-definition-of-containing-block	10-visual-formatting-model-details	10.1  Definition of "containing block" 
+strong1	10-visual-formatting-model-details	10.2  Content width : the   'width'   property
+10-3-calculating-widths-and-margins	10-visual-formatting-model-details	10.3  Calculating widths and margins 
+10-3-1-inline-non-replaced-elements	10-3-calculating-widths-and-margins	10.3.1  Inline, non-replaced elements 
+10-3-2-inline-replaced-elements	10-3-calculating-widths-and-margins	10.3.2  Inline, replaced elements 
+10-3-3-block-level-non-replaced-elements-in-normal-flow	10-3-calculating-widths-and-margins	10.3.3  Block-level, non-replaced elements in normal flow 
+10-3-4-block-level-replaced-elements-in-normal-flow	10-3-calculating-widths-and-margins	10.3.4  Block-level, replaced elements in normal flow 
+10-3-5-floating-non-replaced-elements	10-3-calculating-widths-and-margins	10.3.5  Floating, non-replaced elements 
+10-3-6-floating-replaced-elements	10-3-calculating-widths-and-margins	10.3.6  Floating, replaced elements 
+10-3-7-absolutely-positioned-non-replaced-elements	10-3-calculating-widths-and-margins	10.3.7  Absolutely positioned, non-replaced elements 
+10-3-8-absolutely-positioned-replaced-elements	10-3-calculating-widths-and-margins	10.3.8  Absolutely positioned, replaced elements 
+10-3-9-inline-block-non-replaced-elements-in-normal-flow	10-3-calculating-widths-and-margins	10.3.9  'Inline-block', non-replaced elements in normal flow 
+10-3-10-inline-block-replaced-elements-in-normal-flow	10-3-calculating-widths-and-margins	10.3.10  'Inline-block', replaced elements in normal flow 
+10-4-minimum-and-maximum-widths-min-width-and-max-width	10-visual-formatting-model-details	10.4  Minimum and maximum widths :   'min-width'   and   'max-width'  
+10-5-content-height-the-height-property	10-visual-formatting-model-details	10.5  Content height : the   'height'   property
+10-6-calculating-heights-and-margins	10-visual-formatting-model-details	10.6  Calculating heights and margins 
+10-6-1-inline-non-replaced-elements	10-6-calculating-heights-and-margins	10.6.1  Inline, non-replaced elements 
+10-6-2-inline-replaced-elements-block-level-replaced-elements-in-normal-flow-inline-block-replaced-elements-in-normal-flow-and-floating-replaced-elements	10-6-calculating-heights-and-margins	10.6.2  Inline replaced elements , block-level replaced elements in normal flow, 'inline-block' replaced elements in normal flow and floating replaced elements
+10-6-3-block-level-non-replaced-elements-in-normal-flow-when-overflow-computes-to-visible	10-6-calculating-heights-and-margins	10.6.3  Block-level non-replaced elements in normal flow when 'overflow' computes to 'visible' 
+10-6-4-absolutely-positioned-non-replaced-elements	10-6-calculating-heights-and-margins	10.6.4  Absolutely positioned, non-replaced elements 
+10-6-5-absolutely-positioned-replaced-elements	10-6-calculating-heights-and-margins	10.6.5  Absolutely positioned, replaced elements 
+10-6-6-complicated-cases	10-6-calculating-heights-and-margins	10.6.6  Complicated cases 
+10-6-7-auto-heights-for-block-formatting-context-roots	10-6-calculating-heights-and-margins	10.6.7  'Auto' heights for block formatting context roots 
+10-7-minimum-and-maximum-heights-min-height-and-max-height	10-visual-formatting-model-details	10.7  Minimum and maximum heights :   'min-height'   and   'max-height'  
+10-8-line-height-calculations-the-line-height-and-vertical-align-properties	10-visual-formatting-model-details	10.8  Line height calculations : the   'line-height'   and   'vertical-align'   properties
+10-8-1-leading-and-half-leading	10-8-line-height-calculations-the-line-height-and-vertical-align-properties	10.8.1  Leading and half-leading 
+PRODUCTIONS
+PROVISIONS
+FILE references/css21/visufx.html
+SECTIONS
+11-visual-effects		 11 Visual effects 
+11-1-overflow-and-clipping	11-visual-effects	11.1  Overflow and clipping 
+11-1-1-overflow-the-overflow-property	11-1-overflow-and-clipping	11.1.1  Overflow : the   'overflow'   property
+11-1-2-clipping-the-clip-property	11-1-overflow-and-clipping	11.1.2  Clipping : the   'clip'   property
+11-2-visibility-the-visibility-property	11-visual-effects	11.2  Visibility : the   'visibility'   property
+PRODUCTIONS
+PROVISIONS
+FILE references/css21/visuren.html
+SECTIONS
+9-visual-formatting-model		 9 Visual formatting model 
+9-1-introduction-to-the-visual-formatting-model	9-visual-formatting-model	9.1  Introduction to the visual formatting model 
+9-1-1-the-viewport	9-1-introduction-to-the-visual-formatting-model	9.1.1  The viewport 
+9-1-2-containing-blocks	9-1-introduction-to-the-visual-formatting-model	9.1.2    Containing blocks   
+9-2-controlling-box-generation	9-visual-formatting-model	9.2  Controlling box generation 
+9-2-1-block-level-elements-and-block-boxes	9-2-controlling-box-generation	9.2.1  Block-level elements and block boxes 
+9-2-1-1-anonymous-block-boxes	9-2-1-block-level-elements-and-block-boxes	9.2.1.1  Anonymous block boxes 
+9-2-2-inline-level-elements-and-inline-boxes	9-2-controlling-box-generation	9.2.2  Inline-level elements and inline boxes 
+9-2-2-1-anonymous-inline-boxes	9-2-2-inline-level-elements-and-inline-boxes	9.2.2.1  Anonymous inline boxes 
+9-2-3-run-in-boxes	9-2-controlling-box-generation	9.2.3  Run-in boxes 
+9-2-4-the-display-property	9-2-controlling-box-generation	9.2.4  The    'display'   property
+9-3-positioning-schemes	9-visual-formatting-model	9.3  Positioning schemes 
+9-3-1-choosing-a-positioning-scheme-position-property	9-3-positioning-schemes	9.3.1  Choosing a positioning scheme:    'position'   property
+9-3-2-box-offsets-top-right-bottom-left	9-3-positioning-schemes	9.3.2  Box offsets :   'top'  ,   'right'  ,   'bottom'  ,   'left'  
+9-4-normal-flow	9-visual-formatting-model	9.4  Normal flow 
+9-4-1-block-formatting-contexts	9-4-normal-flow	9.4.1  Block formatting contexts 
+9-4-2-inline-formatting-contexts	9-4-normal-flow	9.4.2  Inline formatting contexts 
+phantom-line-box	9-4-normal-flow	9.4.3  Relative positioning 
+9-5-floats	9-visual-formatting-model	9.5  Floats 
+bfc-next-to-float	9-5-floats	9.5.1  Positioning the float:  the   'float'   property
+9-5-2-controlling-flow-next-to-floats-the-clear-property	9-5-floats	9.5.2  Controlling flow next to floats:  the   'clear'   property
+9-6-absolute-positioning	9-visual-formatting-model	9.6  Absolute positioning 
+9-6-1-fixed-positioning	9-6-absolute-positioning	9.6.1  Fixed positioning 
+footer	9-visual-formatting-model	9.7  Relationships between 'display', 'position', and 'float' 
+9-8-comparison-of-normal-flow-floats-and-absolute-positioning	9-visual-formatting-model	9.8  Comparison of normal flow, floats,   and absolute positioning 
+inner	9-8-comparison-of-normal-flow-floats-and-absolute-positioning	9.8.1  Normal flow 
+9-8-2-relative-positioning	9-8-comparison-of-normal-flow-floats-and-absolute-positioning	9.8.2  Relative positioning 
+9-8-3-floating-a-box	9-8-comparison-of-normal-flow-floats-and-absolute-positioning	9.8.3  Floating a box 
+9-8-4-absolute-positioning	9-8-comparison-of-normal-flow-floats-and-absolute-positioning	9.8.4  Absolute positioning 
+9-9-layered-presentation	9-visual-formatting-model	9.9  Layered presentation 
+9-9-1-specifying-the-stack-level-the-z-index-property	9-9-layered-presentation	9.9.1  Specifying the stack level : the   'z-index'   property
+text3	9-visual-formatting-model	9.10  Text direction:  the   'direction'   and   'unicode-bidi'   properties 
+PRODUCTIONS
+PROVISIONS
+FILE references/css21/zindex.html
+SECTIONS
+appendix-e-elaborate-description-of-stacking-contexts		 Appendix E. Elaborate description of Stacking Contexts 
+e-1-definitions	appendix-e-elaborate-description-of-stacking-contexts	E.1  Definitions 
+e-2-painting-order	appendix-e-elaborate-description-of-stacking-contexts	E.2  Painting order 
+e-3-notes	appendix-e-elaborate-description-of-stacking-contexts	E.3  Notes 
+PRODUCTIONS
+PROVISIONS
+FILE references/ed-css-fonts.html
+SECTIONS
+title		CSS Fonts Module Level 4
+abstract	title	 Abstract 
+sotd	title	 Status of this document 
+contents	title	Table of Contents
+introduction	title	 1.    Introduction   
+values	introduction	 1.1.    Value Definitions   
+font-relative	introduction	 1.2.    Interaction With Font-Relative Units   
+basic-font-props	title	 2.    Basic Font Properties   
+font-family-prop	basic-font-props	 2.1.    Font family: the  font-family  property   
+font-family-name-syntax	font-family-prop	 2.1.1.    Syntax of  <font-family-name>     
+generic-family-name-syntax	font-family-prop	 2.1.2.    Syntax of  <generic-font-family>     
+system	font-family-prop	 2.1.3.    Syntax of  <system-font-family-name>     
+font-families	font-family-prop	 2.1.4.    Relationship Between Faces and Families    
+generic-font-families	font-family-prop	 2.1.5.    Generic font families   
+font-weight-prop	basic-font-props	 2.2.   Font weight: the  font-weight  property   
+relative-weights	font-weight-prop	 2.2.1.    Relative Weights   
+missing-weights	font-weight-prop	 2.2.2.    Missing weights   
+font-width-prop	basic-font-props	 2.3.    Font width: the  font-width  property   
+font-stretch-prop	font-width-prop	 2.3.1.      Font width: the  font-stretch  legacy name alias   
+font-style-prop	basic-font-props	 2.4.    Font style: the  font-style  property   
+font-size-prop	basic-font-props	 2.5.    Font size: the  font-size  property   
+absolute-size-mapping	font-size-prop	 2.5.1.     Absolute Size Keyword Mapping Table   
+font-size-adjust-prop	basic-font-props	 2.6.    Relative sizing: the  font-size-adjust  property   
+font-prop	basic-font-props	 2.7.    Shorthand font property: the  font  property   
+font-synthesis-intro	basic-font-props	 2.8.    Controlling synthetic faces   
+font-synthesis-weight	font-synthesis-intro	 2.8.1.    Controlling synthesized bold: The  font-synthesis-weight  property   
+font-synthesis-style	font-synthesis-intro	 2.8.2.    Controlling synthesized oblique: The  font-synthesis-style  property   
+font-synthesis-small-caps	font-synthesis-intro	 2.8.3.    Controlling synthesized small caps: The  font-synthesis-small-caps  property   
+font-synthesis-position	font-synthesis-intro	 2.8.4.    Controlling synthesized super- and subscripts: The  font-synthesis-position  property   
+font-synthesis	font-synthesis-intro	 2.8.5.    Controlling synthetic faces: the  font-synthesis  shorthand   
+font-rendering-controls	title	 3.    Font Rendering Controls   
+font-rendering-controls-introduction	font-rendering-controls	 3.1.    Introduction to Font Rendering Controls   
+font-display-timeline	font-rendering-controls	 3.2.    The Font Display Timeline   
+font-resources	title	 4.    Font Resources   
+font-face-rule	font-resources	 4.1.    The   @font-face   rule   
+font-family-desc	font-resources	 4.2.   Font family: the  font-family  descriptor   
+src-desc	font-resources	 4.3.   Font reference: the  src  descriptor   
+font-face-src-parsing	src-desc	 4.3.1.   Parsing the  src  descriptor   
+font-face-src-loading	src-desc	 4.3.2.   Loading an individual item in the  src  descriptor   
+font-face-src-formats	src-desc	 4.3.3.   Selecting items in the  src    
+local-font-fallback	font-face-src-formats	 4.3.3.1.   Local font fallback   
+font-prop-desc	font-resources	 4.4.    Font property descriptors: the  font-style ,  font-weight , and  font-width  descriptors   
+font-stretch-desc	font-prop-desc	 4.4.1.     Font width: the  font-stretch  legacy name alias   
+unicode-range-desc	font-resources	 4.5.    Character range: the  unicode-range  descriptor   
+composite-fonts	unicode-range-desc	 4.5.1.   Using character ranges to define composite fonts   
+font-rend-desc	font-resources	 4.6.    Font features and variations: the  font-feature-settings  and  font-variation-settings  descriptors   
+font-named-instance	font-resources	 4.7.   Using named instances from variable fonts: the  font-named-instance  descriptor   
+font-requests	font-resources	 4.8.   Font request guidelines   
+font-face-loading	font-requests	 4.8.1.   Font loading guidelines   
+font-fetching-requirements	font-requests	 4.8.2.        Font fetching requirements   
+font-display-desc	font-resources	 4.9.    Controlling Font Display Per Font-Face: the  font-display  descriptor   
+font-display-font-feature-values	font-display-desc	 4.9.1.    Controlling Font Display Per Font-Family via  @font-feature-values    
+font-language-override-desc	font-resources	 4.10.    Default font language overriding: the  font-language-override  descriptor   
+font-metrics-override-desc	font-resources	 4.11.    Default font metrics overriding: the  ascent-override ,  descent-override  and  line-gap-override  descriptors   
+font-matching-algorithm	title	 5.   Font Matching Algorithm   
+localized-name-matching	font-matching-algorithm	 5.1.   Localized name matching   
+font-style-matching	font-matching-algorithm	 5.2.   Matching font styles   
+cluster-matching	font-matching-algorithm	 5.3.    Cluster matching   
+char-handling-issues	font-matching-algorithm	 5.4.    Character handling issues   
+font-rend-props	title	 6.    Font Feature Properties   
+glyph-selection-positioning	font-rend-props	 6.1.    Glyph selection and positioning   
+language-specific-support	font-rend-props	 6.2.    Language-specific display   
+font-kerning-prop	font-rend-props	 6.3.    Kerning: the  font-kerning  property   
+horizontal-kerning	font-kerning-prop	 6.3.1.     Horizontal kerning     
+vertical-kerning	font-kerning-prop	 6.3.2.     Vertical kerning     
+font-variant-ligatures-prop	font-rend-props	 6.4.    Ligatures: the  font-variant-ligatures  property   
+font-variant-position-prop	font-rend-props	 6.5.    Subscript and superscript forms: the  font-variant-position  property   
+font-variant-caps-prop	font-rend-props	 6.6.    Capitalization: the  font-variant-caps  property   
+font-variant-numeric-prop	font-rend-props	 6.7.    Numerical formatting: the  font-variant-numeric  property   
+font-variant-alternates-prop	font-rend-props	 6.8.    Alternates and swashes: the  font-variant-alternates  property   
+font-feature-values	font-rend-props	 6.9.    Defining font specific alternates: the  @font-feature-values  rule   
+font-feature-values-syntax	font-feature-values	 6.9.1.   Basic syntax   
+multi-value-features	font-feature-values	 6.9.2.    Multi-valued feature value definitions   
+font-variant-east-asian-prop	font-rend-props	 6.10.    East Asian text rendering: the  font-variant-east-asian  property   
+font-variant-prop	font-rend-props	 6.11.    Overall shorthand for font rendering: the  font-variant  property   
+font-feature-settings-prop	font-rend-props	 6.12.    Low-level font feature settings control: the  font-feature-settings  property   
+font-language-override-prop	font-rend-props	 6.13.   Font language override: the  font-language-override  property   
+font-feature-variation-resolution	title	 7.    Font Feature and Variation Resolution   
+default-features	font-feature-variation-resolution	 7.1.    Default features   
+feature-variation-precedence	font-feature-variation-resolution	 7.2.    Feature and variation precedence   
+feature-precedence-examples	font-feature-variation-resolution	 7.3.    Feature precedence examples   
+font-variation-props	title	 8.    Font Variation Properties   
+font-optical-sizing-def	font-variation-props	 8.1.    Optical sizing control: the  font-optical-sizing  property   
+font-variation-settings-def	font-variation-props	 8.2.    Low-level font variation settings control: the  font-variation-settings  property   
+color-font-support	title	 9.    Color Font Support   
+font-palette-prop	color-font-support	 9.1.    Controlling Color Font Palettes: The  font-palette  property   
+font-palette-values	color-font-support	 9.2.    User-defined font color palettes: The  @font-palette-values  rule   
+font-family-2-desc	font-palette-values	 9.2.1.    Font family: the  font-family  descriptor   
+base-palette-desc	font-palette-values	 9.2.2.    Specifying the base palette: the  base-palette  descriptor   
+override-color	font-palette-values	 9.2.3.    Overriding a colors from a palette: The  override-colors  descriptor   
+font-variant-emoji-prop	color-font-support	 9.3.    Selecting the text presentation style: The  font-variant-emoji  property   
+font-taxonomy	title	 10.    Font Taxonomy   
+installed-fonts	font-taxonomy	 10.1.    Installed Fonts   
+web-fonts	font-taxonomy	 10.2.    Web Fonts   
+preinstalled-and-user-installed-fonts	font-taxonomy	 10.3.    Preinstalled Fonts and User-Installed Fonts   
+system-font	font-taxonomy	 10.4.    System Font   
+font-technologies-formats	title	 11.     Font Technologies and Formats    
+font-tech-definitions	font-technologies-formats	 11.1.   Font tech   
+font-format-definitions	font-technologies-formats	 11.2.   Font formats   
+object-model	title	 12.    Object Model   
+om-fontface	object-model	 12.1.    The   CSSFontFaceRule   interface   
+om-fontfeaturevalues	object-model	 12.2.      The   CSSFontFeatureValuesRule   interface   
+om-fontpalettevalues	object-model	 12.3.    The   CSSFontPaletteValuesRule   interface   
+serializing	title	 13.    Serializing   
+serializing-properties	serializing	 13.1.    Serializing font-related properties   
+serializing-at-rules	serializing	 13.2.    Serializing font-related at-rules   
+platform-props-to-css	title	  Appendix A: Mapping platform font properties to CSS properties   
+security	title	 14.    Security Considerations   
+privacy	title	 15.    Privacy Considerations   
+sp201	privacy	 15.1.   What information might this feature expose to Web sites or other parties, and for what purposes is that exposure necessary?   
+sp202	privacy	 15.2.   Is this specification exposing the minimum amount of information necessary to power the feature?   
+sp203	privacy	 15.3.   How does this specification deal with personal information or personally-identifiable information or information derived thereof?   
+sp204	privacy	 15.4.   How does this specification deal with sensitive information?   
+sp205	privacy	 15.5.   Does this specification introduce new state for an origin that persists across browsing sessions?   
+sp206	privacy	 15.6.   What information from the underlying platform, e.g. configuration data, is exposed by this specification to an origin?   
+sp207	privacy	 15.7.   Does this specification allow an origin access to sensors on a user’s device   
+sp208	privacy	 15.8.   What data does this specification expose to an origin? Please also document what data is identical to data exposed by other features, in the same or different contexts.   
+sp209	privacy	 15.9.   Does this specification enable new script execution/loading mechanisms?   
+sp210	privacy	 15.10.   Does this specification allow an origin to access other devices?   
+sp211	privacy	 15.11.   Does this specification allow an origin some measure of control over a user agent’s native UI?   
+sp212	privacy	 15.12.   What temporary identifiers might this specification create or expose to the web?   
+sp213	privacy	 15.13.   How does this specification distinguish between behavior in first-party and third-party contexts?   
+sp214	privacy	 15.14.   How does this specification work in the context of a user agent’s Private Browsing or "incognito" mode?   
+sp215	privacy	 15.15.   Does this specification have a "Security Considerations" and "Privacy Considerations" section?   
+sp216	privacy	 15.16.   Does this specification allow downgrading default security characteristics?   
+sp217	privacy	 15.17.   What should this questionnaire have asked?   
+a11y	title	 16.    Accessibility Considerations   
+acknowledgments	title	 17.    Acknowledgments   
+changes	title	 18.    Changes   
+changes-20240201	changes	 18.1.    Changes from the  1 February 2024 working draft    
+changes-2021-12-21	changes	 18.2.    Changes from the  21 December 2021 Working Draft    
+changes-2021-07-29	changes	 18.3.    Changes from the  29 July 2021 Working Draft    
+changes-2020-11-17	changes	 18.4.    Changes from the  17 November 2020 Working Draft    
+changes-2019-11-13	changes	 18.5.    Changes from the  13 November 2019 Working Draft    
+changes-2018-09-20	changes	 18.6.    Changes from the  20 September 2018 Working Draft    
+changes-2018-04-10	changes	 18.7.    Changes from the  10 April 2018 Working Draft    
+changes-fonts-3	changes	 18.8.    Changes from the 20 September 2018  CSS Fonts 3 Recommendation    
+w3c-conformance	title	  Conformance   
+w3c-conventions	w3c-conformance	  Document conventions   
+w3c-conformance-classes	w3c-conformance	  Conformance classes   
+w3c-partial	w3c-conformance	  Partial implementations   
+w3c-conform-future-proofing	w3c-partial	  Implementations of Unstable and Proprietary Features   
+w3c-testing	w3c-conformance	  Non-experimental implementations   
+index	title	 Index   
+index-defined-here	index	 Terms defined by this specification   
+index-defined-elsewhere	index	 Terms defined by reference   
+references	title	 References   
+normative	references	 Normative References   
+informative	references	 Non-Normative References   
+property-index	title	 Property Index   
+font-face-descriptor-table	property-index	  @font-face  Descriptors   
+font-feature-values-descriptor-table	property-index	  @font-feature-values  Descriptors   
+font-palette-values-descriptor-table	property-index	  @font-palette-values  Descriptors   
+idl-index	title	 IDL Index   
+issues-index	title	 Issues Index   
+PRODUCTIONS
+PROVISIONS
+changes-2019-11-13	MUST	vkrn Added font collection format, example of Font Collection Added CBDT color fonts Added Security & Privacy appendix Added palette examples, including dark mode Clarified colorspace of font palette entries Avoiding cross-site font leakage amde RFC-2119 MUST Clarified monochromatic fallback on color fonts Removed remaining references to min-font-size, max-font-size Clarified that color names are ASCII case insensitive Added the value none to font-palette Marked font-palette and @font-palette-values as at-risk Aligned value definition reference across all specs.
+w3c-conventions	MUST	The key words “MUST”, “MUST NOT”, “REQUIRED”, “SHALL”, “SHALL NOT”, “SHOULD”, “SHOULD NOT”, “RECOMMENDED”, “MAY”, and “OPTIONAL” in the normative parts of this document are to be interpreted as described in RFC 2119.
+w3c-conventions	MUST	Advisements are normative sections styled to evoke special attention and are set apart from other normative text with <strong class="advisement"> , like this: UAs MUST provide an accessible alternative.
+FILE references/rec-css-color-3-20220118.html
+SECTIONS
+title		CSS Color Module Level 3
+15393	title	Abstract
+status-of-this-document	title	Status of This Document
+toc	title	Table of Contents
+1-introduction	title	 1.  Introduction
+2-dependencies	title	 2.  Dependencies
+3-color-properties	title	 3.  Color properties
+3-1-foreground-color-the-color-property	3-color-properties	 3.1.  Foreground color: the ‘  color  ’ property
+3-2-transparency-the-opacity-property	3-color-properties	 3.2.  Transparency: the ‘  opacity  ’ property
+4-color-units	title	 4.  Color units
+4-1-basic-color-keywords	4-color-units	 4.1.  Basic color keywords
+4-2-numerical-color-values	4-color-units	 4.2.  Numerical color values
+4-2-1-rgb-color-values	4-2-numerical-color-values	 4.2.1.  RGB color values
+4-2-2-rgba-color-values	4-2-numerical-color-values	 4.2.2.  RGBA color values
+4-2-3-transparent-color-keyword	4-2-numerical-color-values	 4.2.3.  ‘  transparent  ’ color    keyword
+4-2-4-hsl-color-values	4-2-numerical-color-values	 4.2.4.  HSL color values
+4-2-4-1-hsl-examples	4-2-4-hsl-color-values	 4.2.4.1.  HSL examples
+hsltable	4-2-numerical-color-values	 4.2.5.     HSLA color values
+4-3-extended-color-keywords	4-color-units	 4.3.  Extended color keywords
+4-4-currentcolor-color-keyword	4-color-units	 4.4.  ‘  currentColor  ’ color    keyword
+4-5-css-system-colors	4-color-units	 4.5.  CSS system colors
+4-5-1-css2-system-colors	4-5-css-system-colors	 4.5.1.  CSS2 system colors
+4-6-notes-on-using-colors	4-color-units	 4.6.  Notes on using colors
+5-simple-alpha-compositing	title	 5.  Simple alpha compositing
+6-sample-style-sheet-for-x-html	title	 6.  Sample style sheet for (X)HTML
+7-profiles	title	 7.  Profiles
+8-test-suite	title	 8.  Test suite
+future	title	 9.  Future features
+10-acknowledgments	title	 10.  Acknowledgments
+11-changes	title	 11.  Changes
+changes-20210805	11-changes	Changes since the      05 August 2021 Recommendation    
+changes-20180619	11-changes	Changes since the      19 June 2018  Recommendation
+changes-since-CR	11-changes	Changes since the  5 December 2017 Candidate Recommendation  
+changes-since-REC	11-changes	Changes since the  2011 June 07     Recommendation 
+12-references	title	 12.  References
+12-1-normative	12-references	 12.1.  Normative
+12-2-informative	12-references	 12.2.  Informative
+index	title	Index
+property-index	title	Property index
+PRODUCTIONS
+PROVISIONS
+FILE references/rec-css-writing-modes-3-20191210.html
+SECTIONS
+title		CSS Writing Modes Level 3
+subtitle	title	 W3C Recommendation,  10 December 2019  
+abstract	title	 Abstract 
+status	title	 Status of this document 
+contents	title	Table of Contents
+text-flow	title	 1.    Introduction to Writing Modes   
+placement	text-flow	 1.1.    Module Interactions   
+values	text-flow	 1.2.    Value Types and Terminology   
+text-direction	title	 2.    Inline Direction and Bidirectionality   
+direction	text-direction	 2.1.    Specifying Directionality: the  direction  property   
+unicode-bidi	text-direction	 2.2.    Embeddings and Overrides: the  unicode-bidi  property   
+bidi-example	text-direction	 2.3.    Example of Bidirectional Text   
+bidi-algo	text-direction	 2.4.    Applying the Bidirectional Reordering Algorithm   
+bidi-para-direction	bidi-algo	 2.4.1.    Bidi Paragraph Embedding Levels   
+bidi-control-codes	bidi-algo	 2.4.2.    CSS–Unicode Bidi Control Translation, Text Reordering   
+bidi-atomic-inlines	bidi-algo	 2.4.3.    Bidi Treatment of Atomic Inlines   
+bidi-embedding-breaks	bidi-algo	 2.4.4.    Paragraph Breaks Within Embeddings and Isolates   
+bidi-box-model	bidi-algo	 2.4.5.    Reordering-induced Box Fragmentation   
+vertical-modes	title	 3.    Vertical Writing Modes   
+vertical-intro	vertical-modes	 3.1.    Introduction to Vertical Writing   
+block-flow	vertical-modes	 3.2.    Block Flow Direction: the  writing-mode  property   
+svg-writing-mode	block-flow	 3.2.1.    Obsolete SVG1.1  writing-mode  Values   
+svg-writing-mode-css	svg-writing-mode	 3.2.1.1.    Supporting SVG1.1  writing-mode  values in CSS syntax   
+svg-writing-mode-markup	svg-writing-mode	 3.2.1.2.    Supporting SVG1.1  writing-mode  values in presentational attributes   
+inline-alignment	title	 4.    Inline-level Alignment   
+intro-baselines	inline-alignment	 4.1.    Introduction to Baselines   
+text-baselines	inline-alignment	 4.2.    Text Baselines   
+replaced-baselines	inline-alignment	 4.3.    Atomic Inline Baselines   
+baseline-alignment	inline-alignment	 4.4.    Baseline Alignment   
+intro-text-layout	title	 5.    Introduction to Vertical Text Layout   
+text-orientation	intro-text-layout	 5.1.    Orienting Text: the  text-orientation  property   
+vertical-font-features	text-orientation	 5.1.1.    Vertical Typesetting and Font Features   
+vertical-orientations	text-orientation	 5.1.2.    Mixed Vertical Orientations   
+glyph-orientation	text-orientation	 5.1.3.    Obsolete: the SVG1.1  glyph-orientation-vertical  property   
+abstract-box	title	 6.    Abstract Box Terminology   
+abstract-axes	abstract-box	 6.1.    Abstract Dimensions   
+logical-directions	abstract-box	 6.2.    Flow-relative Directions   
+line-directions	abstract-box	 6.3.    Line-relative Directions   
+logical-to-physical	abstract-box	 6.4.    Abstract-to-Physical Mappings   
+abstract-layout	title	 7.    Abstract Box Layout   
+vertical-layout	abstract-layout	 7.1.    Principles of Layout in Vertical Writing Modes   
+dimension-mapping	abstract-layout	 7.2.    Dimensional Mapping   
+orthogonal-flows	abstract-layout	 7.3.    Orthogonal Flows   
+orthogonal-auto	orthogonal-flows	 7.3.1.    Available Space of Orthogonal Flows   
+orthogonal-layout	orthogonal-flows	 7.3.2.    Auto-sizing Orthogonal Flow Roots   
+orthogonal-pagination	orthogonal-flows	 7.3.3.    Fragmenting Orthogonal Flows   
+logical-direction-layout	abstract-layout	 7.4.    Flow-Relative Mappings   
+line-mappings	abstract-layout	 7.5.    Line-Relative Mappings   
+physical-only	abstract-layout	 7.6.    Purely Physical Mappings   
+principal-flow	title	 8.    The Principal Writing Mode   
+icb	principal-flow	 8.1.    Propagation to the Initial Containing Block   
+page-direction	principal-flow	 8.2.    Page Flow: the page progression direction   
+text-combine	title	 9.    Glyph Composition   
+text-combine-upright	text-combine	 9.1.    Horizontal-in-Vertical Composition: the  text-combine-upright  property   
+text-combine-runs	text-combine-upright	 9.1.1.    Text Run Rules   
+text-combine-layout	text-combine-upright	 9.1.2.    Layout Rules   
+text-combine-compression	text-combine-upright	 9.1.3.    Compression Rules   
+text-combine-fullwidth	text-combine-compression	 9.1.3.1.    Full-width Characters   
+priv-sec	title	 10.   Privacy and Security Considerations   
+changes	title	 Changes   
+changes-20190903	changes	  Changes since the  September   2019 CSS Writing Modes Module Level 3 Candidate Recommendation    
+changes-20190730	changes	  Changes since the  July   2019 CSS Writing Modes Module Level 3 Candidate Recommendation    
+changes-201805	changes	  Changes since the  May   2018 CSS Writing Modes Module Level 3 Candidate Recommendation    
+changes-201712	changes	  Changes since the  December   2017 CSS Writing Modes Module Level 3 Candidate Recommendation    
+changes-201512	changes	  Changes since the  December   2015 CSS Writing Modes Module Level 3 Candidate Recommendation    
+changes-201311	changes	  Changes since the  March   2014 CSS Writing Modes Module Level 3 Candidate Recommendation    
+acknowledgements	title	  Acknowledgements   
+script-orientations	title	 Appendix A: Vertical Scripts in Unicode   
+conformance	title	  Conformance   
+document-conventions	conformance	  Document conventions   
+conform-classes	conformance	  Conformance classes   
+conform-responsible	conformance	  Requirements for Responsible Implementation of CSS   
+conform-partial	conform-responsible	  Partial Implementations   
+conform-future-proofing	conform-responsible	  Implementations of Unstable and Proprietary Features   
+conform-testing	conform-responsible	  Implementations of CR-level Features   
+index	title	 Index   
+index-defined-here	index	 Terms defined by this specification   
+index-defined-elsewhere	index	 Terms defined by reference   
+references	title	 References   
+normative	references	 Normative References   
+informative	references	 Informative References   
+property-index	title	 Property Index   
+PRODUCTIONS
+PROVISIONS
+document-conventions	MUST	The key words “MUST”, “MUST NOT”, “REQUIRED”, “SHALL”, “SHALL NOT”, “SHOULD”, “SHOULD NOT”, “RECOMMENDED”, “MAY”, and “OPTIONAL” in the normative parts of this document are to be interpreted as described in RFC 2119.
+document-conventions	MUST	Advisements are normative sections styled to evoke special attention and are set apart from other normative text with <strong class="advisement"> , like this: UAs MUST provide an accessible alternative.
+FILE references/rec-css21-errata.html
+SECTIONS
+errata-in-rec-css2-20110607		Errata in REC-CSS2-20110607
+PRODUCTIONS
+PROVISIONS
+FILE references/rec-css3-mediaqueries-20120619.html
+SECTIONS
+media-queries		Media Queries
+w3c-recommendation-19-june-2012	media-queries	W3C Recommendation 19 June 2012
+abstract	media-queries	Abstract
+status-of-this-document	media-queries	Status of This Document
+changes	media-queries	Table of Contents
+1-background	media-queries	 1.  Background
+2-media-queries	media-queries	 2.  Media Queries
+3-syntax	media-queries	 3.  Syntax
+3-1-error-handling	3-syntax	 3.1.  Error Handling
+4-media-features	media-queries	 4.  Media features
+4-1-width	4-media-features	 4.1.  width
+4-2-height	4-media-features	 4.2.  height
+4-3-device-width	4-media-features	 4.3.  device-width
+4-4-device-height	4-media-features	 4.4.  device-height
+4-5-orientation	4-media-features	 4.5.  orientation
+4-6-aspect-ratio	4-media-features	 4.6.  aspect-ratio
+4-7-device-aspect-ratio	4-media-features	 4.7.     device-aspect-ratio
+4-8-color	4-media-features	 4.8.  color
+4-9-color-index	4-media-features	 4.9.  color-index
+4-10-monochrome	4-media-features	 4.10.  monochrome
+4-11-resolution	4-media-features	 4.11.  resolution
+4-12-scan	4-media-features	 4.12.  scan
+4-13-grid	4-media-features	 4.13.  grid
+5-values	media-queries	 5.  Values
+6-units	media-queries	 6.  Units
+6-1-resolution	6-units	 6.1.  Resolution
+acknowledgments	media-queries	Acknowledgments
+references	media-queries	References
+normative-references	references	Normative references
+other-references	references	Other references
+PRODUCTIONS
+PROVISIONS
+FILE references/wd-css-position-3-20251007.html
+SECTIONS
+title		CSS Positioned Layout Module Level 3
+abstract	title	 Abstract 
+sotd	title	 Status of this document 
+contents	title	Table of Contents
+intro	title	 1.    Introduction   
+placement	intro	 1.1.    Module Interactions   
+values	intro	 1.2.    Value Definitions   
+position-property	title	 2.    Choosing A Positioning Scheme:  position  property   
+def-cb	position-property	 2.1.    Containing Blocks of Positioned Boxes   
+original-cb	def-cb	 2.1.1.    Further Adjustments to the Containing Block   
+stacking	position-property	 2.2.    Painting Order and Stacking Contexts   
+coords	title	 3.    Positioning Coordinates   
+insets	coords	 3.1.    Box Insets: the  top ,  right ,  bottom ,  left ,  inset-block-start ,  inset-inline-start ,  inset-block-end , and  inset-inline-end  properties    
+inset-shorthands	coords	 3.2.    Box Insets Shorthands: the  inset-block ,  inset-inline , and  inset  properties   
+relpos-insets	coords	 3.3.      Relative Positioning   
+stickypos-insets	coords	 3.4.      Sticky positioning   
+stickypos-scroll	stickypos-insets	 3.4.1.    Scroll Position of Sticky-Positioned Boxes   
+abspos-insets	coords	 3.5.        Absolute (and Fixed) Positioning   
+resolving-insets	abspos-insets	 3.5.1.    Resolvings Insets for the “Inset-Modified Containing Block”   
+staticpos-rect	abspos-insets	 3.5.2.    Calculating the Static Position and the “Static-Position Rectangle”   
+abspos-breaking	abspos-insets	 3.5.3.      Fragmenting Absolutely-positioned Elements   
+abspos-layout	title	 4.    Absolute Positioning Layout Model   
+abspos-auto-size	abspos-layout	 4.1.    Automatic Sizes of Absolutely-Positioned Boxes   
+abspos-margins	abspos-layout	 4.2.    Auto Margins of Absolutely-Positioned Boxes   
+abspos-alignment	title	 5.    Self-Alignment of Absolutely Positioned Boxes   
+abspos-old	title	 6.    Old Absolute Positioning Layout Model   
+abs-non-replaced-width	abspos-old	 6.1.    The Width of Absolutely-Positioned, Non-Replaced Elements   
+abs-replaced-width	abspos-old	 6.2.    The width of absolute or fixed positioned, replaced elements   
+abs-non-replaced-height	abspos-old	 6.3.    The Height Of Absolutely Positioned, Non-Replaced Elements   
+abs-replaced-height	abspos-old	 6.4.    The Height Of Absolutely Positioned, Replaced Elements   
+comparison	title	 7.    Informative Comparison of Normal Flow, Floats, and Positioning   
+comp-normal-flow	comparison	 7.1.    Normal Flow Example   
+comp-relpos	comparison	 7.2.    Relative Positioning Example   
+comp-floating	comparison	 7.3.    Floating Example   
+comp-abspos	comparison	 7.4.    Absolute Positioning Example   
+ack	title	 8.    Acknowledgments   
+changes	title	 Changes   
+privacy	title	  Privacy Considerations   
+security	title	  Security Considerations   
+w3c-conformance	title	  Conformance   
+w3c-conventions	w3c-conformance	  Document conventions   
+w3c-conformance-classes	w3c-conformance	  Conformance classes   
+w3c-partial	w3c-conformance	  Partial implementations   
+w3c-conform-future-proofing	w3c-partial	  Implementations of Unstable and Proprietary Features   
+w3c-testing	w3c-conformance	  Non-experimental implementations   
+index	title	 Index   
+index-defined-here	index	 Terms defined by this specification   
+index-defined-elsewhere	index	 Terms defined by reference   
+references	title	 References   
+normative	references	 Normative References   
+informative	references	 Informative References   
+property-index	title	 Property Index   
+issues-index	title	 Issues Index   
+PRODUCTIONS
+PROVISIONS
+w3c-conventions	MUST	The key words “MUST”, “MUST NOT”, “REQUIRED”, “SHALL”, “SHALL NOT”, “SHOULD”, “SHOULD NOT”, “RECOMMENDED”, “MAY”, and “OPTIONAL” in the normative parts of this document are to be interpreted as described in RFC 2119.
+w3c-conventions	MUST	Advisements are normative sections styled to evoke special attention and are set apart from other normative text with <strong class="advisement"> , like this: UAs MUST provide an accessible alternative.
+FILE references/wd-css-text-4-20260814.html
+SECTIONS
+title		CSS Text Module Level 4
+abstract	title	 Abstract 
+sotd	title	 Status of this document 
+contents	title	Table of Contents
+intro	title	 1.    Introduction   
+placement	intro	 1.1.    Module Interactions   
+values	intro	 1.2.    Value Definitions   
+languages	intro	 1.3.    Languages and Typesetting   
+characters	intro	 1.4.    Characters and Letters   
+text-encoding	intro	 1.5.    Text Processing   
+transforming	title	 2.    Transforming Text   
+text-transform-property	transforming	 2.1.        Case Transforms: the  text-transform  property   
+text-transform-mapping	text-transform-property	 2.1.1.    Mapping Rules   
+word-space-transform	transforming	 2.2.      Expanding Between Words: the  word-space-transform  property   
+text-transform-order	transforming	 2.3.    Order of Operations   
+white-space-property	title	 3.    White Space and Wrapping: the  white-space  property   
+white-space-processing	title	 4.    White Space Processing & Control Characters   
+white-space-collapsing	white-space-processing	 4.1.    White Space Collapsing: the  white-space-collapse  property   
+white-space-trim	white-space-processing	 4.2.      White Space Trimming: the  white-space-trim  property   
+white-space-rules	white-space-processing	 4.3.    The White Space Processing Rules   
+white-space-phase-1	white-space-rules	 4.3.1.    Phase I: Collapsing and Transformation   
+white-space-phase-2	white-space-rules	 4.3.2.    Phase II: Trimming and Positioning   
+line-break-transform	white-space-rules	 4.3.3.    Segment Break Transformation Rules   
+tab-size-property	white-space-processing	 4.4.      Tab Character Size: the  tab-size  property   
+text-wrapping	title	 5.      Text Wrapping   
+text-wrap-mode	text-wrapping	 5.1.    Deciding Whether to Wrap: the  text-wrap-mode  property   
+wrap-inside	text-wrapping	 5.2.    Controlling Breaks Within Boxes: the  wrap-inside  property   
+example-avoid	wrap-inside	 5.2.1.    Example of using 'wrap-inside: avoid' in presenting a footer   
+wrap-before	text-wrapping	 5.3.    Controlling Breaks Between Boxes: the  wrap-before / wrap-after  properties   
+text-wrap-style	text-wrapping	 5.4.    Selecting How to Wrap: the  text-wrap-style  property   
+text-wrap-shorthand	text-wrapping	 5.5.    Joint Wrapping Control: the  text-wrap  shorthand property   
+line-breaking	title	 6.    Line Breaking and Word Boundaries   
+word-break-property	line-breaking	 6.1.      Breaking Rules for Letters: the  word-break  property   
+analytical-word-breaking	word-break-property	 6.1.1.    Analytical Word Breaking   
+lexical-breaking	analytical-word-breaking	 6.1.1.1.    Lexical Word Breaking   
+orthographic-breaking	analytical-word-breaking	 6.1.1.2.    Orthographic Breaking   
+fallback-breaking	analytical-word-breaking	 6.1.1.3.    Fallback Breaking   
+phrase-pref	word-break-property	 6.1.2.    Expressing User Preferences for Phrase-based Line Breaking   
+line-break-property	line-breaking	 6.2.    Line Breaking Strictness: the  line-break  property   
+hyphenation	line-breaking	 6.3.    Hyphenation: Morphological Breaking Within Words   
+hyphens-property	hyphenation	 6.3.1.    Hyphenation Control: the  hyphens  property   
+hyphenate-character	hyphenation	 6.3.2.    Hyphens: the  hyphenate-character  property   
+hyphenate-size-limits	hyphenation	 6.3.3.    Hyphenation Size Limit: the  hyphenate-limit-zone  property   
+hyphenate-char-limits	hyphenation	 6.3.4.    Hyphenation Character Limits: the  hyphenate-limit-chars  property   
+hyphenate-line-limits	hyphenation	 6.3.5.    Hyphenation Line Limits: the  hyphenate-limit-lines  and  hyphenate-limit-last  properties   
+overflow-wrap-property	line-breaking	 6.4.      Overflow Wrapping: the  overflow-wrap  ( word-wrap ) property   
+line-break-details	line-breaking	 6.5.    Line Breaking Details   
+justification	title	 7.    Alignment and Justification   
+text-align-property	justification	 7.1.    Text Alignment: the  text-align  shorthand   
+character-alignment	justification	 7.2.    Character-based Alignment in a Table Column   
+text-align-all-property	justification	 7.3.      Default Text Alignment: the  text-align-all  property   
+text-align-last-property	justification	 7.4.      Last Line Alignment: the  text-align-last  property   
+text-justify-property	justification	 7.5.      Justification Method: the  text-justify  property   
+expanding-text	text-justify-property	 7.5.1.    Expanding and Compressing Text   
+justify-symbols	text-justify-property	 7.5.2.    Handling Symbols and Punctuation   
+justify-limits	text-justify-property	 7.5.3.    Unexpandable Text   
+justify-cursive	text-justify-property	 7.5.4.    Cursive Scripts   
+justify-algos	text-justify-property	 7.5.5.    Minimum Requirements for  auto  Justification   
+text-group-align-property	justification	 7.6.    Aligning a block of text within its container: the  text-group-align  property   
+spacing	title	 8.    Spacing   
+word-spacing-property	spacing	 8.1.      Word Spacing: the  word-spacing  property   
+letter-spacing-property	spacing	 8.2.      Tracking: the  letter-spacing  property   
+cursive-tracking	letter-spacing-property	 8.2.1.    Cursive Scripts   
+line-padding-property	spacing	 8.3.    Line Start/End Padding: the  line-padding  property   
+text-autospace-property	spacing	 8.4.    Automatic Contextual Spacing: the  text-autospace  property   
+inter-script-spacing	text-autospace-property	 8.4.1.    Inter-script Spacing   
+autospace-bidi	text-autospace-property	 8.4.2.    Interaction with Bidirectional Text   
+text-spacing-trim-property	spacing	 8.5.    CJK Punctuation Spacing: the  text-spacing-trim  property   
+fullwidth-collapsing	text-spacing-trim-property	 8.5.1.    Fullwidth Punctuation Collapsing   
+text-spacing-classes	text-spacing-trim-property	 8.5.2.    Text Spacing Trim Character Classes   
+japanese-start-edges	text-spacing-trim-property	 8.5.3.    Japanese Paragraph-start Conventions in CSS   
+text-spacing-property	spacing	 8.6.    Character Class Spacing Shorthand: the  text-spacing  property   
+boundary-shaping	spacing	 8.7.    Shaping Across Element Boundaries   
+edge-effects	title	 9.    Edge Effects   
+text-indent-property	edge-effects	 9.1.      First Line Indentation: the  text-indent  property   
+hanging	edge-effects	 9.2.    Hanging Glyphs   
+hanging-punctuation-property	hanging	 9.2.1.      Hanging Punctuation: the  hanging-punctuation  property   
+bidi-linebox	edge-effects	 9.3.    Bidirectionality and Line Boxes   
+order	title	  Appendix A: Text Processing Order of Operations   
+plaintext	title	  Appendix B: Conversion to Plaintext   
+default-stylesheet	title	  Appendix C: Default UA Stylesheet   
+script-groups	title	  Appendix D: Scripts and Spacing   
+character-properties	title	  Appendix E: Characters and Properties   
+script-tagging	title	  Appendix F: Identifying the Content Writing System   
+small-kana	title	  Appendix G: Small Kana Mappings   
+word-phrase-detection	title	  Appendix H: Word and Phrase Detection   
+priv	title	  Privacy Considerations   
+sec	title	    Security Considerations   
+acknowledgements	title	  Acknowledgements   
+changes	title	  Changes   
+changes-L3	changes	  Additions Since Level 3   
+w3c-conformance	title	  Conformance   
+w3c-conventions	w3c-conformance	  Document conventions   
+w3c-conformance-classes	w3c-conformance	  Conformance classes   
+w3c-partial	w3c-conformance	  Partial implementations   
+w3c-conform-future-proofing	w3c-partial	  Implementations of Unstable and Proprietary Features   
+w3c-testing	w3c-conformance	  Non-experimental implementations   
+index	title	 Index   
+index-defined-here	index	 Terms defined by this specification   
+index-defined-elsewhere	index	 Terms defined by reference   
+references	title	 References   
+normative	references	 Normative References   
+informative	references	 Non-Normative References   
+property-index	title	 Property Index   
+issues-index	title	 Issues Index   
+PRODUCTIONS
+PROVISIONS
+w3c-conventions	MUST	The key words “MUST”, “MUST NOT”, “REQUIRED”, “SHALL”, “SHALL NOT”, “SHOULD”, “SHOULD NOT”, “RECOMMENDED”, “MAY”, and “OPTIONAL” in the normative parts of this document are to be interpreted as described in RFC 2119.
+w3c-conventions	MUST	Advisements are normative sections styled to evoke special attention and are set apart from other normative text with <strong class="advisement"> , like this: UAs MUST provide an accessible alternative.
+FILE references/wd-css-values-4-20240312.html
+SECTIONS
+title		CSS Values and Units Module Level 4
+abstract	title	 Abstract 
+sotd	title	 Status of this document 
+contents	title	Table of Contents
+intro	title	 1.    Introduction   
+placement	intro	 1.1.    Module Interactions   
+value-defs	title	 2.    Value Definition Syntax   
+component-types	value-defs	 2.1.    Component Value Types   
+component-combinators	value-defs	 2.2.    Component Value Combinators   
+component-multipliers	value-defs	 2.3.    Component Value Multipliers   
+combinator-multiplier-patterns	value-defs	 2.4.    Combinator and Multiplier Patterns   
+component-whitespace	value-defs	 2.5.    Component Values and White Space   
+component-functions	value-defs	 2.6.    Functional Notation Definitions   
+value-examples	value-defs	 2.7.    Property Value Examples   
+production-blocks	value-defs	 2.8.    Non-Terminal Definitions and Grammar Production Blocks   
+combining-values	title	 3.    Combining Values: Interpolation, Addition, and Accumulation   
+combining-range	combining-values	 3.1.    Range Checking   
+textual-values	title	 4.    Textual Data Types   
+keywords	textual-values	 4.1.    Pre-defined Keywords   
+common-keywords	keywords	 4.1.1.    CSS-wide keywords:  initial ,  inherit  and  unset    
+custom-idents	textual-values	 4.2.    Unprefixed Author-defined Identifiers: the  <custom-ident>  type   
+dashed-idents	textual-values	 4.3.    Prefixed Author-defined Identifiers: the  <dashed-ident>  type   
+strings	textual-values	 4.4.    Quoted Strings: the  <string>  type   
+urls	textual-values	 4.5.    Resource Locators: the  <url>  type   
+relative-urls	urls	 4.5.1.    Relative URLs   
+local-urls	relative-urls	 4.5.1.1.    Fragment URLs   
+url-empty	urls	 4.5.2.    Empty URLs   
+url-modifiers	urls	 4.5.3.    URL Modifiers   
+url-processing	urls	 4.5.4.    URL Processing Model   
+numeric-types	title	 5.    Numeric Data Types   
+numeric-ranges	numeric-types	 5.1.    Range Restrictions and Range Definition Notation   
+integers	numeric-types	 5.2.    Integers: the  <integer>  type   
+combine-integers	integers	 5.2.1.    Computation and Combination of  <integer>    
+numbers	numeric-types	 5.3.    Real Numbers: the  <number>  type   
+combine-numbers	numbers	 5.3.1.    Computation and Combination of  <number>    
+dimensions	numeric-types	 5.4.    Numbers with Units:  dimension  values   
+compat	dimensions	 5.4.1.    Compatible Units   
+combine-dimensions	dimensions	 5.4.2.    Combination of Dimensions   
+percentages	numeric-types	 5.5.    Percentages: the  <percentage>  type   
+combine-percentages	percentages	 5.5.1.    Computation and Combination of  <percentage>    
+mixed-percentages	numeric-types	 5.6.    Mixing Percentages and Dimensions   
+combine-mixed	mixed-percentages	 5.6.1.    Computation and Combination of Percentage and Dimension Mixes   
+ratios	numeric-types	 5.7.    Ratios: the  <ratio>  type   
+combine-ratio	ratios	 5.7.1.    Combination of  <ratio>    
+lengths	title	 6.    Distance Units: the  <length>  type   
+relative-lengths	lengths	 6.1.    Relative Lengths   
+font-relative-lengths	relative-lengths	 6.1.1.    Font-relative Lengths: the  em ,  rem ,  ex ,  rex ,  cap ,  rcap ,  ch ,  rch ,  ic ,  ric ,  lh ,  rlh  units   
+viewport-relative-lengths	relative-lengths	 6.1.2.    Viewport-percentage Lengths: the  *vw ,  *vh ,  *vi ,  *vb ,  *vmin ,  *vmax  units   
+viewport-variants	viewport-relative-lengths	 6.1.2.1.    The Large, Small, and Dynamic Viewport Sizes   
+viewport-relative-units	viewport-relative-lengths	 6.1.2.2.    The Various Viewport-relative Units   
+absolute-lengths	lengths	 6.2.    Absolute Lengths: the  cm ,  mm ,  Q ,  in ,  pt ,  pc ,  px  units   
+other-units	title	 7.    Other Quantities   
+angles	other-units	 7.1.    Angle Units: the  <angle>  type and  deg ,  grad ,  rad ,  turn  units   
+time	other-units	 7.2.    Duration Units: the  <time>  type and  s ,  ms  units   
+frequency	other-units	 7.3.    Frequency Units: the  <frequency>  type and  Hz ,  kHz  units   
+resolution	other-units	 7.4.    Resolution Units: the  <resolution>  type and  dpi ,  dpcm ,  dppx  units   
+defined-elsewhere	title	 8.    Data Types Defined Elsewhere   
+colors	defined-elsewhere	 8.1.    Colors: the  <color>  type   
+combine-colors	colors	 8.1.1.    Combination of  <color>    
+images	defined-elsewhere	 8.2.    Images: the  <image>  type   
+combine-images	images	 8.2.1.    Combination of  <image>    
+position	defined-elsewhere	 8.3.    2D Positioning: the  <position>  type   
+position-parsing	position	 8.3.1.    Parsing  <position>    
+position-serialization	position	 8.3.2.    Serializing  <position>    
+combine-positions	position	 8.3.3.    Combination of  <position>    
+functional-notations	title	 9.    Functional Notations   
+math	title	 10.    Mathematical Expressions     
+calc-func	math	 10.1.    Basic Arithmetic:  calc()    
+comp-func	math	 10.2.    Comparison Functions:  min() ,  max() , and  clamp()    
+round-func	math	 10.3.    Stepped Value Functions:  round() ,  mod() , and  rem()    
+round-infinities	round-func	 10.3.1.    Argument Ranges   
+trig-funcs	math	 10.4.    Trigonometric Functions:  sin() ,  cos() ,  tan() ,  asin() ,  acos() ,  atan() , and  atan2()    
+trig-infinities	trig-funcs	 10.4.1.    Argument Ranges   
+exponent-funcs	math	 10.5.    Exponential  Functions:  pow() ,  sqrt() ,  hypot() ,  log() ,  exp()    
+exponent-infinities	exponent-funcs	 10.5.1.    Argument Ranges   
+sign-funcs	math	 10.6.    Sign-Related Functions:  abs() ,  sign()    
+calc-keywords	math	 10.7.    Numeric Keywords   
+calc-constants	calc-keywords	 10.7.1.    Numeric Constants:  e ,  pi    
+calc-error-constants	calc-keywords	 10.7.2.    Degenerate Numeric Constants:  infinity ,   -infinity  ,  NaN    
+calc-variables	calc-keywords	 10.7.3.    Numeric Variables   
+calc-syntax	math	 10.8.    Syntax   
+calc-type-checking	math	 10.9.    Type Checking   
+calc-ieee	calc-type-checking	 10.9.1.    Infinities, NaN, and Signed Zero   
+calc-internal	math	 10.10.    Internal Representation   
+calc-simplification	calc-internal	 10.10.1.    Simplification   
+calc-computed-value	math	 10.11.    Computed Value   
+calc-range	math	 10.12.    Range Checking   
+calc-serialize	math	 10.13.    Serialization   
+combine-math	math	 10.14.    Combination of Math Functions   
+linked-properties	title	  Appendix A: Coordinating List-Valued Properties   
+iana	title	  Appendix B: IANA Considerations   
+about-invalid	iana	  Registration for the   about  : invalid  URL scheme   
+deprecated-quirky-length	title	  Appendix C: Quirky Lengths   
+acknowledgments	title	  Acknowledgments   
+changes	title	  Changes   
+changes-recent	changes	  Recent Changes   
+additions-L3	changes	  Additions Since Level 3   
+security	title	  Security Considerations   
+privacy	title	  Privacy Considerations   
+w3c-conformance	title	  Conformance   
+w3c-conventions	w3c-conformance	  Document conventions   
+w3c-conformance-classes	w3c-conformance	  Conformance classes   
+w3c-partial	w3c-conformance	  Partial implementations   
+w3c-conform-future-proofing	w3c-partial	  Implementations of Unstable and Proprietary Features   
+w3c-testing	w3c-conformance	  Non-experimental implementations   
+index	title	 Index   
+index-defined-here	index	 Terms defined by this specification   
+index-defined-elsewhere	index	 Terms defined by reference   
+references	title	 References   
+normative	references	 Normative References   
+informative	references	 Informative References   
+issues-index	title	 Issues Index   
+PRODUCTIONS
+PROVISIONS
+calc-computed-value	MUST	Given the complexities of width and height calculations on table cells and table elements, math expressions mixing both percentages and non-zero lengths for widths and heights on table columns, table column groups, table rows, table row groups, and table cells in both auto and fixed layout tables MUST be treated as if auto had been specified.
+w3c-conventions	MUST	The key words “MUST”, “MUST NOT”, “REQUIRED”, “SHALL”, “SHALL NOT”, “SHOULD”, “SHOULD NOT”, “RECOMMENDED”, “MAY”, and “OPTIONAL” in the normative parts of this document are to be interpreted as described in RFC 2119.
+w3c-conventions	MUST	Advisements are normative sections styled to evoke special attention and are set apart from other normative text with <strong class= "advisement" > , like this: UAs MUST provide an accessible alternative.

@@ -1,0 +1,182 @@
+@prefix css: <https://hiltonroscoe.com/ns/gufo/css#> .
+@prefix markup: <https://hiltonroscoe.com/ns/gufo/markup#> .
+@prefix gufo: <http://purl.org/nemo/gufo#> .
+@prefix cq: <https://hiltonroscoe.com/ns/gufo/cq#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix dc: <http://purl.org/dc/elements/1.1/> .
+
+# The gate executes this file. A negative is cq:form inconsistency or disjoint.
+# A negative entailment, including an expected count of 0, fails the gate.
+<https://hiltonroscoe.com/ns/gufo/css#foundational-cq> a owl:Ontology ;
+    dc:title "gUFO-CSS Core Modules competency questions"@en ;
+    rdfs:comment "Positive questions check the imports and the stereotypes. Negatives are asserted disjointness, or a probe that makes the forbidden subclass inconsistent."@en .
+
+<https://hiltonroscoe.com/ns/gufo/css#cq-imports-gufo> a cq:Question ;
+    cq:id "imports-gufo" ;
+    cq:polarity "positive" ;
+    cq:form "entailment" ;
+    cq:expectedCount 1 ;
+    cq:sparql """
+        PREFIX owl: <http://www.w3.org/2002/07/owl#>
+        ASK { <https://hiltonroscoe.com/ns/gufo/css#> owl:imports <http://purl.org/nemo/gufo#> }
+        """ .
+
+<https://hiltonroscoe.com/ns/gufo/css#cq-imports-markup> a cq:Question ;
+    cq:id "imports-markup" ;
+    cq:polarity "positive" ;
+    cq:form "entailment" ;
+    cq:expectedCount 1 ;
+    cq:sparql """
+        PREFIX owl: <http://www.w3.org/2002/07/owl#>
+        ASK { <https://hiltonroscoe.com/ns/gufo/css#> owl:imports <https://hiltonroscoe.com/ns/gufo/markup#> }
+        """ .
+
+<https://hiltonroscoe.com/ns/gufo/css#cq-recommendation> a cq:Question ;
+    cq:id "recommendation-is-recommendation" ;
+    cq:polarity "positive" ;
+    cq:form "entailment" ;
+    cq:expectedCount 1 ;
+    cq:sparql """
+        PREFIX css: <https://hiltonroscoe.com/ns/gufo/css#>
+        PREFIX markup: <https://hiltonroscoe.com/ns/gufo/markup#>
+        PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+        ASK { css:CssRecommendation rdfs:subClassOf markup:Recommendation }
+        """ .
+
+<https://hiltonroscoe.com/ns/gufo/css#cq-language> a cq:Question ;
+    cq:id "language-is-formal-language" ;
+    cq:polarity "positive" ;
+    cq:form "entailment" ;
+    cq:expectedCount 1 ;
+    cq:sparql """
+        PREFIX css: <https://hiltonroscoe.com/ns/gufo/css#>
+        PREFIX markup: <https://hiltonroscoe.com/ns/gufo/markup#>
+        PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+        ASK { css:StyleSheetLanguage rdfs:subClassOf markup:FormalLanguage }
+        """ .
+
+<https://hiltonroscoe.com/ns/gufo/css#cq-cascade> a cq:Question ;
+    cq:id "cascade-is-event" ;
+    cq:polarity "positive" ;
+    cq:form "entailment" ;
+    cq:expectedCount 1 ;
+    cq:sparql """
+        PREFIX css: <https://hiltonroscoe.com/ns/gufo/css#>
+        PREFIX gufo: <http://purl.org/nemo/gufo#>
+        PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+        ASK { css:CascadeRun rdfs:subClassOf gufo:Event }
+        """ .
+
+<https://hiltonroscoe.com/ns/gufo/css#cq-properties> a cq:Question ;
+    cq:id "named-properties" ;
+    cq:polarity "positive" ;
+    cq:form "entailment" ;
+    cq:expectedCount 5 ;
+    cq:sparql """
+        PREFIX css: <https://hiltonroscoe.com/ns/gufo/css#>
+        PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+        SELECT ?p WHERE { ?p a css:Property ; rdfs:subClassOf css:PropertyValue }
+        """ .
+
+<https://hiltonroscoe.com/ns/gufo/css#cq-media-types> a cq:Question ;
+    cq:id "media-types" ;
+    cq:polarity "positive" ;
+    cq:form "entailment" ;
+    cq:expectedCount 10 ;
+    cq:sparql """
+        PREFIX css: <https://hiltonroscoe.com/ns/gufo/css#>
+        SELECT ?m WHERE { ?m a css:MediaType }
+        """ .
+
+<https://hiltonroscoe.com/ns/gufo/css#cq-origins> a cq:Question ;
+    cq:id "cascade-origins" ;
+    cq:polarity "positive" ;
+    cq:form "entailment" ;
+    cq:expectedCount 3 ;
+    cq:sparql """
+        PREFIX css: <https://hiltonroscoe.com/ns/gufo/css#>
+        SELECT ?o WHERE { ?o a css:Origin }
+        """ .
+
+css:cqMediaDisjoint a cq:Question ;
+    cq:id "media-type-disjoint-media-query" ;
+    cq:polarity "negative" ;
+    cq:form "disjoint" ;
+    cq:left css:MediaType ;
+    cq:right css:MediaQuery .
+
+css:cqDirectionDisjoint a cq:Question ;
+    cq:id "direction-disjoint-writing-mode" ;
+    cq:polarity "negative" ;
+    cq:form "disjoint" ;
+    cq:left css:Direction ;
+    cq:right css:WritingMode .
+
+css:cqAtRuleDisjoint a cq:Question ;
+    cq:id "at-rule-disjoint-rule-set" ;
+    cq:polarity "negative" ;
+    cq:form "disjoint" ;
+    cq:left css:AtRule ;
+    cq:right css:RuleSet .
+
+css:cqRelativeDisjoint a cq:Question ;
+    cq:id "relative-reference-disjoint-scheme-bearing" ;
+    cq:polarity "negative" ;
+    cq:form "disjoint" ;
+    cq:left css:RelativeReference ;
+    cq:right css:SchemeBearingValue .
+
+css:cqHtmlDisjoint a cq:Question ;
+    cq:id "html-form-disjoint-tag-preserving" ;
+    cq:polarity "negative" ;
+    cq:form "disjoint" ;
+    cq:left css:HtmlElementForm ;
+    cq:right css:XmlTagPreservingElement .
+
+css:cqAgentDisjoint a cq:Question ;
+    cq:id "user-agent-disjoint-cascade" ;
+    cq:polarity "negative" ;
+    cq:form "disjoint" ;
+    cq:left css:UserAgent ;
+    cq:right css:CascadeRun .
+
+css:cqSheetDisjoint a cq:Question ;
+    cq:id "language-disjoint-style-sheet" ;
+    cq:polarity "negative" ;
+    cq:form "disjoint" ;
+    cq:left css:StyleSheetLanguage ;
+    cq:right css:StyleSheet .
+
+css:cqNotXml a cq:Question ;
+    cq:id "styled-element-not-xml-element" ;
+    cq:polarity "negative" ;
+    cq:form "inconsistency" ;
+    cq:probe """
+        @prefix css: <https://hiltonroscoe.com/ns/gufo/css#> .
+        @prefix xml1: <https://hiltonroscoe.com/ns/gufo/xml#> .
+        @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+        css:StyledElement rdfs:subClassOf xml1:Element .
+        xml1:Element rdfs:subClassOf css:XmlTagPreservingElement .
+        """ .
+
+css:cqNotUri a cq:Question ;
+    cq:id "uri-value-not-scheme-bearing-uri" ;
+    cq:polarity "negative" ;
+    cq:form "inconsistency" ;
+    cq:probe """
+        @prefix css: <https://hiltonroscoe.com/ns/gufo/css#> .
+        @prefix uri: <https://hiltonroscoe.com/ns/gufo/uri#> .
+        @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+        css:UriValue rdfs:subClassOf uri:URI .
+        uri:URI rdfs:subClassOf css:SchemeBearingValue .
+        """ .
+
+css:cqNotMedia a cq:Question ;
+    cq:id "media-type-not-media-query" ;
+    cq:polarity "negative" ;
+    cq:form "inconsistency" ;
+    cq:probe """
+        @prefix css: <https://hiltonroscoe.com/ns/gufo/css#> .
+        css:ProbeMedia a css:MediaType, css:MediaQuery .
+        """ .

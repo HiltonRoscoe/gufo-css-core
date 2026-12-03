@@ -1,0 +1,7 @@
+{
+  "title": "CSS Core Modules",
+  "modules": {
+    "foundational": "foundational.ttl",
+    "language": "language.ttl"
+  }
+}

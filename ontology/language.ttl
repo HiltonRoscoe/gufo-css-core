@@ -1,0 +1,307 @@
+@prefix css: <https://hiltonroscoe.com/ns/gufo/css#> .
+@prefix markup: <https://hiltonroscoe.com/ns/gufo/markup#> .
+@prefix gufo: <http://purl.org/nemo/gufo#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix dc: <http://purl.org/dc/elements/1.1/> .
+
+<https://hiltonroscoe.com/ns/gufo/css/language> a owl:Ontology ;
+    owl:imports <http://purl.org/nemo/gufo#> , <https://hiltonroscoe.com/ns/gufo/markup#> ;
+    dc:title "gUFO-CSS Core Modules language"@en ;
+    rdfs:comment """
+        Domain module. Reference decisions, copied from the spine before any
+        class axiom. The spine imports gUFO and markup only.
+
+        T1. Grove, XDM, functions and operators, and serialization are not
+        incorporated. No import. No classes of those namespaces.
+
+        T2. The 12 May 1998 and 11 April 2008 CSS Recommendations are earlier
+        editions, cited, modeled by this ontology, not imported. The Color
+        Proposed Recommendation of 28 October 2010 and the Media Queries
+        Candidate Recommendation of 27 July 2010 are earlier editions of
+        modules axiomatized here at their Recommendation dates. ISO 8879:1986(E)
+        is not the edition gufo-sgml models (1986 plus Cor.1 and Cor.2).
+        Citation. No import. No SGML element class.
+
+        T4. Citation only, including HTML 4.01, Namespaces in XML 1.0 Third
+        Edition (no namespace construct here), DOM Level 3 Core (gufo-dom is
+        not on main), and Selectors of 15 December 2009 (gufo-selectors is
+        not on main and tracks a different edition). css:Selector is the
+        CSS 2.1 selector. The remaining bibliographic entries in the spine
+        comment are the same row. Family drafts are recorded, not imported.
+
+        T5. Styled element, related, different identity. This owner axiom is
+        false: an xml1:Element is delimited by a start-tag and an end-tag, or
+        by an empty-element tag, and tags are not omitted. A CSS styled
+        element may be an HTML 4.01 element. css:StyledElement is not a
+        subclass of xml1:Element. The alignment module states
+        markup:alignsWith. This module does not import
+        https://hiltonroscoe.com/ns/gufo/xml#. URI value, related, different
+        identity. This owner axiom is false: a uri:URI matches the URI
+        production, which requires a scheme. A CSS 2.1 URI value may be a
+        relative reference. css:UriValue is not a subclass of uri:URI. This
+        module does not declare uri:URI and does not import
+        https://hiltonroscoe.com/ns/gufo/uri#. css:SchemeBearingValue is a
+        CSS value that matches the scheme-bearing production. It is not a
+        declaration of uri:URI.
+
+        A media query is not a CSS 2.1 media type. A writing mode is not the
+        CSS 2.1 direction. A user agent is not the cascade event.
+    """@en .
+
+# ---------------------------------------------------------------------------
+# Publication and language
+# ---------------------------------------------------------------------------
+
+css:CssRecommendation a owl:Class , gufo:SubKind ;
+    rdfs:subClassOf markup:Recommendation ;
+    rdfs:label "CSS recommendation"@en ;
+    rdfs:comment "A W3C Recommendation that states a style sheet language in this bundle. A subkind of markup:Recommendation, not a second kind of publication."@en .
+
+css:StyleSheetLanguage a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf markup:FormalLanguage ;
+    owl:disjointWith css:StyleSheet ;
+    rdfs:label "style sheet language"@en ;
+    rdfs:comment "A formal language of style sheets. The language is an abstract individual. The style sheet that is written in it is an object."@en .
+
+css:StyleSheet a owl:Class , gufo:Kind ;
+    rdfs:subClassOf gufo:FunctionalComplex ;
+    rdfs:label "style sheet"@en ;
+    rdfs:comment "A style sheet is a functional complex of statements."@en .
+
+css:Statement a owl:Class , gufo:Kind ;
+    rdfs:subClassOf gufo:FunctionalComplex ;
+    owl:disjointWith css:Declaration ;
+    rdfs:label "statement"@en ;
+    rdfs:comment "A statement is a functional complex that is either a rule set or an at-rule."@en .
+
+css:RuleSet a owl:Class , gufo:SubKind ;
+    rdfs:subClassOf css:Statement ;
+    owl:disjointWith css:AtRule ;
+    rdfs:label "rule set"@en ;
+    rdfs:comment "A rule set is a statement that pairs a selector with a block of declarations."@en .
+
+css:AtRule a owl:Class , gufo:SubKind ;
+    rdfs:subClassOf css:Statement ;
+    rdfs:label "at-rule"@en ;
+    rdfs:comment "An at-rule is a statement introduced by an at-keyword."@en .
+
+css:Declaration a owl:Class , gufo:Kind ;
+    rdfs:subClassOf gufo:FunctionalComplex ;
+    rdfs:label "declaration"@en ;
+    rdfs:comment "A declaration is a functional complex that pairs a property with a declared value. It is not a statement."@en .
+
+css:Selector a owl:Class , gufo:Kind ;
+    rdfs:subClassOf gufo:FunctionalComplex ;
+    rdfs:label "selector"@en ;
+    rdfs:comment "A selector is a functional complex matched against styled elements. It is the CSS 2.1 selector, not a class of the unmerged selectors ontology."@en .
+
+css:SimpleSelector a owl:Class , gufo:SubKind ;
+    rdfs:subClassOf css:Selector ;
+    rdfs:label "simple selector"@en ;
+    rdfs:comment "A simple selector is a selector that is one type selector, universal selector, attribute selector, class selector, ID selector, or pseudo-class."@en .
+
+# ---------------------------------------------------------------------------
+# Properties and values
+# ---------------------------------------------------------------------------
+
+css:Property a owl:Class , gufo:Type ;
+    gufo:categorizes css:PropertyValue ;
+    rdfs:label "property"@en ;
+    rdfs:comment "A property is a higher-order type of its values. Each named property is an instance of this type and a subclass of css:PropertyValue. It is not itself a value."@en .
+
+css:PropertyValue a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf gufo:QualityValue ;
+    rdfs:label "property value"@en ;
+    rdfs:comment "A property value is an abstract individual in a CSS value space. It is not the quality that inheres in an element."@en .
+
+css:UsedValue a owl:Class , gufo:Kind ;
+    rdfs:subClassOf gufo:Quality ;
+    rdfs:label "used value"@en ;
+    rdfs:comment "A used value is the quality that inheres in a styled element after the cascade and before layout."@en .
+
+css:hasReifiedUsedValue a owl:ObjectProperty ;
+    rdfs:subPropertyOf gufo:hasReifiedQualityValue ;
+    rdfs:domain css:UsedValue ;
+    rdfs:range css:PropertyValue ;
+    rdfs:label "has reified used value"@en .
+
+css:inheresIn a owl:ObjectProperty ;
+    rdfs:subPropertyOf gufo:inheresIn ;
+    rdfs:domain css:UsedValue ;
+    rdfs:range css:StyledElement ;
+    rdfs:label "inheres in"@en .
+
+css:ColorValue a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf css:PropertyValue ;
+    rdfs:label "color value"@en ;
+    rdfs:comment "A color value is a property value in a color space. CSS Color 3 values are wider than the CSS 2.1 color keywords, and both are this class. The numeric conversion between spaces is outside OWL 2 DL."@en .
+
+css:FontDescription a owl:Class , gufo:SubKind ;
+    rdfs:subClassOf css:UsedValue ;
+    rdfs:label "font description"@en ;
+    rdfs:comment "A font description is the used font quality of a styled element. The css-fonts editor draft is recorded and is not this class."@en .
+
+css:TextStyle a owl:Class , gufo:SubKind ;
+    rdfs:subClassOf css:UsedValue ;
+    rdfs:label "text style"@en ;
+    rdfs:comment "A text style is the used quality of the CSS 2.1 text properties. The Text Level 4 draft is recorded and is not this class."@en .
+
+css:AuralStyle a owl:Class , gufo:SubKind ;
+    rdfs:subClassOf css:UsedValue ;
+    rdfs:label "aural style"@en ;
+    rdfs:comment "An aural style is the used quality of the CSS 2.1 aural properties. The Speech Level 1 draft is recorded and is not this class."@en .
+
+css:UriValue a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf css:PropertyValue ;
+    rdfs:label "URI value"@en ;
+    rdfs:comment "A URI value is a CSS property value that may be a relative reference. It is not a uri:URI. The alignment module relates the two. This class does not import the URI ontology."@en .
+
+css:RelativeReference a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf css:UriValue ;
+    owl:disjointWith css:SchemeBearingValue ;
+    rdfs:label "relative reference"@en ;
+    rdfs:comment "A relative reference is a URI value with no scheme. The URI production rejects it."@en .
+
+css:SchemeBearingValue a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf css:UriValue ;
+    rdfs:label "scheme-bearing value"@en ;
+    rdfs:comment "A scheme-bearing value is a URI value that matches the URI production. It is not declared as uri:URI."@en .
+
+css:ColorProperty a owl:Class , gufo:AbstractIndividualType , css:Property ;
+    rdfs:subClassOf css:PropertyValue , css:ColorValue ;
+    rdfs:label "color"@en ;
+    rdfs:comment "The color property. An instance of css:Property and a subclass of the color values."@en .
+
+css:DisplayProperty a owl:Class , gufo:AbstractIndividualType , css:Property ;
+    rdfs:subClassOf css:PropertyValue ;
+    rdfs:label "display"@en ;
+    rdfs:comment "The display property. The Display Level 3 draft is recorded and is not a second property class."@en .
+
+css:PositionProperty a owl:Class , gufo:AbstractIndividualType , css:Property ;
+    rdfs:subClassOf css:PropertyValue ;
+    rdfs:label "position"@en ;
+    rdfs:comment "The position property. The Position Level 3 draft is recorded and is not a second property class."@en .
+
+css:FontSizeProperty a owl:Class , gufo:AbstractIndividualType , css:Property ;
+    rdfs:subClassOf css:PropertyValue ;
+    rdfs:label "font-size"@en ;
+    rdfs:comment "The font-size property, as an instance of css:Property and a subclass of its values."@en .
+
+css:WidthProperty a owl:Class , gufo:AbstractIndividualType , css:Property ;
+    rdfs:subClassOf css:PropertyValue ;
+    rdfs:label "width"@en ;
+    rdfs:comment "The width property, as an instance of css:Property and a subclass of its values."@en .
+
+# ---------------------------------------------------------------------------
+# Elements, boxes, cascade
+# ---------------------------------------------------------------------------
+
+css:StyledElement a owl:Class , gufo:Kind ;
+    rdfs:subClassOf gufo:FunctionalComplex ;
+    rdfs:label "styled element"@en ;
+    rdfs:comment "A styled element is a functional complex that a style sheet presents. It may be an HTML 4.01 element. It is not a subclass of xml1:Element."@en .
+
+css:HtmlElementForm a owl:Class , gufo:SubKind ;
+    rdfs:subClassOf css:StyledElement ;
+    owl:disjointWith css:XmlTagPreservingElement ;
+    rdfs:label "HTML element form"@en ;
+    rdfs:comment "An HTML element form is a styled element that HTML 4.01 allows to omit a tag."@en .
+
+css:XmlTagPreservingElement a owl:Class , gufo:SubKind ;
+    rdfs:subClassOf css:StyledElement ;
+    rdfs:label "tag-preserving element"@en ;
+    rdfs:comment "A tag-preserving element is a styled element whose start and end tags are both present. It is not declared as xml1:Element."@en .
+
+css:Box a owl:Class , gufo:Kind ;
+    rdfs:subClassOf gufo:FunctionalComplex ;
+    rdfs:label "box"@en ;
+    rdfs:comment "A box is a functional complex generated for a styled element, a page, or a table."@en .
+
+css:PageBox a owl:Class , gufo:SubKind ;
+    rdfs:subClassOf css:Box ;
+    rdfs:label "page box"@en ;
+    rdfs:comment "A page box is a box generated for a page."@en .
+
+css:TableBox a owl:Class , gufo:SubKind ;
+    rdfs:subClassOf css:Box ;
+    rdfs:label "table box"@en ;
+    rdfs:comment "A table box is a box generated for a table."@en .
+
+css:GeneratedContent a owl:Class , gufo:SubKind ;
+    rdfs:subClassOf css:Box ;
+    rdfs:label "generated content"@en ;
+    rdfs:comment "Generated content is a box produced for an element from a content property rather than from the element tree."@en .
+
+css:FormattingContext a owl:Class , gufo:SituationType ;
+    rdfs:subClassOf gufo:Situation ;
+    rdfs:label "formatting context"@en ;
+    rdfs:comment "A formatting context is a situation in which boxes of one kind are laid out together."@en .
+
+css:StackingContext a owl:Class , gufo:SituationType ;
+    rdfs:subClassOf gufo:Situation ;
+    rdfs:label "stacking context"@en ;
+    rdfs:comment "A stacking context is a situation in which boxes are painted in one fixed order."@en .
+
+css:CascadeRun a owl:Class , gufo:EventType ;
+    rdfs:subClassOf gufo:Event ;
+    owl:disjointWith css:UserAgent ;
+    rdfs:label "cascade run"@en ;
+    rdfs:comment "An event in which the cascade assigns the used value of a property for a styled element. The Cascade Level 4 draft is recorded and is not a second event class."@en .
+
+css:Layout a owl:Class , gufo:EventType ;
+    rdfs:subClassOf gufo:Event ;
+    rdfs:label "layout"@en ;
+    rdfs:comment "An event in which a user agent builds a box tree from used values."@en .
+
+css:UserAgent a owl:Class , gufo:Kind ;
+    rdfs:subClassOf gufo:FunctionalComplex ;
+    rdfs:label "user agent"@en ;
+    rdfs:comment "A user agent is a functional complex that reads a style sheet and presents styled elements."@en .
+
+css:MediaType a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf gufo:AbstractIndividual ;
+    owl:disjointWith css:MediaQuery ;
+    rdfs:label "media type"@en ;
+    rdfs:comment "A media type is one of the CSS 2.1 target-media names. It is not a media query."@en .
+
+css:MediaQuery a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf gufo:AbstractIndividual ;
+    rdfs:label "media query"@en ;
+    rdfs:comment "A media query is a condition on media features from the Media Queries Recommendation of 19 June 2012. It is not a CSS 2.1 media type."@en .
+
+css:Direction a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf css:PropertyValue ;
+    owl:disjointWith css:WritingMode ;
+    rdfs:label "direction"@en ;
+    rdfs:comment "A direction is the CSS 2.1 direction value, left to right or right to left."@en .
+
+css:WritingMode a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf css:PropertyValue ;
+    rdfs:label "writing mode"@en ;
+    rdfs:comment "A writing mode is a value from CSS Writing Modes Level 3. It is not a CSS 2.1 direction. The Level 4 draft is recorded."@en .
+
+css:Origin a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf gufo:AbstractIndividual ;
+    rdfs:label "origin"@en ;
+    rdfs:comment "An origin is the author, the user, or the user agent, as a cascade source."@en .
+
+css:Importance a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf gufo:AbstractIndividual ;
+    rdfs:label "importance"@en ;
+    rdfs:comment "An importance is either normal or important."@en .
+
+css:GrammarProduction a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf gufo:AbstractIndividual ;
+    rdfs:label "grammar production"@en ;
+    rdfs:comment "A grammar production is one named rule of the CSS grammar. The character-level match is outside OWL 2 DL."@en .
+
+css:ConformanceConstraint a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf markup:Constraint ;
+    rdfs:label "conformance constraint"@en ;
+    rdfs:comment "A conformance constraint is a rule a user agent satisfies or fails. The rule is an abstract individual."@en .
+
+css:ConformanceViolation a owl:Class , gufo:SituationType ;
+    rdfs:subClassOf markup:Violation ;
+    rdfs:label "conformance violation"@en ;
+    rdfs:comment "A conformance violation is a situation in which a user agent fails a CSS conformance constraint."@en .
