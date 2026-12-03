@@ -1,0 +1,1410 @@
+@prefix ebcov: <https://hiltonroscoe.com/ns/gufo/eventb-coverage#> .
+@prefix css: <https://hiltonroscoe.com/ns/gufo/css#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+
+<https://hiltonroscoe.com/ns/gufo/css#eventb-coverage> a owl:Ontology ;
+    owl:imports <https://hiltonroscoe.com/ns/gufo/eventb-coverage#> ;
+    rdfs:label "CSS behavior coverage"@en ;
+    rdfs:comment "Behavioral sentences of CSS 2.1 considered for Rodin. This document is not imported by a reasoned module."@en .
+
+css:EventB-cascade-outcomes a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "6-4-1-cascading-order" ;
+    ebcov:status "context" ;
+    ebcov:rodinComponent "CascadeCtx.buc" ;
+    ebcov:rodinElement "outcomes" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: outcome partition leftWins, rightWins, inherited, initialValue, hintWins. The sort result is machine state. It is not an origin individual and it is not an importance individual."@en .
+
+css:EventB-cascade-sort a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "6-4-1-cascading-order" ;
+    ebcov:clauseNumber "6-1-1-specified-values" ;
+    ebcov:clauseNumber "6-4-2-important-rules" ;
+    ebcov:status "machine" ;
+    ebcov:rodinComponent "Cascade.bum" ;
+    ebcov:rodinElement "sort" ;
+    ebcov:guard "phase=pending" ;
+    ebcov:action "phase ≔ chosen" ;
+    ebcov:action "winner :∈ {leftWins, rightWins, inherited, initialValue, hintWins}" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/css#CascadeRun; carrier: none; class: Transition; claim: phase=pending, phase ≔ chosen, winner :∈ {leftWins, rightWins, inherited, initialValue, hintWins}. While no specified value has been chosen, the cascade chooses the winning declaration, the parent value, the initial value, or a presentational hint."@en .
+
+css:EventB-cascade-glue a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "6-4-1-cascading-order" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "Cascade1.bum" ;
+    ebcov:rodinElement "glue" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/css#CascadeRun; carrier: none; class: Transition; claim: phase=chosen ⇔ selected=TRUE. The flag is true exactly when the cascade has chosen a specified value."@en .
+
+css:EventB-cascade-keyword a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "6-2-1-the-inherit-value" ;
+    ebcov:clauseNumber "6-1-1-specified-values" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "Cascade1.bum" ;
+    ebcov:rodinElement "keyword" ;
+    ebcov:refines "sort" ;
+    ebcov:guard "phase=pending" ;
+    ebcov:guard "inheritKeyword=TRUE" ;
+    ebcov:action "phase ≔ chosen" ;
+    ebcov:action "winner ≔ inherited" ;
+    ebcov:action "selected ≔ TRUE" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/css#CascadeRun; carrier: none; class: Transition; claim: phase=pending, inheritKeyword=TRUE, winner ≔ inherited. A specified value of inherit becomes the parent's computed value."@en .
+
+css:EventB-cascade-emptyInherit a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "6-2-inheritance" ;
+    ebcov:clauseNumber "6-1-1-specified-values" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "Cascade1.bum" ;
+    ebcov:rodinElement "emptyInherit" ;
+    ebcov:refines "sort" ;
+    ebcov:guard "phase=pending" ;
+    ebcov:guard "inheritKeyword=FALSE" ;
+    ebcov:guard "leftApplies=FALSE" ;
+    ebcov:guard "rightApplies=FALSE" ;
+    ebcov:guard "hintApplies=FALSE" ;
+    ebcov:guard "propertyInherits=TRUE" ;
+    ebcov:action "phase ≔ chosen" ;
+    ebcov:action "winner ≔ inherited" ;
+    ebcov:action "selected ≔ TRUE" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/css#CascadeRun; carrier: none; class: Transition; claim: phase=pending, inheritKeyword=FALSE, leftApplies=FALSE, rightApplies=FALSE, hintApplies=FALSE, propertyInherits=TRUE, winner ≔ inherited. When no declaration applies and the property is inherited, the specified value is the parent's computed value."@en .
+
+css:EventB-cascade-emptyInitial a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "6-1-1-specified-values" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "Cascade1.bum" ;
+    ebcov:rodinElement "emptyInitial" ;
+    ebcov:refines "sort" ;
+    ebcov:guard "phase=pending" ;
+    ebcov:guard "inheritKeyword=FALSE" ;
+    ebcov:guard "leftApplies=FALSE" ;
+    ebcov:guard "rightApplies=FALSE" ;
+    ebcov:guard "hintApplies=FALSE" ;
+    ebcov:guard "propertyInherits=FALSE" ;
+    ebcov:action "phase ≔ chosen" ;
+    ebcov:action "winner ≔ initialValue" ;
+    ebcov:action "selected ≔ TRUE" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/css#CascadeRun; carrier: none; class: Transition; claim: phase=pending, inheritKeyword=FALSE, leftApplies=FALSE, rightApplies=FALSE, hintApplies=FALSE, propertyInherits=FALSE, winner ≔ initialValue. When no declaration applies and the property is not inherited, the specified value is the property's initial value."@en .
+
+css:EventB-cascade-hintOnly a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "6-4-4-precedence-of-non-css-presentational-hints" ;
+    ebcov:clauseNumber "6-1-1-specified-values" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "Cascade1.bum" ;
+    ebcov:rodinElement "hintOnly" ;
+    ebcov:refines "sort" ;
+    ebcov:guard "phase=pending" ;
+    ebcov:guard "inheritKeyword=FALSE" ;
+    ebcov:guard "leftApplies=FALSE" ;
+    ebcov:guard "rightApplies=FALSE" ;
+    ebcov:guard "hintApplies=TRUE" ;
+    ebcov:action "phase ≔ chosen" ;
+    ebcov:action "winner ≔ hintWins" ;
+    ebcov:action "selected ≔ TRUE" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/css#CascadeRun; carrier: none; class: Transition; claim: phase=pending, inheritKeyword=FALSE, leftApplies=FALSE, rightApplies=FALSE, hintApplies=TRUE, winner ≔ hintWins. With no competing declaration, a presentational hint enters the cascade as an author rule of specificity zero."@en .
+
+css:EventB-cascade-onlyLeft a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "6-4-1-cascading-order" ;
+    ebcov:clauseNumber "6-1-1-specified-values" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "Cascade1.bum" ;
+    ebcov:rodinElement "onlyLeft" ;
+    ebcov:refines "sort" ;
+    ebcov:guard "phase=pending" ;
+    ebcov:guard "inheritKeyword=FALSE" ;
+    ebcov:guard "leftApplies=TRUE" ;
+    ebcov:guard "rightApplies=FALSE" ;
+    ebcov:action "phase ≔ chosen" ;
+    ebcov:action "winner ≔ leftWins" ;
+    ebcov:action "selected ≔ TRUE" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/css#CascadeRun; carrier: none; class: Transition; claim: phase=pending, inheritKeyword=FALSE, leftApplies=TRUE, rightApplies=FALSE, winner ≔ leftWins. The only applicable declaration supplies the specified value."@en .
+
+css:EventB-cascade-onlyRight a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "6-4-1-cascading-order" ;
+    ebcov:clauseNumber "6-1-1-specified-values" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "Cascade1.bum" ;
+    ebcov:rodinElement "onlyRight" ;
+    ebcov:refines "sort" ;
+    ebcov:guard "phase=pending" ;
+    ebcov:guard "inheritKeyword=FALSE" ;
+    ebcov:guard "leftApplies=FALSE" ;
+    ebcov:guard "rightApplies=TRUE" ;
+    ebcov:action "phase ≔ chosen" ;
+    ebcov:action "winner ≔ rightWins" ;
+    ebcov:action "selected ≔ TRUE" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/css#CascadeRun; carrier: none; class: Transition; claim: phase=pending, inheritKeyword=FALSE, leftApplies=FALSE, rightApplies=TRUE, winner ≔ rightWins. The only applicable declaration supplies the specified value."@en .
+
+css:EventB-cascade-layerL_ui_ai a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "6-4-1-cascading-order" ;
+    ebcov:clauseNumber "6-4-2-important-rules" ;
+    ebcov:clauseNumber "6-1-1-specified-values" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "Cascade1.bum" ;
+    ebcov:rodinElement "layerL_ui_ai" ;
+    ebcov:refines "sort" ;
+    ebcov:guard "phase=pending" ;
+    ebcov:guard "inheritKeyword=FALSE" ;
+    ebcov:guard "leftApplies=TRUE" ;
+    ebcov:guard "rightApplies=TRUE" ;
+    ebcov:guard "leftLayer=userImportantLayer" ;
+    ebcov:guard "rightLayer=authorImportantLayer" ;
+    ebcov:action "phase ≔ chosen" ;
+    ebcov:action "winner ≔ leftWins" ;
+    ebcov:action "selected ≔ TRUE" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/css#CascadeRun; carrier: none; class: Transition; claim: phase=pending, inheritKeyword=FALSE, leftApplies=TRUE, rightApplies=TRUE, leftLayer=userImportantLayer, rightLayer=authorImportantLayer, winner ≔ leftWins. The higher cascade layer wins. Precedence is user important, then author important, then author normal, then user normal, then user agent."@en .
+
+css:EventB-cascade-layerR_ai_ui a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "6-4-1-cascading-order" ;
+    ebcov:clauseNumber "6-4-2-important-rules" ;
+    ebcov:clauseNumber "6-1-1-specified-values" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "Cascade1.bum" ;
+    ebcov:rodinElement "layerR_ai_ui" ;
+    ebcov:refines "sort" ;
+    ebcov:guard "phase=pending" ;
+    ebcov:guard "inheritKeyword=FALSE" ;
+    ebcov:guard "leftApplies=TRUE" ;
+    ebcov:guard "rightApplies=TRUE" ;
+    ebcov:guard "leftLayer=authorImportantLayer" ;
+    ebcov:guard "rightLayer=userImportantLayer" ;
+    ebcov:action "phase ≔ chosen" ;
+    ebcov:action "winner ≔ rightWins" ;
+    ebcov:action "selected ≔ TRUE" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/css#CascadeRun; carrier: none; class: Transition; claim: phase=pending, inheritKeyword=FALSE, leftApplies=TRUE, rightApplies=TRUE, leftLayer=authorImportantLayer, rightLayer=userImportantLayer, winner ≔ rightWins. The higher cascade layer wins. Precedence is user important, then author important, then author normal, then user normal, then user agent."@en .
+
+css:EventB-cascade-layerL_ui_an a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "6-4-1-cascading-order" ;
+    ebcov:clauseNumber "6-4-2-important-rules" ;
+    ebcov:clauseNumber "6-1-1-specified-values" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "Cascade1.bum" ;
+    ebcov:rodinElement "layerL_ui_an" ;
+    ebcov:refines "sort" ;
+    ebcov:guard "phase=pending" ;
+    ebcov:guard "inheritKeyword=FALSE" ;
+    ebcov:guard "leftApplies=TRUE" ;
+    ebcov:guard "rightApplies=TRUE" ;
+    ebcov:guard "leftLayer=userImportantLayer" ;
+    ebcov:guard "rightLayer=authorNormalLayer" ;
+    ebcov:action "phase ≔ chosen" ;
+    ebcov:action "winner ≔ leftWins" ;
+    ebcov:action "selected ≔ TRUE" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/css#CascadeRun; carrier: none; class: Transition; claim: phase=pending, inheritKeyword=FALSE, leftApplies=TRUE, rightApplies=TRUE, leftLayer=userImportantLayer, rightLayer=authorNormalLayer, winner ≔ leftWins. The higher cascade layer wins. Precedence is user important, then author important, then author normal, then user normal, then user agent."@en .
+
+css:EventB-cascade-layerR_an_ui a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "6-4-1-cascading-order" ;
+    ebcov:clauseNumber "6-4-2-important-rules" ;
+    ebcov:clauseNumber "6-1-1-specified-values" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "Cascade1.bum" ;
+    ebcov:rodinElement "layerR_an_ui" ;
+    ebcov:refines "sort" ;
+    ebcov:guard "phase=pending" ;
+    ebcov:guard "inheritKeyword=FALSE" ;
+    ebcov:guard "leftApplies=TRUE" ;
+    ebcov:guard "rightApplies=TRUE" ;
+    ebcov:guard "leftLayer=authorNormalLayer" ;
+    ebcov:guard "rightLayer=userImportantLayer" ;
+    ebcov:action "phase ≔ chosen" ;
+    ebcov:action "winner ≔ rightWins" ;
+    ebcov:action "selected ≔ TRUE" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/css#CascadeRun; carrier: none; class: Transition; claim: phase=pending, inheritKeyword=FALSE, leftApplies=TRUE, rightApplies=TRUE, leftLayer=authorNormalLayer, rightLayer=userImportantLayer, winner ≔ rightWins. The higher cascade layer wins. Precedence is user important, then author important, then author normal, then user normal, then user agent."@en .
+
+css:EventB-cascade-layerL_ui_un a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "6-4-1-cascading-order" ;
+    ebcov:clauseNumber "6-4-2-important-rules" ;
+    ebcov:clauseNumber "6-1-1-specified-values" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "Cascade1.bum" ;
+    ebcov:rodinElement "layerL_ui_un" ;
+    ebcov:refines "sort" ;
+    ebcov:guard "phase=pending" ;
+    ebcov:guard "inheritKeyword=FALSE" ;
+    ebcov:guard "leftApplies=TRUE" ;
+    ebcov:guard "rightApplies=TRUE" ;
+    ebcov:guard "leftLayer=userImportantLayer" ;
+    ebcov:guard "rightLayer=userNormalLayer" ;
+    ebcov:action "phase ≔ chosen" ;
+    ebcov:action "winner ≔ leftWins" ;
+    ebcov:action "selected ≔ TRUE" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/css#CascadeRun; carrier: none; class: Transition; claim: phase=pending, inheritKeyword=FALSE, leftApplies=TRUE, rightApplies=TRUE, leftLayer=userImportantLayer, rightLayer=userNormalLayer, winner ≔ leftWins. The higher cascade layer wins. Precedence is user important, then author important, then author normal, then user normal, then user agent."@en .
+
+css:EventB-cascade-layerR_un_ui a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "6-4-1-cascading-order" ;
+    ebcov:clauseNumber "6-4-2-important-rules" ;
+    ebcov:clauseNumber "6-1-1-specified-values" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "Cascade1.bum" ;
+    ebcov:rodinElement "layerR_un_ui" ;
+    ebcov:refines "sort" ;
+    ebcov:guard "phase=pending" ;
+    ebcov:guard "inheritKeyword=FALSE" ;
+    ebcov:guard "leftApplies=TRUE" ;
+    ebcov:guard "rightApplies=TRUE" ;
+    ebcov:guard "leftLayer=userNormalLayer" ;
+    ebcov:guard "rightLayer=userImportantLayer" ;
+    ebcov:action "phase ≔ chosen" ;
+    ebcov:action "winner ≔ rightWins" ;
+    ebcov:action "selected ≔ TRUE" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/css#CascadeRun; carrier: none; class: Transition; claim: phase=pending, inheritKeyword=FALSE, leftApplies=TRUE, rightApplies=TRUE, leftLayer=userNormalLayer, rightLayer=userImportantLayer, winner ≔ rightWins. The higher cascade layer wins. Precedence is user important, then author important, then author normal, then user normal, then user agent."@en .
+
+css:EventB-cascade-layerL_ui_ua a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "6-4-1-cascading-order" ;
+    ebcov:clauseNumber "6-4-2-important-rules" ;
+    ebcov:clauseNumber "6-1-1-specified-values" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "Cascade1.bum" ;
+    ebcov:rodinElement "layerL_ui_ua" ;
+    ebcov:refines "sort" ;
+    ebcov:guard "phase=pending" ;
+    ebcov:guard "inheritKeyword=FALSE" ;
+    ebcov:guard "leftApplies=TRUE" ;
+    ebcov:guard "rightApplies=TRUE" ;
+    ebcov:guard "leftLayer=userImportantLayer" ;
+    ebcov:guard "rightLayer=userAgentLayer" ;
+    ebcov:action "phase ≔ chosen" ;
+    ebcov:action "winner ≔ leftWins" ;
+    ebcov:action "selected ≔ TRUE" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/css#CascadeRun; carrier: none; class: Transition; claim: phase=pending, inheritKeyword=FALSE, leftApplies=TRUE, rightApplies=TRUE, leftLayer=userImportantLayer, rightLayer=userAgentLayer, winner ≔ leftWins. The higher cascade layer wins. Precedence is user important, then author important, then author normal, then user normal, then user agent."@en .
+
+css:EventB-cascade-layerR_ua_ui a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "6-4-1-cascading-order" ;
+    ebcov:clauseNumber "6-4-2-important-rules" ;
+    ebcov:clauseNumber "6-1-1-specified-values" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "Cascade1.bum" ;
+    ebcov:rodinElement "layerR_ua_ui" ;
+    ebcov:refines "sort" ;
+    ebcov:guard "phase=pending" ;
+    ebcov:guard "inheritKeyword=FALSE" ;
+    ebcov:guard "leftApplies=TRUE" ;
+    ebcov:guard "rightApplies=TRUE" ;
+    ebcov:guard "leftLayer=userAgentLayer" ;
+    ebcov:guard "rightLayer=userImportantLayer" ;
+    ebcov:action "phase ≔ chosen" ;
+    ebcov:action "winner ≔ rightWins" ;
+    ebcov:action "selected ≔ TRUE" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/css#CascadeRun; carrier: none; class: Transition; claim: phase=pending, inheritKeyword=FALSE, leftApplies=TRUE, rightApplies=TRUE, leftLayer=userAgentLayer, rightLayer=userImportantLayer, winner ≔ rightWins. The higher cascade layer wins. Precedence is user important, then author important, then author normal, then user normal, then user agent."@en .
+
+css:EventB-cascade-layerL_ai_an a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "6-4-1-cascading-order" ;
+    ebcov:clauseNumber "6-4-2-important-rules" ;
+    ebcov:clauseNumber "6-1-1-specified-values" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "Cascade1.bum" ;
+    ebcov:rodinElement "layerL_ai_an" ;
+    ebcov:refines "sort" ;
+    ebcov:guard "phase=pending" ;
+    ebcov:guard "inheritKeyword=FALSE" ;
+    ebcov:guard "leftApplies=TRUE" ;
+    ebcov:guard "rightApplies=TRUE" ;
+    ebcov:guard "leftLayer=authorImportantLayer" ;
+    ebcov:guard "rightLayer=authorNormalLayer" ;
+    ebcov:action "phase ≔ chosen" ;
+    ebcov:action "winner ≔ leftWins" ;
+    ebcov:action "selected ≔ TRUE" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/css#CascadeRun; carrier: none; class: Transition; claim: phase=pending, inheritKeyword=FALSE, leftApplies=TRUE, rightApplies=TRUE, leftLayer=authorImportantLayer, rightLayer=authorNormalLayer, winner ≔ leftWins. The higher cascade layer wins. Precedence is user important, then author important, then author normal, then user normal, then user agent."@en .
+
+css:EventB-cascade-layerR_an_ai a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "6-4-1-cascading-order" ;
+    ebcov:clauseNumber "6-4-2-important-rules" ;
+    ebcov:clauseNumber "6-1-1-specified-values" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "Cascade1.bum" ;
+    ebcov:rodinElement "layerR_an_ai" ;
+    ebcov:refines "sort" ;
+    ebcov:guard "phase=pending" ;
+    ebcov:guard "inheritKeyword=FALSE" ;
+    ebcov:guard "leftApplies=TRUE" ;
+    ebcov:guard "rightApplies=TRUE" ;
+    ebcov:guard "leftLayer=authorNormalLayer" ;
+    ebcov:guard "rightLayer=authorImportantLayer" ;
+    ebcov:action "phase ≔ chosen" ;
+    ebcov:action "winner ≔ rightWins" ;
+    ebcov:action "selected ≔ TRUE" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/css#CascadeRun; carrier: none; class: Transition; claim: phase=pending, inheritKeyword=FALSE, leftApplies=TRUE, rightApplies=TRUE, leftLayer=authorNormalLayer, rightLayer=authorImportantLayer, winner ≔ rightWins. The higher cascade layer wins. Precedence is user important, then author important, then author normal, then user normal, then user agent."@en .
+
+css:EventB-cascade-layerL_ai_un a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "6-4-1-cascading-order" ;
+    ebcov:clauseNumber "6-4-2-important-rules" ;
+    ebcov:clauseNumber "6-1-1-specified-values" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "Cascade1.bum" ;
+    ebcov:rodinElement "layerL_ai_un" ;
+    ebcov:refines "sort" ;
+    ebcov:guard "phase=pending" ;
+    ebcov:guard "inheritKeyword=FALSE" ;
+    ebcov:guard "leftApplies=TRUE" ;
+    ebcov:guard "rightApplies=TRUE" ;
+    ebcov:guard "leftLayer=authorImportantLayer" ;
+    ebcov:guard "rightLayer=userNormalLayer" ;
+    ebcov:action "phase ≔ chosen" ;
+    ebcov:action "winner ≔ leftWins" ;
+    ebcov:action "selected ≔ TRUE" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/css#CascadeRun; carrier: none; class: Transition; claim: phase=pending, inheritKeyword=FALSE, leftApplies=TRUE, rightApplies=TRUE, leftLayer=authorImportantLayer, rightLayer=userNormalLayer, winner ≔ leftWins. The higher cascade layer wins. Precedence is user important, then author important, then author normal, then user normal, then user agent."@en .
+
+css:EventB-cascade-layerR_un_ai a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "6-4-1-cascading-order" ;
+    ebcov:clauseNumber "6-4-2-important-rules" ;
+    ebcov:clauseNumber "6-1-1-specified-values" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "Cascade1.bum" ;
+    ebcov:rodinElement "layerR_un_ai" ;
+    ebcov:refines "sort" ;
+    ebcov:guard "phase=pending" ;
+    ebcov:guard "inheritKeyword=FALSE" ;
+    ebcov:guard "leftApplies=TRUE" ;
+    ebcov:guard "rightApplies=TRUE" ;
+    ebcov:guard "leftLayer=userNormalLayer" ;
+    ebcov:guard "rightLayer=authorImportantLayer" ;
+    ebcov:action "phase ≔ chosen" ;
+    ebcov:action "winner ≔ rightWins" ;
+    ebcov:action "selected ≔ TRUE" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/css#CascadeRun; carrier: none; class: Transition; claim: phase=pending, inheritKeyword=FALSE, leftApplies=TRUE, rightApplies=TRUE, leftLayer=userNormalLayer, rightLayer=authorImportantLayer, winner ≔ rightWins. The higher cascade layer wins. Precedence is user important, then author important, then author normal, then user normal, then user agent."@en .
+
+css:EventB-cascade-layerL_ai_ua a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "6-4-1-cascading-order" ;
+    ebcov:clauseNumber "6-4-2-important-rules" ;
+    ebcov:clauseNumber "6-1-1-specified-values" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "Cascade1.bum" ;
+    ebcov:rodinElement "layerL_ai_ua" ;
+    ebcov:refines "sort" ;
+    ebcov:guard "phase=pending" ;
+    ebcov:guard "inheritKeyword=FALSE" ;
+    ebcov:guard "leftApplies=TRUE" ;
+    ebcov:guard "rightApplies=TRUE" ;
+    ebcov:guard "leftLayer=authorImportantLayer" ;
+    ebcov:guard "rightLayer=userAgentLayer" ;
+    ebcov:action "phase ≔ chosen" ;
+    ebcov:action "winner ≔ leftWins" ;
+    ebcov:action "selected ≔ TRUE" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/css#CascadeRun; carrier: none; class: Transition; claim: phase=pending, inheritKeyword=FALSE, leftApplies=TRUE, rightApplies=TRUE, leftLayer=authorImportantLayer, rightLayer=userAgentLayer, winner ≔ leftWins. The higher cascade layer wins. Precedence is user important, then author important, then author normal, then user normal, then user agent."@en .
+
+css:EventB-cascade-layerR_ua_ai a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "6-4-1-cascading-order" ;
+    ebcov:clauseNumber "6-4-2-important-rules" ;
+    ebcov:clauseNumber "6-1-1-specified-values" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "Cascade1.bum" ;
+    ebcov:rodinElement "layerR_ua_ai" ;
+    ebcov:refines "sort" ;
+    ebcov:guard "phase=pending" ;
+    ebcov:guard "inheritKeyword=FALSE" ;
+    ebcov:guard "leftApplies=TRUE" ;
+    ebcov:guard "rightApplies=TRUE" ;
+    ebcov:guard "leftLayer=userAgentLayer" ;
+    ebcov:guard "rightLayer=authorImportantLayer" ;
+    ebcov:action "phase ≔ chosen" ;
+    ebcov:action "winner ≔ rightWins" ;
+    ebcov:action "selected ≔ TRUE" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/css#CascadeRun; carrier: none; class: Transition; claim: phase=pending, inheritKeyword=FALSE, leftApplies=TRUE, rightApplies=TRUE, leftLayer=userAgentLayer, rightLayer=authorImportantLayer, winner ≔ rightWins. The higher cascade layer wins. Precedence is user important, then author important, then author normal, then user normal, then user agent."@en .
+
+css:EventB-cascade-layerL_an_un a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "6-4-1-cascading-order" ;
+    ebcov:clauseNumber "6-4-2-important-rules" ;
+    ebcov:clauseNumber "6-1-1-specified-values" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "Cascade1.bum" ;
+    ebcov:rodinElement "layerL_an_un" ;
+    ebcov:refines "sort" ;
+    ebcov:guard "phase=pending" ;
+    ebcov:guard "inheritKeyword=FALSE" ;
+    ebcov:guard "leftApplies=TRUE" ;
+    ebcov:guard "rightApplies=TRUE" ;
+    ebcov:guard "leftLayer=authorNormalLayer" ;
+    ebcov:guard "rightLayer=userNormalLayer" ;
+    ebcov:action "phase ≔ chosen" ;
+    ebcov:action "winner ≔ leftWins" ;
+    ebcov:action "selected ≔ TRUE" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/css#CascadeRun; carrier: none; class: Transition; claim: phase=pending, inheritKeyword=FALSE, leftApplies=TRUE, rightApplies=TRUE, leftLayer=authorNormalLayer, rightLayer=userNormalLayer, winner ≔ leftWins. The higher cascade layer wins. Precedence is user important, then author important, then author normal, then user normal, then user agent."@en .
+
+css:EventB-cascade-layerR_un_an a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "6-4-1-cascading-order" ;
+    ebcov:clauseNumber "6-4-2-important-rules" ;
+    ebcov:clauseNumber "6-1-1-specified-values" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "Cascade1.bum" ;
+    ebcov:rodinElement "layerR_un_an" ;
+    ebcov:refines "sort" ;
+    ebcov:guard "phase=pending" ;
+    ebcov:guard "inheritKeyword=FALSE" ;
+    ebcov:guard "leftApplies=TRUE" ;
+    ebcov:guard "rightApplies=TRUE" ;
+    ebcov:guard "leftLayer=userNormalLayer" ;
+    ebcov:guard "rightLayer=authorNormalLayer" ;
+    ebcov:action "phase ≔ chosen" ;
+    ebcov:action "winner ≔ rightWins" ;
+    ebcov:action "selected ≔ TRUE" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/css#CascadeRun; carrier: none; class: Transition; claim: phase=pending, inheritKeyword=FALSE, leftApplies=TRUE, rightApplies=TRUE, leftLayer=userNormalLayer, rightLayer=authorNormalLayer, winner ≔ rightWins. The higher cascade layer wins. Precedence is user important, then author important, then author normal, then user normal, then user agent."@en .
+
+css:EventB-cascade-layerL_an_ua a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "6-4-1-cascading-order" ;
+    ebcov:clauseNumber "6-4-2-important-rules" ;
+    ebcov:clauseNumber "6-1-1-specified-values" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "Cascade1.bum" ;
+    ebcov:rodinElement "layerL_an_ua" ;
+    ebcov:refines "sort" ;
+    ebcov:guard "phase=pending" ;
+    ebcov:guard "inheritKeyword=FALSE" ;
+    ebcov:guard "leftApplies=TRUE" ;
+    ebcov:guard "rightApplies=TRUE" ;
+    ebcov:guard "leftLayer=authorNormalLayer" ;
+    ebcov:guard "rightLayer=userAgentLayer" ;
+    ebcov:action "phase ≔ chosen" ;
+    ebcov:action "winner ≔ leftWins" ;
+    ebcov:action "selected ≔ TRUE" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/css#CascadeRun; carrier: none; class: Transition; claim: phase=pending, inheritKeyword=FALSE, leftApplies=TRUE, rightApplies=TRUE, leftLayer=authorNormalLayer, rightLayer=userAgentLayer, winner ≔ leftWins. The higher cascade layer wins. Precedence is user important, then author important, then author normal, then user normal, then user agent."@en .
+
+css:EventB-cascade-layerR_ua_an a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "6-4-1-cascading-order" ;
+    ebcov:clauseNumber "6-4-2-important-rules" ;
+    ebcov:clauseNumber "6-1-1-specified-values" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "Cascade1.bum" ;
+    ebcov:rodinElement "layerR_ua_an" ;
+    ebcov:refines "sort" ;
+    ebcov:guard "phase=pending" ;
+    ebcov:guard "inheritKeyword=FALSE" ;
+    ebcov:guard "leftApplies=TRUE" ;
+    ebcov:guard "rightApplies=TRUE" ;
+    ebcov:guard "leftLayer=userAgentLayer" ;
+    ebcov:guard "rightLayer=authorNormalLayer" ;
+    ebcov:action "phase ≔ chosen" ;
+    ebcov:action "winner ≔ rightWins" ;
+    ebcov:action "selected ≔ TRUE" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/css#CascadeRun; carrier: none; class: Transition; claim: phase=pending, inheritKeyword=FALSE, leftApplies=TRUE, rightApplies=TRUE, leftLayer=userAgentLayer, rightLayer=authorNormalLayer, winner ≔ rightWins. The higher cascade layer wins. Precedence is user important, then author important, then author normal, then user normal, then user agent."@en .
+
+css:EventB-cascade-layerL_un_ua a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "6-4-1-cascading-order" ;
+    ebcov:clauseNumber "6-4-2-important-rules" ;
+    ebcov:clauseNumber "6-1-1-specified-values" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "Cascade1.bum" ;
+    ebcov:rodinElement "layerL_un_ua" ;
+    ebcov:refines "sort" ;
+    ebcov:guard "phase=pending" ;
+    ebcov:guard "inheritKeyword=FALSE" ;
+    ebcov:guard "leftApplies=TRUE" ;
+    ebcov:guard "rightApplies=TRUE" ;
+    ebcov:guard "leftLayer=userNormalLayer" ;
+    ebcov:guard "rightLayer=userAgentLayer" ;
+    ebcov:action "phase ≔ chosen" ;
+    ebcov:action "winner ≔ leftWins" ;
+    ebcov:action "selected ≔ TRUE" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/css#CascadeRun; carrier: none; class: Transition; claim: phase=pending, inheritKeyword=FALSE, leftApplies=TRUE, rightApplies=TRUE, leftLayer=userNormalLayer, rightLayer=userAgentLayer, winner ≔ leftWins. The higher cascade layer wins. Precedence is user important, then author important, then author normal, then user normal, then user agent."@en .
+
+css:EventB-cascade-layerR_ua_un a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "6-4-1-cascading-order" ;
+    ebcov:clauseNumber "6-4-2-important-rules" ;
+    ebcov:clauseNumber "6-1-1-specified-values" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "Cascade1.bum" ;
+    ebcov:rodinElement "layerR_ua_un" ;
+    ebcov:refines "sort" ;
+    ebcov:guard "phase=pending" ;
+    ebcov:guard "inheritKeyword=FALSE" ;
+    ebcov:guard "leftApplies=TRUE" ;
+    ebcov:guard "rightApplies=TRUE" ;
+    ebcov:guard "leftLayer=userAgentLayer" ;
+    ebcov:guard "rightLayer=userNormalLayer" ;
+    ebcov:action "phase ≔ chosen" ;
+    ebcov:action "winner ≔ rightWins" ;
+    ebcov:action "selected ≔ TRUE" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/css#CascadeRun; carrier: none; class: Transition; claim: phase=pending, inheritKeyword=FALSE, leftApplies=TRUE, rightApplies=TRUE, leftLayer=userAgentLayer, rightLayer=userNormalLayer, winner ≔ rightWins. The higher cascade layer wins. Precedence is user important, then author important, then author normal, then user normal, then user agent."@en .
+
+css:EventB-cascade-styleL_st_ns a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "6-4-1-cascading-order" ;
+    ebcov:clauseNumber "6-4-3-calculating-a-selector-s-specificity" ;
+    ebcov:clauseNumber "6-1-1-specified-values" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "Cascade1.bum" ;
+    ebcov:rodinElement "styleL_st_ns" ;
+    ebcov:refines "sort" ;
+    ebcov:guard "phase=pending" ;
+    ebcov:guard "inheritKeyword=FALSE" ;
+    ebcov:guard "leftApplies=TRUE" ;
+    ebcov:guard "rightApplies=TRUE" ;
+    ebcov:guard "leftLayer=rightLayer" ;
+    ebcov:guard "leftStyle=styleAttr" ;
+    ebcov:guard "rightStyle=normalStyle" ;
+    ebcov:action "phase ≔ chosen" ;
+    ebcov:action "winner ≔ leftWins" ;
+    ebcov:action "selected ≔ TRUE" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/css#CascadeRun; carrier: none; class: Transition; claim: phase=pending, inheritKeyword=FALSE, leftApplies=TRUE, rightApplies=TRUE, leftLayer=rightLayer, leftStyle=styleAttr, rightStyle=normalStyle, winner ≔ leftWins. When the layer matches, a style-attribute selector outranks a selector that is not a style attribute."@en .
+
+css:EventB-cascade-styleR_ns_st a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "6-4-1-cascading-order" ;
+    ebcov:clauseNumber "6-4-3-calculating-a-selector-s-specificity" ;
+    ebcov:clauseNumber "6-1-1-specified-values" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "Cascade1.bum" ;
+    ebcov:rodinElement "styleR_ns_st" ;
+    ebcov:refines "sort" ;
+    ebcov:guard "phase=pending" ;
+    ebcov:guard "inheritKeyword=FALSE" ;
+    ebcov:guard "leftApplies=TRUE" ;
+    ebcov:guard "rightApplies=TRUE" ;
+    ebcov:guard "leftLayer=rightLayer" ;
+    ebcov:guard "leftStyle=normalStyle" ;
+    ebcov:guard "rightStyle=styleAttr" ;
+    ebcov:action "phase ≔ chosen" ;
+    ebcov:action "winner ≔ rightWins" ;
+    ebcov:action "selected ≔ TRUE" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/css#CascadeRun; carrier: none; class: Transition; claim: phase=pending, inheritKeyword=FALSE, leftApplies=TRUE, rightApplies=TRUE, leftLayer=rightLayer, leftStyle=normalStyle, rightStyle=styleAttr, winner ≔ rightWins. When the layer matches, a style-attribute selector outranks a selector that is not a style attribute."@en .
+
+css:EventB-cascade-idL_c2_c1 a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "6-4-1-cascading-order" ;
+    ebcov:clauseNumber "6-4-3-calculating-a-selector-s-specificity" ;
+    ebcov:clauseNumber "6-1-1-specified-values" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "Cascade1.bum" ;
+    ebcov:rodinElement "idL_c2_c1" ;
+    ebcov:refines "sort" ;
+    ebcov:guard "phase=pending" ;
+    ebcov:guard "inheritKeyword=FALSE" ;
+    ebcov:guard "leftApplies=TRUE" ;
+    ebcov:guard "rightApplies=TRUE" ;
+    ebcov:guard "leftLayer=rightLayer" ;
+    ebcov:guard "leftStyle=rightStyle" ;
+    ebcov:guard "leftId=two" ;
+    ebcov:guard "rightId=one" ;
+    ebcov:action "phase ≔ chosen" ;
+    ebcov:action "winner ≔ leftWins" ;
+    ebcov:action "selected ≔ TRUE" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/css#CascadeRun; carrier: none; class: Transition; claim: phase=pending, inheritKeyword=FALSE, leftApplies=TRUE, rightApplies=TRUE, leftLayer=rightLayer, leftStyle=rightStyle, leftId=two, rightId=one, winner ≔ leftWins. When the layer and the style-attribute bit match, the greater identifier count wins. Counts in this development are zero, one, and two."@en .
+
+css:EventB-cascade-idR_c1_c2 a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "6-4-1-cascading-order" ;
+    ebcov:clauseNumber "6-4-3-calculating-a-selector-s-specificity" ;
+    ebcov:clauseNumber "6-1-1-specified-values" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "Cascade1.bum" ;
+    ebcov:rodinElement "idR_c1_c2" ;
+    ebcov:refines "sort" ;
+    ebcov:guard "phase=pending" ;
+    ebcov:guard "inheritKeyword=FALSE" ;
+    ebcov:guard "leftApplies=TRUE" ;
+    ebcov:guard "rightApplies=TRUE" ;
+    ebcov:guard "leftLayer=rightLayer" ;
+    ebcov:guard "leftStyle=rightStyle" ;
+    ebcov:guard "leftId=one" ;
+    ebcov:guard "rightId=two" ;
+    ebcov:action "phase ≔ chosen" ;
+    ebcov:action "winner ≔ rightWins" ;
+    ebcov:action "selected ≔ TRUE" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/css#CascadeRun; carrier: none; class: Transition; claim: phase=pending, inheritKeyword=FALSE, leftApplies=TRUE, rightApplies=TRUE, leftLayer=rightLayer, leftStyle=rightStyle, leftId=one, rightId=two, winner ≔ rightWins. When the layer and the style-attribute bit match, the greater identifier count wins. Counts in this development are zero, one, and two."@en .
+
+css:EventB-cascade-idL_c2_c0 a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "6-4-1-cascading-order" ;
+    ebcov:clauseNumber "6-4-3-calculating-a-selector-s-specificity" ;
+    ebcov:clauseNumber "6-1-1-specified-values" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "Cascade1.bum" ;
+    ebcov:rodinElement "idL_c2_c0" ;
+    ebcov:refines "sort" ;
+    ebcov:guard "phase=pending" ;
+    ebcov:guard "inheritKeyword=FALSE" ;
+    ebcov:guard "leftApplies=TRUE" ;
+    ebcov:guard "rightApplies=TRUE" ;
+    ebcov:guard "leftLayer=rightLayer" ;
+    ebcov:guard "leftStyle=rightStyle" ;
+    ebcov:guard "leftId=two" ;
+    ebcov:guard "rightId=zero" ;
+    ebcov:action "phase ≔ chosen" ;
+    ebcov:action "winner ≔ leftWins" ;
+    ebcov:action "selected ≔ TRUE" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/css#CascadeRun; carrier: none; class: Transition; claim: phase=pending, inheritKeyword=FALSE, leftApplies=TRUE, rightApplies=TRUE, leftLayer=rightLayer, leftStyle=rightStyle, leftId=two, rightId=zero, winner ≔ leftWins. When the layer and the style-attribute bit match, the greater identifier count wins. Counts in this development are zero, one, and two."@en .
+
+css:EventB-cascade-idR_c0_c2 a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "6-4-1-cascading-order" ;
+    ebcov:clauseNumber "6-4-3-calculating-a-selector-s-specificity" ;
+    ebcov:clauseNumber "6-1-1-specified-values" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "Cascade1.bum" ;
+    ebcov:rodinElement "idR_c0_c2" ;
+    ebcov:refines "sort" ;
+    ebcov:guard "phase=pending" ;
+    ebcov:guard "inheritKeyword=FALSE" ;
+    ebcov:guard "leftApplies=TRUE" ;
+    ebcov:guard "rightApplies=TRUE" ;
+    ebcov:guard "leftLayer=rightLayer" ;
+    ebcov:guard "leftStyle=rightStyle" ;
+    ebcov:guard "leftId=zero" ;
+    ebcov:guard "rightId=two" ;
+    ebcov:action "phase ≔ chosen" ;
+    ebcov:action "winner ≔ rightWins" ;
+    ebcov:action "selected ≔ TRUE" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/css#CascadeRun; carrier: none; class: Transition; claim: phase=pending, inheritKeyword=FALSE, leftApplies=TRUE, rightApplies=TRUE, leftLayer=rightLayer, leftStyle=rightStyle, leftId=zero, rightId=two, winner ≔ rightWins. When the layer and the style-attribute bit match, the greater identifier count wins. Counts in this development are zero, one, and two."@en .
+
+css:EventB-cascade-idL_c1_c0 a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "6-4-1-cascading-order" ;
+    ebcov:clauseNumber "6-4-3-calculating-a-selector-s-specificity" ;
+    ebcov:clauseNumber "6-1-1-specified-values" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "Cascade1.bum" ;
+    ebcov:rodinElement "idL_c1_c0" ;
+    ebcov:refines "sort" ;
+    ebcov:guard "phase=pending" ;
+    ebcov:guard "inheritKeyword=FALSE" ;
+    ebcov:guard "leftApplies=TRUE" ;
+    ebcov:guard "rightApplies=TRUE" ;
+    ebcov:guard "leftLayer=rightLayer" ;
+    ebcov:guard "leftStyle=rightStyle" ;
+    ebcov:guard "leftId=one" ;
+    ebcov:guard "rightId=zero" ;
+    ebcov:action "phase ≔ chosen" ;
+    ebcov:action "winner ≔ leftWins" ;
+    ebcov:action "selected ≔ TRUE" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/css#CascadeRun; carrier: none; class: Transition; claim: phase=pending, inheritKeyword=FALSE, leftApplies=TRUE, rightApplies=TRUE, leftLayer=rightLayer, leftStyle=rightStyle, leftId=one, rightId=zero, winner ≔ leftWins. When the layer and the style-attribute bit match, the greater identifier count wins. Counts in this development are zero, one, and two."@en .
+
+css:EventB-cascade-idR_c0_c1 a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "6-4-1-cascading-order" ;
+    ebcov:clauseNumber "6-4-3-calculating-a-selector-s-specificity" ;
+    ebcov:clauseNumber "6-1-1-specified-values" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "Cascade1.bum" ;
+    ebcov:rodinElement "idR_c0_c1" ;
+    ebcov:refines "sort" ;
+    ebcov:guard "phase=pending" ;
+    ebcov:guard "inheritKeyword=FALSE" ;
+    ebcov:guard "leftApplies=TRUE" ;
+    ebcov:guard "rightApplies=TRUE" ;
+    ebcov:guard "leftLayer=rightLayer" ;
+    ebcov:guard "leftStyle=rightStyle" ;
+    ebcov:guard "leftId=zero" ;
+    ebcov:guard "rightId=one" ;
+    ebcov:action "phase ≔ chosen" ;
+    ebcov:action "winner ≔ rightWins" ;
+    ebcov:action "selected ≔ TRUE" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/css#CascadeRun; carrier: none; class: Transition; claim: phase=pending, inheritKeyword=FALSE, leftApplies=TRUE, rightApplies=TRUE, leftLayer=rightLayer, leftStyle=rightStyle, leftId=zero, rightId=one, winner ≔ rightWins. When the layer and the style-attribute bit match, the greater identifier count wins. Counts in this development are zero, one, and two."@en .
+
+css:EventB-cascade-attrL_c2_c1 a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "6-4-1-cascading-order" ;
+    ebcov:clauseNumber "6-4-3-calculating-a-selector-s-specificity" ;
+    ebcov:clauseNumber "6-1-1-specified-values" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "Cascade1.bum" ;
+    ebcov:rodinElement "attrL_c2_c1" ;
+    ebcov:refines "sort" ;
+    ebcov:guard "phase=pending" ;
+    ebcov:guard "inheritKeyword=FALSE" ;
+    ebcov:guard "leftApplies=TRUE" ;
+    ebcov:guard "rightApplies=TRUE" ;
+    ebcov:guard "leftLayer=rightLayer" ;
+    ebcov:guard "leftStyle=rightStyle" ;
+    ebcov:guard "leftId=rightId" ;
+    ebcov:guard "leftAttr=two" ;
+    ebcov:guard "rightAttr=one" ;
+    ebcov:action "phase ≔ chosen" ;
+    ebcov:action "winner ≔ leftWins" ;
+    ebcov:action "selected ≔ TRUE" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/css#CascadeRun; carrier: none; class: Transition; claim: phase=pending, inheritKeyword=FALSE, leftApplies=TRUE, rightApplies=TRUE, leftLayer=rightLayer, leftStyle=rightStyle, leftId=rightId, leftAttr=two, rightAttr=one, winner ≔ leftWins. When every higher specificity component matches, the greater attribute and pseudo-class count wins. Counts in this development are zero, one, and two."@en .
+
+css:EventB-cascade-attrR_c1_c2 a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "6-4-1-cascading-order" ;
+    ebcov:clauseNumber "6-4-3-calculating-a-selector-s-specificity" ;
+    ebcov:clauseNumber "6-1-1-specified-values" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "Cascade1.bum" ;
+    ebcov:rodinElement "attrR_c1_c2" ;
+    ebcov:refines "sort" ;
+    ebcov:guard "phase=pending" ;
+    ebcov:guard "inheritKeyword=FALSE" ;
+    ebcov:guard "leftApplies=TRUE" ;
+    ebcov:guard "rightApplies=TRUE" ;
+    ebcov:guard "leftLayer=rightLayer" ;
+    ebcov:guard "leftStyle=rightStyle" ;
+    ebcov:guard "leftId=rightId" ;
+    ebcov:guard "leftAttr=one" ;
+    ebcov:guard "rightAttr=two" ;
+    ebcov:action "phase ≔ chosen" ;
+    ebcov:action "winner ≔ rightWins" ;
+    ebcov:action "selected ≔ TRUE" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/css#CascadeRun; carrier: none; class: Transition; claim: phase=pending, inheritKeyword=FALSE, leftApplies=TRUE, rightApplies=TRUE, leftLayer=rightLayer, leftStyle=rightStyle, leftId=rightId, leftAttr=one, rightAttr=two, winner ≔ rightWins. When every higher specificity component matches, the greater attribute and pseudo-class count wins. Counts in this development are zero, one, and two."@en .
+
+css:EventB-cascade-attrL_c2_c0 a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "6-4-1-cascading-order" ;
+    ebcov:clauseNumber "6-4-3-calculating-a-selector-s-specificity" ;
+    ebcov:clauseNumber "6-1-1-specified-values" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "Cascade1.bum" ;
+    ebcov:rodinElement "attrL_c2_c0" ;
+    ebcov:refines "sort" ;
+    ebcov:guard "phase=pending" ;
+    ebcov:guard "inheritKeyword=FALSE" ;
+    ebcov:guard "leftApplies=TRUE" ;
+    ebcov:guard "rightApplies=TRUE" ;
+    ebcov:guard "leftLayer=rightLayer" ;
+    ebcov:guard "leftStyle=rightStyle" ;
+    ebcov:guard "leftId=rightId" ;
+    ebcov:guard "leftAttr=two" ;
+    ebcov:guard "rightAttr=zero" ;
+    ebcov:action "phase ≔ chosen" ;
+    ebcov:action "winner ≔ leftWins" ;
+    ebcov:action "selected ≔ TRUE" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/css#CascadeRun; carrier: none; class: Transition; claim: phase=pending, inheritKeyword=FALSE, leftApplies=TRUE, rightApplies=TRUE, leftLayer=rightLayer, leftStyle=rightStyle, leftId=rightId, leftAttr=two, rightAttr=zero, winner ≔ leftWins. When every higher specificity component matches, the greater attribute and pseudo-class count wins. Counts in this development are zero, one, and two."@en .
+
+css:EventB-cascade-attrR_c0_c2 a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "6-4-1-cascading-order" ;
+    ebcov:clauseNumber "6-4-3-calculating-a-selector-s-specificity" ;
+    ebcov:clauseNumber "6-1-1-specified-values" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "Cascade1.bum" ;
+    ebcov:rodinElement "attrR_c0_c2" ;
+    ebcov:refines "sort" ;
+    ebcov:guard "phase=pending" ;
+    ebcov:guard "inheritKeyword=FALSE" ;
+    ebcov:guard "leftApplies=TRUE" ;
+    ebcov:guard "rightApplies=TRUE" ;
+    ebcov:guard "leftLayer=rightLayer" ;
+    ebcov:guard "leftStyle=rightStyle" ;
+    ebcov:guard "leftId=rightId" ;
+    ebcov:guard "leftAttr=zero" ;
+    ebcov:guard "rightAttr=two" ;
+    ebcov:action "phase ≔ chosen" ;
+    ebcov:action "winner ≔ rightWins" ;
+    ebcov:action "selected ≔ TRUE" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/css#CascadeRun; carrier: none; class: Transition; claim: phase=pending, inheritKeyword=FALSE, leftApplies=TRUE, rightApplies=TRUE, leftLayer=rightLayer, leftStyle=rightStyle, leftId=rightId, leftAttr=zero, rightAttr=two, winner ≔ rightWins. When every higher specificity component matches, the greater attribute and pseudo-class count wins. Counts in this development are zero, one, and two."@en .
+
+css:EventB-cascade-attrL_c1_c0 a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "6-4-1-cascading-order" ;
+    ebcov:clauseNumber "6-4-3-calculating-a-selector-s-specificity" ;
+    ebcov:clauseNumber "6-1-1-specified-values" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "Cascade1.bum" ;
+    ebcov:rodinElement "attrL_c1_c0" ;
+    ebcov:refines "sort" ;
+    ebcov:guard "phase=pending" ;
+    ebcov:guard "inheritKeyword=FALSE" ;
+    ebcov:guard "leftApplies=TRUE" ;
+    ebcov:guard "rightApplies=TRUE" ;
+    ebcov:guard "leftLayer=rightLayer" ;
+    ebcov:guard "leftStyle=rightStyle" ;
+    ebcov:guard "leftId=rightId" ;
+    ebcov:guard "leftAttr=one" ;
+    ebcov:guard "rightAttr=zero" ;
+    ebcov:action "phase ≔ chosen" ;
+    ebcov:action "winner ≔ leftWins" ;
+    ebcov:action "selected ≔ TRUE" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/css#CascadeRun; carrier: none; class: Transition; claim: phase=pending, inheritKeyword=FALSE, leftApplies=TRUE, rightApplies=TRUE, leftLayer=rightLayer, leftStyle=rightStyle, leftId=rightId, leftAttr=one, rightAttr=zero, winner ≔ leftWins. When every higher specificity component matches, the greater attribute and pseudo-class count wins. Counts in this development are zero, one, and two."@en .
+
+css:EventB-cascade-attrR_c0_c1 a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "6-4-1-cascading-order" ;
+    ebcov:clauseNumber "6-4-3-calculating-a-selector-s-specificity" ;
+    ebcov:clauseNumber "6-1-1-specified-values" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "Cascade1.bum" ;
+    ebcov:rodinElement "attrR_c0_c1" ;
+    ebcov:refines "sort" ;
+    ebcov:guard "phase=pending" ;
+    ebcov:guard "inheritKeyword=FALSE" ;
+    ebcov:guard "leftApplies=TRUE" ;
+    ebcov:guard "rightApplies=TRUE" ;
+    ebcov:guard "leftLayer=rightLayer" ;
+    ebcov:guard "leftStyle=rightStyle" ;
+    ebcov:guard "leftId=rightId" ;
+    ebcov:guard "leftAttr=zero" ;
+    ebcov:guard "rightAttr=one" ;
+    ebcov:action "phase ≔ chosen" ;
+    ebcov:action "winner ≔ rightWins" ;
+    ebcov:action "selected ≔ TRUE" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/css#CascadeRun; carrier: none; class: Transition; claim: phase=pending, inheritKeyword=FALSE, leftApplies=TRUE, rightApplies=TRUE, leftLayer=rightLayer, leftStyle=rightStyle, leftId=rightId, leftAttr=zero, rightAttr=one, winner ≔ rightWins. When every higher specificity component matches, the greater attribute and pseudo-class count wins. Counts in this development are zero, one, and two."@en .
+
+css:EventB-cascade-elemL_c2_c1 a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "6-4-1-cascading-order" ;
+    ebcov:clauseNumber "6-4-3-calculating-a-selector-s-specificity" ;
+    ebcov:clauseNumber "6-1-1-specified-values" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "Cascade1.bum" ;
+    ebcov:rodinElement "elemL_c2_c1" ;
+    ebcov:refines "sort" ;
+    ebcov:guard "phase=pending" ;
+    ebcov:guard "inheritKeyword=FALSE" ;
+    ebcov:guard "leftApplies=TRUE" ;
+    ebcov:guard "rightApplies=TRUE" ;
+    ebcov:guard "leftLayer=rightLayer" ;
+    ebcov:guard "leftStyle=rightStyle" ;
+    ebcov:guard "leftId=rightId" ;
+    ebcov:guard "leftAttr=rightAttr" ;
+    ebcov:guard "leftElem=two" ;
+    ebcov:guard "rightElem=one" ;
+    ebcov:action "phase ≔ chosen" ;
+    ebcov:action "winner ≔ leftWins" ;
+    ebcov:action "selected ≔ TRUE" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/css#CascadeRun; carrier: none; class: Transition; claim: phase=pending, inheritKeyword=FALSE, leftApplies=TRUE, rightApplies=TRUE, leftLayer=rightLayer, leftStyle=rightStyle, leftId=rightId, leftAttr=rightAttr, leftElem=two, rightElem=one, winner ≔ leftWins. When every higher specificity component matches, the greater element and pseudo-element count wins. Counts in this development are zero, one, and two."@en .
+
+css:EventB-cascade-elemR_c1_c2 a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "6-4-1-cascading-order" ;
+    ebcov:clauseNumber "6-4-3-calculating-a-selector-s-specificity" ;
+    ebcov:clauseNumber "6-1-1-specified-values" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "Cascade1.bum" ;
+    ebcov:rodinElement "elemR_c1_c2" ;
+    ebcov:refines "sort" ;
+    ebcov:guard "phase=pending" ;
+    ebcov:guard "inheritKeyword=FALSE" ;
+    ebcov:guard "leftApplies=TRUE" ;
+    ebcov:guard "rightApplies=TRUE" ;
+    ebcov:guard "leftLayer=rightLayer" ;
+    ebcov:guard "leftStyle=rightStyle" ;
+    ebcov:guard "leftId=rightId" ;
+    ebcov:guard "leftAttr=rightAttr" ;
+    ebcov:guard "leftElem=one" ;
+    ebcov:guard "rightElem=two" ;
+    ebcov:action "phase ≔ chosen" ;
+    ebcov:action "winner ≔ rightWins" ;
+    ebcov:action "selected ≔ TRUE" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/css#CascadeRun; carrier: none; class: Transition; claim: phase=pending, inheritKeyword=FALSE, leftApplies=TRUE, rightApplies=TRUE, leftLayer=rightLayer, leftStyle=rightStyle, leftId=rightId, leftAttr=rightAttr, leftElem=one, rightElem=two, winner ≔ rightWins. When every higher specificity component matches, the greater element and pseudo-element count wins. Counts in this development are zero, one, and two."@en .
+
+css:EventB-cascade-elemL_c2_c0 a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "6-4-1-cascading-order" ;
+    ebcov:clauseNumber "6-4-3-calculating-a-selector-s-specificity" ;
+    ebcov:clauseNumber "6-1-1-specified-values" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "Cascade1.bum" ;
+    ebcov:rodinElement "elemL_c2_c0" ;
+    ebcov:refines "sort" ;
+    ebcov:guard "phase=pending" ;
+    ebcov:guard "inheritKeyword=FALSE" ;
+    ebcov:guard "leftApplies=TRUE" ;
+    ebcov:guard "rightApplies=TRUE" ;
+    ebcov:guard "leftLayer=rightLayer" ;
+    ebcov:guard "leftStyle=rightStyle" ;
+    ebcov:guard "leftId=rightId" ;
+    ebcov:guard "leftAttr=rightAttr" ;
+    ebcov:guard "leftElem=two" ;
+    ebcov:guard "rightElem=zero" ;
+    ebcov:action "phase ≔ chosen" ;
+    ebcov:action "winner ≔ leftWins" ;
+    ebcov:action "selected ≔ TRUE" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/css#CascadeRun; carrier: none; class: Transition; claim: phase=pending, inheritKeyword=FALSE, leftApplies=TRUE, rightApplies=TRUE, leftLayer=rightLayer, leftStyle=rightStyle, leftId=rightId, leftAttr=rightAttr, leftElem=two, rightElem=zero, winner ≔ leftWins. When every higher specificity component matches, the greater element and pseudo-element count wins. Counts in this development are zero, one, and two."@en .
+
+css:EventB-cascade-elemR_c0_c2 a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "6-4-1-cascading-order" ;
+    ebcov:clauseNumber "6-4-3-calculating-a-selector-s-specificity" ;
+    ebcov:clauseNumber "6-1-1-specified-values" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "Cascade1.bum" ;
+    ebcov:rodinElement "elemR_c0_c2" ;
+    ebcov:refines "sort" ;
+    ebcov:guard "phase=pending" ;
+    ebcov:guard "inheritKeyword=FALSE" ;
+    ebcov:guard "leftApplies=TRUE" ;
+    ebcov:guard "rightApplies=TRUE" ;
+    ebcov:guard "leftLayer=rightLayer" ;
+    ebcov:guard "leftStyle=rightStyle" ;
+    ebcov:guard "leftId=rightId" ;
+    ebcov:guard "leftAttr=rightAttr" ;
+    ebcov:guard "leftElem=zero" ;
+    ebcov:guard "rightElem=two" ;
+    ebcov:action "phase ≔ chosen" ;
+    ebcov:action "winner ≔ rightWins" ;
+    ebcov:action "selected ≔ TRUE" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/css#CascadeRun; carrier: none; class: Transition; claim: phase=pending, inheritKeyword=FALSE, leftApplies=TRUE, rightApplies=TRUE, leftLayer=rightLayer, leftStyle=rightStyle, leftId=rightId, leftAttr=rightAttr, leftElem=zero, rightElem=two, winner ≔ rightWins. When every higher specificity component matches, the greater element and pseudo-element count wins. Counts in this development are zero, one, and two."@en .
+
+css:EventB-cascade-elemL_c1_c0 a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "6-4-1-cascading-order" ;
+    ebcov:clauseNumber "6-4-3-calculating-a-selector-s-specificity" ;
+    ebcov:clauseNumber "6-1-1-specified-values" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "Cascade1.bum" ;
+    ebcov:rodinElement "elemL_c1_c0" ;
+    ebcov:refines "sort" ;
+    ebcov:guard "phase=pending" ;
+    ebcov:guard "inheritKeyword=FALSE" ;
+    ebcov:guard "leftApplies=TRUE" ;
+    ebcov:guard "rightApplies=TRUE" ;
+    ebcov:guard "leftLayer=rightLayer" ;
+    ebcov:guard "leftStyle=rightStyle" ;
+    ebcov:guard "leftId=rightId" ;
+    ebcov:guard "leftAttr=rightAttr" ;
+    ebcov:guard "leftElem=one" ;
+    ebcov:guard "rightElem=zero" ;
+    ebcov:action "phase ≔ chosen" ;
+    ebcov:action "winner ≔ leftWins" ;
+    ebcov:action "selected ≔ TRUE" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/css#CascadeRun; carrier: none; class: Transition; claim: phase=pending, inheritKeyword=FALSE, leftApplies=TRUE, rightApplies=TRUE, leftLayer=rightLayer, leftStyle=rightStyle, leftId=rightId, leftAttr=rightAttr, leftElem=one, rightElem=zero, winner ≔ leftWins. When every higher specificity component matches, the greater element and pseudo-element count wins. Counts in this development are zero, one, and two."@en .
+
+css:EventB-cascade-elemR_c0_c1 a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "6-4-1-cascading-order" ;
+    ebcov:clauseNumber "6-4-3-calculating-a-selector-s-specificity" ;
+    ebcov:clauseNumber "6-1-1-specified-values" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "Cascade1.bum" ;
+    ebcov:rodinElement "elemR_c0_c1" ;
+    ebcov:refines "sort" ;
+    ebcov:guard "phase=pending" ;
+    ebcov:guard "inheritKeyword=FALSE" ;
+    ebcov:guard "leftApplies=TRUE" ;
+    ebcov:guard "rightApplies=TRUE" ;
+    ebcov:guard "leftLayer=rightLayer" ;
+    ebcov:guard "leftStyle=rightStyle" ;
+    ebcov:guard "leftId=rightId" ;
+    ebcov:guard "leftAttr=rightAttr" ;
+    ebcov:guard "leftElem=zero" ;
+    ebcov:guard "rightElem=one" ;
+    ebcov:action "phase ≔ chosen" ;
+    ebcov:action "winner ≔ rightWins" ;
+    ebcov:action "selected ≔ TRUE" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/css#CascadeRun; carrier: none; class: Transition; claim: phase=pending, inheritKeyword=FALSE, leftApplies=TRUE, rightApplies=TRUE, leftLayer=rightLayer, leftStyle=rightStyle, leftId=rightId, leftAttr=rightAttr, leftElem=zero, rightElem=one, winner ≔ rightWins. When every higher specificity component matches, the greater element and pseudo-element count wins. Counts in this development are zero, one, and two."@en .
+
+css:EventB-cascade-orderRight a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "6-4-1-cascading-order" ;
+    ebcov:clauseNumber "6-3-the-import-rule" ;
+    ebcov:clauseNumber "6-4-4-precedence-of-non-css-presentational-hints" ;
+    ebcov:clauseNumber "6-1-1-specified-values" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "Cascade1.bum" ;
+    ebcov:rodinElement "orderRight" ;
+    ebcov:refines "sort" ;
+    ebcov:guard "phase=pending" ;
+    ebcov:guard "inheritKeyword=FALSE" ;
+    ebcov:guard "leftApplies=TRUE" ;
+    ebcov:guard "rightApplies=TRUE" ;
+    ebcov:guard "leftLayer=rightLayer" ;
+    ebcov:guard "leftStyle=rightStyle" ;
+    ebcov:guard "leftId=rightId" ;
+    ebcov:guard "leftAttr=rightAttr" ;
+    ebcov:guard "leftElem=rightElem" ;
+    ebcov:guard "rightIsLatter=TRUE" ;
+    ebcov:action "phase ≔ chosen" ;
+    ebcov:action "winner ≔ rightWins" ;
+    ebcov:action "selected ≔ TRUE" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/css#CascadeRun; carrier: none; class: Transition; claim: phase=pending, inheritKeyword=FALSE, leftApplies=TRUE, rightApplies=TRUE, leftLayer=rightLayer, leftStyle=rightStyle, leftId=rightId, leftAttr=rightAttr, leftElem=rightElem, rightIsLatter=TRUE, winner ≔ rightWins. When importance, origin, and specificity match, the latter declaration wins. A declaration from an imported style sheet is earlier than one in the importing sheet, and a presentational hint is placed at the start of the author sheet."@en .
+
+css:EventB-cascade-orderLeft a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "6-4-1-cascading-order" ;
+    ebcov:clauseNumber "6-3-the-import-rule" ;
+    ebcov:clauseNumber "6-4-4-precedence-of-non-css-presentational-hints" ;
+    ebcov:clauseNumber "6-1-1-specified-values" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "Cascade1.bum" ;
+    ebcov:rodinElement "orderLeft" ;
+    ebcov:refines "sort" ;
+    ebcov:guard "phase=pending" ;
+    ebcov:guard "inheritKeyword=FALSE" ;
+    ebcov:guard "leftApplies=TRUE" ;
+    ebcov:guard "rightApplies=TRUE" ;
+    ebcov:guard "leftLayer=rightLayer" ;
+    ebcov:guard "leftStyle=rightStyle" ;
+    ebcov:guard "leftId=rightId" ;
+    ebcov:guard "leftAttr=rightAttr" ;
+    ebcov:guard "leftElem=rightElem" ;
+    ebcov:guard "rightIsLatter=FALSE" ;
+    ebcov:action "phase ≔ chosen" ;
+    ebcov:action "winner ≔ leftWins" ;
+    ebcov:action "selected ≔ TRUE" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/css#CascadeRun; carrier: none; class: Transition; claim: phase=pending, inheritKeyword=FALSE, leftApplies=TRUE, rightApplies=TRUE, leftLayer=rightLayer, leftStyle=rightStyle, leftId=rightId, leftAttr=rightAttr, leftElem=rightElem, rightIsLatter=FALSE, winner ≔ leftWins. When importance, origin, and specificity match, the latter declaration wins. A declaration from an imported style sheet is earlier than one in the importing sheet, and a presentational hint is placed at the start of the author sheet."@en .
+
+css:EventB-compute-results a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "6-1-2-computed-values" ;
+    ebcov:status "context" ;
+    ebcov:rodinComponent "ComputeCtx.buc" ;
+    ebcov:rodinElement "results" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: result partition absolutized, keptSpecified. The computed-value result is machine state. It is not a URI class."@en .
+
+css:EventB-compute-resolve a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "6-1-2-computed-values" ;
+    ebcov:status "machine" ;
+    ebcov:rodinComponent "Compute.bum" ;
+    ebcov:rodinElement "resolve" ;
+    ebcov:guard "phase=pending" ;
+    ebcov:action "phase ≔ resolved" ;
+    ebcov:action "result :∈ {absolutized, keptSpecified}" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/css#CascadeRun; carrier: none; class: Transition; claim: phase=pending, phase ≔ resolved, result :∈ {absolutized, keptSpecified}. Specified values are resolved to computed values during the cascade, without rendering the document."@en .
+
+css:EventB-compute-resolveAbsolute a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "6-1-2-computed-values" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "Compute1.bum" ;
+    ebcov:rodinElement "resolveAbsolute" ;
+    ebcov:refines "resolve" ;
+    ebcov:guard "phase=pending" ;
+    ebcov:guard "canResolve=TRUE" ;
+    ebcov:action "phase ≔ resolved" ;
+    ebcov:action "result ≔ absolutized" ;
+    ebcov:action "selected ≔ TRUE" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/css#CascadeRun; carrier: none; class: Transition; claim: phase=pending, canResolve=TRUE, result ≔ absolutized. A relative length, or a URI the user agent can make absolute, has an absolute computed value."@en .
+
+css:EventB-compute-resolveKept a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "6-1-2-computed-values" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "Compute1.bum" ;
+    ebcov:rodinElement "resolveKept" ;
+    ebcov:refines "resolve" ;
+    ebcov:guard "phase=pending" ;
+    ebcov:guard "canResolve=FALSE" ;
+    ebcov:action "phase ≔ resolved" ;
+    ebcov:action "result ≔ keptSpecified" ;
+    ebcov:action "selected ≔ TRUE" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/css#CascadeRun; carrier: none; class: Transition; claim: phase=pending, canResolve=FALSE, result ≔ keptSpecified. A URI the user agent cannot make absolute keeps its specified value as the computed value."@en .
+
+css:EventB-compute-glue a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "6-1-2-computed-values" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "Compute1.bum" ;
+    ebcov:rodinElement "glue" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/css#CascadeRun; carrier: none; class: Transition; claim: phase=resolved ⇔ selected=TRUE. The flag is true exactly when the specified value has been resolved to a computed value."@en .
+
+css:EventB-box-schemes a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "footer" ;
+    ebcov:status "context" ;
+    ebcov:rodinComponent "BoxCtx.buc" ;
+    ebcov:rodinElement "schemes" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: scheme partition suppressed, positioned, floated, inFlow. The box-generation result is machine state. The leaf id footer is section 9.7."@en .
+
+css:EventB-box-generate a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "footer" ;
+    ebcov:clauseNumber "6-1-3-used-values" ;
+    ebcov:status "machine" ;
+    ebcov:rodinComponent "Box.bum" ;
+    ebcov:rodinElement "generate" ;
+    ebcov:guard "phase=pending" ;
+    ebcov:action "phase ≔ chosen" ;
+    ebcov:action "scheme :∈ {suppressed, positioned, floated, inFlow}" ;
+    ebcov:action "computedDisplay :∈ {displayNone, displayBlock, displayTable, displayAsSpecified}" ;
+    ebcov:action "used ≔ absolute" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/css#Layout; carrier: none; class: Transition; claim: phase=pending, phase ≔ chosen, scheme :∈ {suppressed, positioned, floated, inFlow}, computedDisplay :∈ {displayNone, displayBlock, displayTable, displayAsSpecified}, used ≔ absolute. Layout generates the box described by display, position, and float, and resolves the used value to an absolute value. The leaf id footer is section 9.7."@en .
+
+css:EventB-box-noBox a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "footer" ;
+    ebcov:clauseNumber "6-1-3-used-values" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "Box1.bum" ;
+    ebcov:rodinElement "noBox" ;
+    ebcov:refines "generate" ;
+    ebcov:guard "phase=pending" ;
+    ebcov:guard "specifiedNone=TRUE" ;
+    ebcov:action "phase ≔ chosen" ;
+    ebcov:action "scheme ≔ suppressed" ;
+    ebcov:action "computedDisplay ≔ displayNone" ;
+    ebcov:action "used ≔ absolute" ;
+    ebcov:action "selected ≔ TRUE" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/css#Layout; carrier: none; class: Transition; claim: phase=pending, specifiedNone=TRUE, scheme ≔ suppressed, computedDisplay ≔ displayNone, used ≔ absolute. display none generates no box. Position and float do not apply. The used value is absolute."@en .
+
+css:EventB-box-absTable a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "footer" ;
+    ebcov:clauseNumber "6-1-3-used-values" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "Box1.bum" ;
+    ebcov:rodinElement "absTable" ;
+    ebcov:refines "generate" ;
+    ebcov:guard "phase=pending" ;
+    ebcov:guard "specifiedNone=FALSE" ;
+    ebcov:guard "positionAbs=TRUE" ;
+    ebcov:guard "specifiedInlineTable=TRUE" ;
+    ebcov:guard "specifiedBlockified=FALSE" ;
+    ebcov:action "phase ≔ chosen" ;
+    ebcov:action "scheme ≔ positioned" ;
+    ebcov:action "computedDisplay ≔ displayTable" ;
+    ebcov:action "used ≔ absolute" ;
+    ebcov:action "selected ≔ TRUE" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/css#Layout; carrier: none; class: Transition; claim: phase=pending, specifiedNone=FALSE, positionAbs=TRUE, specifiedInlineTable=TRUE, specifiedBlockified=FALSE, scheme ≔ positioned, computedDisplay ≔ displayTable, used ≔ absolute. Absolute or fixed position computes float to none and computes inline-table to table. The used value is absolute."@en .
+
+css:EventB-box-absBlock a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "footer" ;
+    ebcov:clauseNumber "6-1-3-used-values" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "Box1.bum" ;
+    ebcov:rodinElement "absBlock" ;
+    ebcov:refines "generate" ;
+    ebcov:guard "phase=pending" ;
+    ebcov:guard "specifiedNone=FALSE" ;
+    ebcov:guard "positionAbs=TRUE" ;
+    ebcov:guard "specifiedInlineTable=FALSE" ;
+    ebcov:guard "specifiedBlockified=TRUE" ;
+    ebcov:action "phase ≔ chosen" ;
+    ebcov:action "scheme ≔ positioned" ;
+    ebcov:action "computedDisplay ≔ displayBlock" ;
+    ebcov:action "used ≔ absolute" ;
+    ebcov:action "selected ≔ TRUE" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/css#Layout; carrier: none; class: Transition; claim: phase=pending, specifiedNone=FALSE, positionAbs=TRUE, specifiedInlineTable=FALSE, specifiedBlockified=TRUE, scheme ≔ positioned, computedDisplay ≔ displayBlock, used ≔ absolute. Absolute or fixed position computes float to none and blockifies the listed display values. The used value is absolute."@en .
+
+css:EventB-box-absOther a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "footer" ;
+    ebcov:clauseNumber "6-1-3-used-values" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "Box1.bum" ;
+    ebcov:rodinElement "absOther" ;
+    ebcov:refines "generate" ;
+    ebcov:guard "phase=pending" ;
+    ebcov:guard "specifiedNone=FALSE" ;
+    ebcov:guard "positionAbs=TRUE" ;
+    ebcov:guard "specifiedInlineTable=FALSE" ;
+    ebcov:guard "specifiedBlockified=FALSE" ;
+    ebcov:action "phase ≔ chosen" ;
+    ebcov:action "scheme ≔ positioned" ;
+    ebcov:action "computedDisplay ≔ displayAsSpecified" ;
+    ebcov:action "used ≔ absolute" ;
+    ebcov:action "selected ≔ TRUE" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/css#Layout; carrier: none; class: Transition; claim: phase=pending, specifiedNone=FALSE, positionAbs=TRUE, specifiedInlineTable=FALSE, specifiedBlockified=FALSE, scheme ≔ positioned, computedDisplay ≔ displayAsSpecified, used ≔ absolute. Absolute or fixed position computes float to none and leaves every other display value as specified. The used value is absolute."@en .
+
+css:EventB-box-floatTable a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "footer" ;
+    ebcov:clauseNumber "6-1-3-used-values" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "Box1.bum" ;
+    ebcov:rodinElement "floatTable" ;
+    ebcov:refines "generate" ;
+    ebcov:guard "phase=pending" ;
+    ebcov:guard "specifiedNone=FALSE" ;
+    ebcov:guard "positionAbs=FALSE" ;
+    ebcov:guard "floatSet=TRUE" ;
+    ebcov:guard "specifiedInlineTable=TRUE" ;
+    ebcov:guard "specifiedBlockified=FALSE" ;
+    ebcov:action "phase ≔ chosen" ;
+    ebcov:action "scheme ≔ floated" ;
+    ebcov:action "computedDisplay ≔ displayTable" ;
+    ebcov:action "used ≔ absolute" ;
+    ebcov:action "selected ≔ TRUE" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/css#Layout; carrier: none; class: Transition; claim: phase=pending, specifiedNone=FALSE, positionAbs=FALSE, floatSet=TRUE, specifiedInlineTable=TRUE, specifiedBlockified=FALSE, scheme ≔ floated, computedDisplay ≔ displayTable, used ≔ absolute. A float other than none computes inline-table to table. The used value is absolute."@en .
+
+css:EventB-box-floatBlock a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "footer" ;
+    ebcov:clauseNumber "6-1-3-used-values" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "Box1.bum" ;
+    ebcov:rodinElement "floatBlock" ;
+    ebcov:refines "generate" ;
+    ebcov:guard "phase=pending" ;
+    ebcov:guard "specifiedNone=FALSE" ;
+    ebcov:guard "positionAbs=FALSE" ;
+    ebcov:guard "floatSet=TRUE" ;
+    ebcov:guard "specifiedInlineTable=FALSE" ;
+    ebcov:guard "specifiedBlockified=TRUE" ;
+    ebcov:action "phase ≔ chosen" ;
+    ebcov:action "scheme ≔ floated" ;
+    ebcov:action "computedDisplay ≔ displayBlock" ;
+    ebcov:action "used ≔ absolute" ;
+    ebcov:action "selected ≔ TRUE" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/css#Layout; carrier: none; class: Transition; claim: phase=pending, specifiedNone=FALSE, positionAbs=FALSE, floatSet=TRUE, specifiedInlineTable=FALSE, specifiedBlockified=TRUE, scheme ≔ floated, computedDisplay ≔ displayBlock, used ≔ absolute. A float other than none blockifies the listed display values. The used value is absolute."@en .
+
+css:EventB-box-floatOther a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "footer" ;
+    ebcov:clauseNumber "6-1-3-used-values" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "Box1.bum" ;
+    ebcov:rodinElement "floatOther" ;
+    ebcov:refines "generate" ;
+    ebcov:guard "phase=pending" ;
+    ebcov:guard "specifiedNone=FALSE" ;
+    ebcov:guard "positionAbs=FALSE" ;
+    ebcov:guard "floatSet=TRUE" ;
+    ebcov:guard "specifiedInlineTable=FALSE" ;
+    ebcov:guard "specifiedBlockified=FALSE" ;
+    ebcov:action "phase ≔ chosen" ;
+    ebcov:action "scheme ≔ floated" ;
+    ebcov:action "computedDisplay ≔ displayAsSpecified" ;
+    ebcov:action "used ≔ absolute" ;
+    ebcov:action "selected ≔ TRUE" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/css#Layout; carrier: none; class: Transition; claim: phase=pending, specifiedNone=FALSE, positionAbs=FALSE, floatSet=TRUE, specifiedInlineTable=FALSE, specifiedBlockified=FALSE, scheme ≔ floated, computedDisplay ≔ displayAsSpecified, used ≔ absolute. A float other than none leaves every other display value as specified. The used value is absolute."@en .
+
+css:EventB-box-rootTable a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "footer" ;
+    ebcov:clauseNumber "6-1-3-used-values" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "Box1.bum" ;
+    ebcov:rodinElement "rootTable" ;
+    ebcov:refines "generate" ;
+    ebcov:guard "phase=pending" ;
+    ebcov:guard "specifiedNone=FALSE" ;
+    ebcov:guard "positionAbs=FALSE" ;
+    ebcov:guard "floatSet=FALSE" ;
+    ebcov:guard "isRoot=TRUE" ;
+    ebcov:guard "specifiedInlineTable=TRUE" ;
+    ebcov:guard "specifiedBlockified=FALSE" ;
+    ebcov:action "phase ≔ chosen" ;
+    ebcov:action "scheme ≔ inFlow" ;
+    ebcov:action "computedDisplay ≔ displayTable" ;
+    ebcov:action "used ≔ absolute" ;
+    ebcov:action "selected ≔ TRUE" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/css#Layout; carrier: none; class: Transition; claim: phase=pending, specifiedNone=FALSE, positionAbs=FALSE, floatSet=FALSE, isRoot=TRUE, specifiedInlineTable=TRUE, specifiedBlockified=FALSE, scheme ≔ inFlow, computedDisplay ≔ displayTable, used ≔ absolute. The root element computes inline-table to table. The used value is absolute."@en .
+
+css:EventB-box-rootBlock a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "footer" ;
+    ebcov:clauseNumber "6-1-3-used-values" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "Box1.bum" ;
+    ebcov:rodinElement "rootBlock" ;
+    ebcov:refines "generate" ;
+    ebcov:guard "phase=pending" ;
+    ebcov:guard "specifiedNone=FALSE" ;
+    ebcov:guard "positionAbs=FALSE" ;
+    ebcov:guard "floatSet=FALSE" ;
+    ebcov:guard "isRoot=TRUE" ;
+    ebcov:guard "specifiedInlineTable=FALSE" ;
+    ebcov:guard "specifiedBlockified=TRUE" ;
+    ebcov:action "phase ≔ chosen" ;
+    ebcov:action "scheme ≔ inFlow" ;
+    ebcov:action "computedDisplay ≔ displayBlock" ;
+    ebcov:action "used ≔ absolute" ;
+    ebcov:action "selected ≔ TRUE" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/css#Layout; carrier: none; class: Transition; claim: phase=pending, specifiedNone=FALSE, positionAbs=FALSE, floatSet=FALSE, isRoot=TRUE, specifiedInlineTable=FALSE, specifiedBlockified=TRUE, scheme ≔ inFlow, computedDisplay ≔ displayBlock, used ≔ absolute. The root element blockifies the listed display values. The used value is absolute."@en .
+
+css:EventB-box-rootOther a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "footer" ;
+    ebcov:clauseNumber "6-1-3-used-values" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "Box1.bum" ;
+    ebcov:rodinElement "rootOther" ;
+    ebcov:refines "generate" ;
+    ebcov:guard "phase=pending" ;
+    ebcov:guard "specifiedNone=FALSE" ;
+    ebcov:guard "positionAbs=FALSE" ;
+    ebcov:guard "floatSet=FALSE" ;
+    ebcov:guard "isRoot=TRUE" ;
+    ebcov:guard "specifiedInlineTable=FALSE" ;
+    ebcov:guard "specifiedBlockified=FALSE" ;
+    ebcov:guard "specifiedListItem=FALSE" ;
+    ebcov:action "phase ≔ chosen" ;
+    ebcov:action "scheme ≔ inFlow" ;
+    ebcov:action "computedDisplay ≔ displayAsSpecified" ;
+    ebcov:action "used ≔ absolute" ;
+    ebcov:action "selected ≔ TRUE" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/css#Layout; carrier: none; class: Transition; claim: phase=pending, specifiedNone=FALSE, positionAbs=FALSE, floatSet=FALSE, isRoot=TRUE, specifiedInlineTable=FALSE, specifiedBlockified=FALSE, specifiedListItem=FALSE, scheme ≔ inFlow, computedDisplay ≔ displayAsSpecified, used ≔ absolute. The root element leaves a display value other than list-item as specified. The list-item case is a separate sentence. The used value is absolute."@en .
+
+css:EventB-box-inFlow a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "footer" ;
+    ebcov:clauseNumber "6-1-3-used-values" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "Box1.bum" ;
+    ebcov:rodinElement "inFlow" ;
+    ebcov:refines "generate" ;
+    ebcov:guard "phase=pending" ;
+    ebcov:guard "specifiedNone=FALSE" ;
+    ebcov:guard "positionAbs=FALSE" ;
+    ebcov:guard "floatSet=FALSE" ;
+    ebcov:guard "isRoot=FALSE" ;
+    ebcov:action "phase ≔ chosen" ;
+    ebcov:action "scheme ≔ inFlow" ;
+    ebcov:action "computedDisplay ≔ displayAsSpecified" ;
+    ebcov:action "used ≔ absolute" ;
+    ebcov:action "selected ≔ TRUE" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/css#Layout; carrier: none; class: Transition; claim: phase=pending, specifiedNone=FALSE, positionAbs=FALSE, floatSet=FALSE, isRoot=FALSE, scheme ≔ inFlow, computedDisplay ≔ displayAsSpecified, used ≔ absolute. Otherwise the specified display is the computed display and the box is in flow. The used value is absolute."@en .
+
+css:EventB-box-glue a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "footer" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "Box1.bum" ;
+    ebcov:rodinElement "glue" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/css#Layout; carrier: none; class: Transition; claim: phase=chosen ⇔ selected=TRUE. The flag is true exactly when layout has chosen the box."@en .
+
+css:EventB-float-sides a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "bfc-next-to-float" ;
+    ebcov:status "context" ;
+    ebcov:rodinComponent "FloatCtx.buc" ;
+    ebcov:rodinElement "sides" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: side partition leftSide, rightSide. The float side is machine state. The leaf id bfc-next-to-float is section 9.5.1."@en .
+
+css:EventB-float-place a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "bfc-next-to-float" ;
+    ebcov:clauseNumber "9-5-2-controlling-flow-next-to-floats-the-clear-property" ;
+    ebcov:status "machine" ;
+    ebcov:rodinComponent "Float.bum" ;
+    ebcov:rodinElement "place" ;
+    ebcov:guard "phase=pending" ;
+    ebcov:action "phase ≔ placed" ;
+    ebcov:action "side :∈ {leftSide, rightSide}" ;
+    ebcov:action "vertical :∈ {highest, cleared}" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/css#Layout; carrier: none; class: Transition; claim: phase=pending, phase ≔ placed, side :∈ {leftSide, rightSide}, vertical :∈ {highest, cleared}. A float is placed on the left or the right, as high as possible unless clear moves it below earlier floats."@en .
+
+css:EventB-float-leftHigh a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "bfc-next-to-float" ;
+    ebcov:clauseNumber "9-5-2-controlling-flow-next-to-floats-the-clear-property" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "Float1.bum" ;
+    ebcov:rodinElement "leftHigh" ;
+    ebcov:refines "place" ;
+    ebcov:guard "phase=pending" ;
+    ebcov:guard "floatLeft=TRUE" ;
+    ebcov:guard "clearNone=TRUE" ;
+    ebcov:action "phase ≔ placed" ;
+    ebcov:action "side ≔ leftSide" ;
+    ebcov:action "vertical ≔ highest" ;
+    ebcov:action "selected ≔ TRUE" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/css#Layout; carrier: none; class: Transition; claim: phase=pending, floatLeft=TRUE, clearNone=TRUE, side ≔ leftSide, vertical ≔ highest. A left float with clear none is placed on the left as high as possible."@en .
+
+css:EventB-float-leftCleared a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "bfc-next-to-float" ;
+    ebcov:clauseNumber "9-5-2-controlling-flow-next-to-floats-the-clear-property" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "Float1.bum" ;
+    ebcov:rodinElement "leftCleared" ;
+    ebcov:refines "place" ;
+    ebcov:guard "phase=pending" ;
+    ebcov:guard "floatLeft=TRUE" ;
+    ebcov:guard "clearNone=FALSE" ;
+    ebcov:action "phase ≔ placed" ;
+    ebcov:action "side ≔ leftSide" ;
+    ebcov:action "vertical ≔ cleared" ;
+    ebcov:action "selected ≔ TRUE" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/css#Layout; carrier: none; class: Transition; claim: phase=pending, floatLeft=TRUE, clearNone=FALSE, side ≔ leftSide, vertical ≔ cleared. A left float whose clear is not none is placed on the left below the earlier float."@en .
+
+css:EventB-float-rightHigh a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "bfc-next-to-float" ;
+    ebcov:clauseNumber "9-5-2-controlling-flow-next-to-floats-the-clear-property" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "Float1.bum" ;
+    ebcov:rodinElement "rightHigh" ;
+    ebcov:refines "place" ;
+    ebcov:guard "phase=pending" ;
+    ebcov:guard "floatLeft=FALSE" ;
+    ebcov:guard "clearNone=TRUE" ;
+    ebcov:action "phase ≔ placed" ;
+    ebcov:action "side ≔ rightSide" ;
+    ebcov:action "vertical ≔ highest" ;
+    ebcov:action "selected ≔ TRUE" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/css#Layout; carrier: none; class: Transition; claim: phase=pending, floatLeft=FALSE, clearNone=TRUE, side ≔ rightSide, vertical ≔ highest. A right float with clear none is placed on the right as high as possible."@en .
+
+css:EventB-float-rightCleared a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "bfc-next-to-float" ;
+    ebcov:clauseNumber "9-5-2-controlling-flow-next-to-floats-the-clear-property" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "Float1.bum" ;
+    ebcov:rodinElement "rightCleared" ;
+    ebcov:refines "place" ;
+    ebcov:guard "phase=pending" ;
+    ebcov:guard "floatLeft=FALSE" ;
+    ebcov:guard "clearNone=FALSE" ;
+    ebcov:action "phase ≔ placed" ;
+    ebcov:action "side ≔ rightSide" ;
+    ebcov:action "vertical ≔ cleared" ;
+    ebcov:action "selected ≔ TRUE" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/css#Layout; carrier: none; class: Transition; claim: phase=pending, floatLeft=FALSE, clearNone=FALSE, side ≔ rightSide, vertical ≔ cleared. A right float whose clear is not none is placed on the right below the earlier float."@en .
+
+css:EventB-float-glue a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "bfc-next-to-float" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "Float1.bum" ;
+    ebcov:rodinElement "glue" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/css#Layout; carrier: none; class: Transition; claim: phase=placed ⇔ selected=TRUE. The flag is true exactly when the float has been placed."@en .
+
+css:EventB-specificity-above-two a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "6-4-3-calculating-a-selector-s-specificity" ;
+    ebcov:status "recorded" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/css#CascadeRun; carrier: none; class: Transition; claim: a specificity component greater than two outranks a smaller count. The sort development compares zero, one, and two. This sentence is not given another machine because https://hiltonroscoe.com/ns/gufo/css#EventB-cascade-sort and https://hiltonroscoe.com/ns/gufo/css#EventB-compute-resolve both name this event."@en .
+
+css:EventB-shorthand-important a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "6-4-2-important-rules" ;
+    ebcov:status "recorded" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/css#CascadeRun; carrier: none; class: Transition; claim: an important shorthand marks each of its longhands important. This expansion is earlier than the sort and is not one of the sort outcomes. It is not given another machine because https://hiltonroscoe.com/ns/gufo/css#EventB-cascade-sort and https://hiltonroscoe.com/ns/gufo/css#EventB-compute-resolve both name this event."@en .
+
+css:EventB-root-list-item a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "footer" ;
+    ebcov:status "recorded" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/css#Layout; carrier: none; class: Undetermined; claim: unresolved. Section 9.7, whose leaf id is footer, does not choose whether a specified list-item on the root element computes to block or to list-item."@en .
+
+css:EventB-actual-value a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "usedValue" ;
+    ebcov:status "recorded" ;
+    ebcov:rationale "event: none; carrier: none; class: Undetermined; claim: unresolved. Section 6.1.4, whose leaf id is usedValue, approximates a used value for the medium and does not name one result."@en .
+
+css:EventB-margin-collapse a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "8-3-1-collapsing-margins" ;
+    ebcov:status "recorded" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/css#Layout; carrier: none; class: Transition; claim: adjoining vertical margins combine into one used margin. This sentence is not given another machine because https://hiltonroscoe.com/ns/gufo/css#EventB-box-generate and https://hiltonroscoe.com/ns/gufo/css#EventB-float-place both name this event."@en .
+
+css:EventB-stacking-order a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "9-9-1-specifying-the-stack-level-the-z-index-property" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:rationale "event: none; carrier: none; class: Shape; claim: order background, negative z-index, in-flow block, float, in-flow inline, positive z-index. The shape is not a phase. The boxes are painted together; the passage does not replace a value."@en .

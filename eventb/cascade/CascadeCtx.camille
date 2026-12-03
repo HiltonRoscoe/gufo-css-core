@@ -1,0 +1,36 @@
+context CascadeCtx /* Machine state for one cascade sort of two declarations. */
+
+sets
+	Phase
+	Outcome
+	Layer
+	StyleRank
+	Count
+
+constants
+	pending
+	chosen
+	leftWins
+	rightWins
+	inherited
+	initialValue
+	hintWins
+	userImportantLayer
+	authorImportantLayer
+	authorNormalLayer
+	userNormalLayer
+	userAgentLayer
+	styleAttr
+	normalStyle
+	two
+	one
+	zero
+
+axioms
+	@phases partition(Phase,{pending},{chosen})
+	@outcomes partition(Outcome,{leftWins},{rightWins},{inherited},{initialValue},{hintWins})
+	@layers partition(Layer,{userImportantLayer},{authorImportantLayer},{authorNormalLayer},{userNormalLayer},{userAgentLayer})
+	@styles partition(StyleRank,{styleAttr},{normalStyle})
+	@counts partition(Count,{two},{one},{zero})
+
+end

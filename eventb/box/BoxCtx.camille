@@ -1,0 +1,29 @@
+context BoxCtx /* Machine state for box generation and the used value. */
+
+sets
+	Phase
+	Scheme
+	Display
+	Used
+
+constants
+	pending
+	chosen
+	suppressed
+	positioned
+	floated
+	inFlow
+	displayNone
+	displayBlock
+	displayTable
+	displayAsSpecified
+	pendingUsed
+	absolute
+
+axioms
+	@phases partition(Phase,{pending},{chosen})
+	@schemes partition(Scheme,{suppressed},{positioned},{floated},{inFlow})
+	@displays partition(Display,{displayNone},{displayBlock},{displayTable},{displayAsSpecified})
+	@usedValues partition(Used,{pendingUsed},{absolute})
+
+end

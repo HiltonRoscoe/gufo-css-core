@@ -1,0 +1,21 @@
+context FloatCtx /* Machine state for placing a float. */
+
+sets
+	Phase
+	Side
+	Vertical
+
+constants
+	pending
+	placed
+	leftSide
+	rightSide
+	highest
+	cleared
+
+axioms
+	@phases partition(Phase,{pending},{placed})
+	@sides partition(Side,{leftSide},{rightSide})
+	@verticals partition(Vertical,{highest},{cleared})
+
+end

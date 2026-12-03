@@ -1,0 +1,28 @@
+machine Cascade /* The cascade chooses one specified value for two declarations. */
+
+sees CascadeCtx
+
+variables
+	phase
+	winner
+
+invariants
+	@typing_phase phase∈Phase
+	@typing_winner winner∈Outcome
+
+events
+	event sort
+		where
+			@g0 phase=pending
+		then
+			@a0 phase ≔ chosen
+			@a1 winner :∈ {leftWins, rightWins, inherited, initialValue, hintWins}
+		end
+
+	event INITIALISATION
+		then
+			@init_phase phase ≔ pending
+			@init_winner winner ≔ initialValue
+		end
+
+end

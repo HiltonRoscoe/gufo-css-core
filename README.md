@@ -20,7 +20,9 @@ The gate re-extracts each `.html` file under `references/` and compares it with 
 
 The gate is the OWL 2 DL profile, HermiT consistency and coherence, gUFO SHACL, the competency catalog, and a coverage entry for every leaf. `cq/foundational-cq.ttl` is the question list. A negative is an inconsistency probe or an asserted `owl:disjointWith`. The sibling checkout `../gufo-markup` supplies the markup import.
 
-Definitions in the Turtle are original wording. `css:specQuote` is declared and unused. There is no Event-B model in this repository.
+Definitions in the Turtle are original wording. `css:specQuote` is declared and unused.
+
+Behavioral sentences are Camille text under `eventb/`. The registry `eventb/behavior-coverage.ttl` imports `https://hiltonroscoe.com/ns/gufo/eventb-coverage#` and is not loaded by this gate. A machine introduces its own state for a cascade result or a box scheme. It does not name a class from an ontology this module does not import. Specificity components in the cascade development are zero, one, and two; a greater count is recorded. Rodin saves are not source. The `eventb` workflow translates the Camille text, and its Rodin job discharges the proofs.
 
 When the gate fails, use `skills/ontology-inconsistency-triage/`. Fix a modeling error. Stop when the specification text does not force the reading.
 
@@ -38,6 +40,7 @@ ontology/clauses.ttl           clause manifest
 ontology/coverage.ttl          one Coverage- entry per leaf
 docs/clause-map.md             edition, reference rows, and phases
 cq/foundational-cq.ttl         competency questions the gate executes
+eventb/                        Camille developments and behavior-coverage.ttl
 ```
 
 The spine does not import `gufo-dom`, `gufo-selectors`, or any other wave-10 repository. Those rows are citations.

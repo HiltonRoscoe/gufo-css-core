@@ -1,0 +1,51 @@
+machine Compute1 /* Concrete computed value: absolute when resolution succeeds, otherwise the specified value. */
+
+refines Compute
+
+sees ComputeCtx
+
+variables
+	phase
+	result
+	selected
+	canResolve
+
+invariants
+	@typing_phase phase∈Phase
+	@typing_result result∈Result
+	@typing_selected selected∈BOOL
+	@typing_canResolve canResolve∈BOOL
+	@glue phase=resolved⇔selected=TRUE
+
+events
+	event resolveAbsolute
+		refines resolve
+		where
+			@g0 phase=pending
+			@g1 canResolve=TRUE
+		then
+			@a0 phase ≔ resolved
+			@a1 result ≔ absolutized
+			@a2 selected ≔ TRUE
+		end
+
+	event resolveKept
+		refines resolve
+		where
+			@g0 phase=pending
+			@g1 canResolve=FALSE
+		then
+			@a0 phase ≔ resolved
+			@a1 result ≔ keptSpecified
+			@a2 selected ≔ TRUE
+		end
+
+	event INITIALISATION
+		then
+			@init_phase phase ≔ pending
+			@init_result result ≔ keptSpecified
+			@init_selected selected ≔ FALSE
+			@init_canResolve canResolve :∈ BOOL
+		end
+
+end

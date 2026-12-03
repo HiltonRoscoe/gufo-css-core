@@ -1,0 +1,87 @@
+machine Float1 /* Concrete float placement for left and right, with and without clear. */
+
+refines Float
+
+sees FloatCtx
+
+variables
+	phase
+	side
+	vertical
+	selected
+	floatLeft
+	clearNone
+
+invariants
+	@typing_phase phase∈Phase
+	@typing_side side∈Side
+	@typing_vertical vertical∈Vertical
+	@typing_selected selected∈BOOL
+	@typing_floatLeft floatLeft∈BOOL
+	@typing_clearNone clearNone∈BOOL
+	@glue phase=placed⇔selected=TRUE
+
+events
+	event leftHigh
+		refines place
+		where
+			@g0 phase=pending
+			@g1 floatLeft=TRUE
+			@g2 clearNone=TRUE
+		then
+			@a0 phase ≔ placed
+			@a1 side ≔ leftSide
+			@a2 vertical ≔ highest
+			@a3 selected ≔ TRUE
+		end
+
+	event leftCleared
+		refines place
+		where
+			@g0 phase=pending
+			@g1 floatLeft=TRUE
+			@g2 clearNone=FALSE
+		then
+			@a0 phase ≔ placed
+			@a1 side ≔ leftSide
+			@a2 vertical ≔ cleared
+			@a3 selected ≔ TRUE
+		end
+
+	event rightHigh
+		refines place
+		where
+			@g0 phase=pending
+			@g1 floatLeft=FALSE
+			@g2 clearNone=TRUE
+		then
+			@a0 phase ≔ placed
+			@a1 side ≔ rightSide
+			@a2 vertical ≔ highest
+			@a3 selected ≔ TRUE
+		end
+
+	event rightCleared
+		refines place
+		where
+			@g0 phase=pending
+			@g1 floatLeft=FALSE
+			@g2 clearNone=FALSE
+		then
+			@a0 phase ≔ placed
+			@a1 side ≔ rightSide
+			@a2 vertical ≔ cleared
+			@a3 selected ≔ TRUE
+		end
+
+	event INITIALISATION
+		then
+			@init_phase phase ≔ pending
+			@init_side side ≔ leftSide
+			@init_vertical vertical ≔ highest
+			@init_selected selected ≔ FALSE
+			@init_floatLeft floatLeft :∈ BOOL
+			@init_clearNone clearNone :∈ BOOL
+		end
+
+end

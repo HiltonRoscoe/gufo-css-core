@@ -1,0 +1,32 @@
+machine Float /* Layout places a float on a side and at a vertical position. */
+
+sees FloatCtx
+
+variables
+	phase
+	side
+	vertical
+
+invariants
+	@typing_phase phase∈Phase
+	@typing_side side∈Side
+	@typing_vertical vertical∈Vertical
+
+events
+	event place
+		where
+			@g0 phase=pending
+		then
+			@a0 phase ≔ placed
+			@a1 side :∈ {leftSide, rightSide}
+			@a2 vertical :∈ {highest, cleared}
+		end
+
+	event INITIALISATION
+		then
+			@init_phase phase ≔ pending
+			@init_side side ≔ leftSide
+			@init_vertical vertical ≔ highest
+		end
+
+end
