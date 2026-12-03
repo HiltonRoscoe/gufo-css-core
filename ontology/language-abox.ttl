@@ -1,0 +1,102 @@
+@prefix css: <https://hiltonroscoe.com/ns/gufo/css#> .
+@prefix markup: <https://hiltonroscoe.com/ns/gufo/markup#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix dc: <http://purl.org/dc/elements/1.1/> .
+
+<https://hiltonroscoe.com/ns/gufo/css/language-abox> a owl:Ontology ;
+    owl:imports <http://purl.org/nemo/gufo#> , <https://hiltonroscoe.com/ns/gufo/markup#> ;
+    dc:title "gUFO-CSS Core Modules examples"@en ;
+    rdfs:comment "Examples for the language module. The gate unions these axioms into the spine. This file does not import an unmapped module IRI. The two object properties are declared here so this file does not parse them as annotation properties."@en .
+
+css:hasReifiedUsedValue a owl:ObjectProperty .
+css:inheresIn a owl:ObjectProperty .
+
+css:Css21 a css:CssRecommendation , markup:HostSpecification ;
+    markup:defines css:CssCoreLanguage ;
+    rdfs:label "CSS 2.1"@en ;
+    rdfs:comment "The Recommendation of 7 June 2011 in its role as the host specification of this language."@en .
+
+css:CssCoreLanguage a css:StyleSheetLanguage ;
+    rdfs:label "CSS core language"@en ;
+    rdfs:comment "The style sheet language stated by the CSS 2.1 Recommendation and the three family Recommendations axiomatized here."@en .
+
+css:Css21Errata a markup:Erratum ;
+    markup:amends css:Css21 ;
+    rdfs:label "CSS 2.1 errata"@en ;
+    rdfs:comment "The errata page for the Recommendation of 7 June 2011. It amends that recommendation."@en .
+
+css:ExampleSheet a css:StyleSheet ;
+    rdfs:label "example style sheet"@en .
+
+css:ExampleElement a css:StyledElement ;
+    rdfs:label "example styled element"@en .
+
+css:ExampleHtmlElement a css:HtmlElementForm ;
+    rdfs:label "example HTML element"@en ;
+    rdfs:comment "A styled element in the HTML element form, so a tag may be omitted."@en .
+
+css:ExampleRelative a css:RelativeReference ;
+    rdfs:label "example relative reference"@en ;
+    rdfs:comment "A CSS URI value with no scheme."@en .
+
+css:ExampleColor a css:ColorValue ;
+    rdfs:label "example color value"@en .
+
+css:ExampleUsed a css:UsedValue ;
+    css:hasReifiedUsedValue css:ExampleColor ;
+    css:inheresIn css:ExampleElement ;
+    rdfs:label "example used value"@en .
+
+css:ExampleCascade a css:CascadeRun ;
+    rdfs:label "example cascade"@en .
+
+css:ExampleConstraint a css:ConformanceConstraint ;
+    rdfs:label "example constraint"@en .
+
+css:ExampleViolation a css:ConformanceViolation ;
+    markup:violates css:ExampleConstraint ;
+    markup:violationSubject css:ExampleElement ;
+    rdfs:label "example violation"@en .
+
+css:AuthorOrigin a css:Origin ;
+    rdfs:label "author"@en .
+css:UserOrigin a css:Origin ;
+    rdfs:label "user"@en .
+css:UserAgentOrigin a css:Origin ;
+    rdfs:label "user-agent origin"@en ;
+    rdfs:comment "The user-agent cascade origin. It is not a css:UserAgent."@en .
+
+css:NormalImportance a css:Importance ;
+    rdfs:label "normal"@en .
+css:ImportantImportance a css:Importance ;
+    rdfs:label "important"@en .
+
+css:Ltr a css:Direction ;
+    rdfs:label "ltr"@en .
+css:Rtl a css:Direction ;
+    rdfs:label "rtl"@en .
+
+css:HorizontalTb a css:WritingMode ;
+    rdfs:label "horizontal-tb"@en .
+
+css:mediaAll a css:MediaType ;
+    rdfs:label "all"@en .
+css:mediaBraille a css:MediaType ;
+    rdfs:label "braille"@en .
+css:mediaEmbossed a css:MediaType ;
+    rdfs:label "embossed"@en .
+css:mediaHandheld a css:MediaType ;
+    rdfs:label "handheld"@en .
+css:mediaPrint a css:MediaType ;
+    rdfs:label "print"@en .
+css:mediaProjection a css:MediaType ;
+    rdfs:label "projection"@en .
+css:mediaScreen a css:MediaType ;
+    rdfs:label "screen"@en .
+css:mediaSpeech a css:MediaType ;
+    rdfs:label "speech"@en .
+css:mediaTty a css:MediaType ;
+    rdfs:label "tty"@en .
+css:mediaTv a css:MediaType ;
+    rdfs:label "tv"@en .

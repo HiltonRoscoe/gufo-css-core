@@ -1,0 +1,100 @@
+@prefix css: <https://hiltonroscoe.com/ns/gufo/css#> .
+@prefix cov: <https://hiltonroscoe.com/ns/gufo/coverage#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix dc: <http://purl.org/dc/elements/1.1/> .
+
+<https://hiltonroscoe.com/ns/gufo/css#> a owl:Ontology ;
+    owl:imports <http://purl.org/nemo/gufo#> , <https://hiltonroscoe.com/ns/gufo/markup#> ;
+    dc:title "gUFO-CSS Core Modules spine"@en ;
+    rdfs:comment """
+        Spine for CSS Core Modules. gUFO and markup are imported. No other
+        ontology is imported. No domain class is declared in this file.
+        Domain classes are in ontology/language.ttl. Reference decisions are
+        written here, and again in that module, before any class axiom.
+        The citation individuals are in ontology/references.ttl. Alignment
+        triples are in ontology/alignment.ttl. Neither file is loaded by the
+        gate. css:specQuote is declared and unused. Definitions are original
+        wording.
+
+        Modeled edition of this ontology document: Cascading Style Sheets
+        Level 2 Revision 1 (CSS 2.1), W3C Recommendation 07 June 2011, edited
+        in place 12 April 2016 and 07 December 2021. The same ontology also
+        axiomatizes three family Recommendations as modules of this namespace:
+        CSS Color Module Level 3, W3C Recommendation 18 January 2022; CSS
+        Writing Modes Level 3, W3C Recommendation 10 December 2019; Media
+        Queries, W3C Recommendation 19 June 2012. The cit:modeledEdition
+        literal on this document is the CSS 2.1 tracks string.
+
+        T1. None of the four shared owners is incorporated. This spine does
+        not import https://hiltonroscoe.com/ns/gufo/grove#,
+        https://hiltonroscoe.com/ns/gufo/xdm#,
+        https://hiltonroscoe.com/ns/gufo/xpath-functions#, or
+        https://hiltonroscoe.com/ns/gufo/serialization#. It does not declare
+        classes in those namespaces.
+
+        T2. CSS Level 2, 12 May 1998, and CSS Level 2 Revision 1, 11 April
+        2008, are earlier editions. Citation, modeled by this ontology. No
+        import of a second ontology. CSS Color Module Level 3, Proposed
+        Recommendation 28 October 2010, and Media Queries, Candidate
+        Recommendation 27 July 2010, are earlier editions of modules this
+        ontology axiomatizes at the Recommendation dates above. Citation.
+        ISO 8879:1986(E) is cited. gufo-sgml models ISO 8879:1986 together
+        with Cor.1:1996 and Cor.2:1999, so the edition strings do not match.
+        Citation. No import of https://hiltonroscoe.com/ns/gufo/sgml#. CSS
+        has no construct that is an SGML element.
+
+        T4. Citation, no import, no classes of the cited document. HTML 4.01
+        (24 December 1999). Namespaces in XML 1.0 Third Edition (8 December
+        2009): editions match gufo-xmlns, and CSS 2.1 has no namespace
+        construct. DOM Level 3 Core (7 April 2004): gufo-dom is not on main
+        and is not imported. Selectors, Proposed Recommendation 15 December
+        2009: gufo-selectors is not on main, tracks the 6 November 2018
+        Recommendation, and is not imported. css:Selector is the CSS 2.1
+        selector. Also cited, with no same-idea class taken from another
+        ontology: CSS Level 1 (17 December 1996); RFC 2119 (March 1997);
+        RFC 2045 (November 1996); RFC 2318 (March 1998); RFC 2616 (June 1999);
+        Unicode 6.0.0 and as updated from time to time; UAX #9, the URL of
+        which is the undated latest report, dated in the bibliography
+        27 September 2010; ISO/IEC 10646-1:2003; CIE 15:2004; ICC.1:2004-10;
+        IEC 61966-2-1:1999; PNG Second Edition (10 November 2003); UAAG 1.0
+        (17 December 2002); YACC (1975); Flex 2.3.7; CSS3 lists (7 November
+        2002); CSS3 Speech (19 April 2011); MathML 3.0 (21 October 2010);
+        P3P 1.0 (16 April 2002); BCP 47 (September 2009); SVG 1.1 (14 January
+        2003); WCAG 2.0 (11 December 2008); XHTML 1.0, whose bibliography
+        entry is the undated latest TR; xml:id (9 September 2005).
+
+        Family drafts are pinned and recorded. They are not the tracks
+        edition and they are not imported ontologies: Display 3 CRD
+        5 June 2026; Values 4 WD 12 March 2024; Text 4 WD 14 August 2026;
+        Position 3 WD 7 October 2025; Cascade 4 CR 13 January 2022; Writing
+        Modes 4 CR 30 July 2019; Speech 1 CRD 14 February 2023; the css-fonts
+        editor draft fetched 3 December 2026. The editor draft
+        https://drafts.csswg.org/css3-mediaqueries/ returned HTTP 404 on
+        3 December 2026 and is cited, not pinned.
+
+        T5, related, different identity. This owner axiom is false: an
+        xml1:Element is delimited by a start-tag and an end-tag, or by an
+        empty-element tag, and tags are not omitted. A CSS styled element
+        may be an HTML 4.01 element. css:StyledElement is not a subclass of
+        xml1:Element. markup:alignsWith is stated in the alignment module.
+        This spine does not import https://hiltonroscoe.com/ns/gufo/xml#.
+        This owner axiom is false: a uri:URI matches the URI production,
+        which requires a scheme. A CSS 2.1 URI value may be a relative
+        reference. css:UriValue is not a subclass of uri:URI, and this
+        ontology does not declare uri:URI. markup:alignsWith is stated in
+        the alignment module. This spine does not import
+        https://hiltonroscoe.com/ns/gufo/uri#.
+
+        The errata page amends the Recommendation of 7 June 2011.
+        css:Css21Errata is a markup:Erratum. That is the same publication,
+        not a citation of a different standard.
+    """@en .
+
+css:specQuote a owl:AnnotationProperty ;
+    rdfs:label "specification quotation"@en ;
+    rdfs:comment "Local fidelity annotation. Committed files contain zero triples of this property."@en .
+
+# Shared coverage vocabulary. Declared here so this module is OWL 2 DL.
+# This module does not import https://hiltonroscoe.com/ns/gufo/coverage#.
+cov:clauseNumber a owl:AnnotationProperty .
